@@ -6,3 +6,4 @@ dist/
 data/raw/
 browser-screenshots/
 server/dist/
+data/pageviews.json

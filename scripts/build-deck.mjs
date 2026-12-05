@@ -17,10 +17,20 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "data", "source.json");
 const FAME = path.join(ROOT, "data", "fame.json");
+const VIEWS = path.join(ROOT, "data", "pageviews.json");
+const SALES = path.join(ROOT, "data", "sales-raw.json");
 const OUT_DIR = path.join(ROOT, "public");
 const OUT = path.join(OUT_DIR, "deck.json");
 
 const S_MIN = Number(process.env.S_MIN ?? 25);
+const S_VIEWS = Number(process.env.S_VIEWS ?? 60000);
+const A_VIEWS = Number(process.env.A_VIEWS ?? 8000);
+// 日本のミリオンセラー（100万本）以上は無条件で定番とみなす
+const S_SALES = Number(process.env.S_SALES ?? 100);
+// 定番は年代ごとの枠で選ぶ（1区分あたりの本数）
+const S_QUOTA = Number(process.env.S_QUOTA ?? 100);
+// 言語版リンク数が多い作品を枠外で定番に昇格させるか（既定 off）
+const OVERRIDE_SL = process.env.OVERRIDE_SL === "1";
 const A_MIN = Number(process.env.A_MIN ?? 8);
 const PREFIX_MIN = 4; // 前方一致に使う最小文字数
 
@@ -58,6 +68,34 @@ const HARDWARE = new Set([
   "ニンテンドー3DS",
   "Nintendo Switch",
 ]);
+
+// 再発売・エディション違いを表す語尾。これが付いたタイトルは「元タイトル＋α」なので、
+// 元タイトルが別行にあるなら知名度を継承させない。
+const EDITION_TAIL =
+  /(?:\s*[（(][^）)]*[）)])?\s*(完全版|コンプリート(?:エディション)?|スペシャルエディション|オルタナティブ\s*エディション|エディション|edition|HD\s*(?:コレクション|ver\.?|バージョン)?|リマスター(?:版)?|remaster(?:ed)?|デラックス(?:エディション)?|deluxe(?:\s*edition)?|GOTY|ゲーム・オブ・ザ・イヤー|特別版|限定版|増補版?|決定版|the\s*best|ザ・ベスト|ベスト版|廉価版?|お買い得版?|アーカイブス|archives|アルティメットエディション|ultimate\s*edition|ファイナル\s*ミックス|final\s*mix|コレクション|collection|セレクション|トリロジー|アンソロジー|ゴージャスパック|パック|デラックス版|リマスタード|リミックス|プラス|plus|\+|＋)\s*(?:Vol\.?\s*\d+|\d+)?\s*$/i;
+
+// 語尾ではなく「元タイトルの後ろに版の名前が続く」形（例: ○○ インターナショナル+…）も拾う。
+const VARIANT_HEAD =
+  /^(インターナショナル|スペシャル|コンプリート|完全|HD|リマスター|リマスタード|デラックス|増補|決定版|アルティメット|GOTY|ファイナル\s*ミックス|リミックス|エピソード|International|Remaster(?:ed)?|Special|Complete|Definitive|Ultimate|Deluxe|Trilogy)/i;
+
+/** 既存タイトルを接頭辞に持ち、その続きが版の名前になっている場合の元タイトル。 */
+function variantBasePrefix(title, tierByTitle) {
+  for (let end = title.length - 1; end >= 6; end--) {
+    const head = title.slice(0, end).trim();
+    if ((tierByTitle.get(head) ?? 0) < 2) continue;
+    const rest = title.slice(end).trim();
+    if (VARIANT_HEAD.test(rest)) return head;
+  }
+  return null;
+}
+
+/** 「○○ 完全版」から元タイトルを取り出す。エディション語尾が無ければ null。 */
+function editionBase(title) {
+  const m = title.match(EDITION_TAIL);
+  if (!m) return null;
+  const base = title.slice(0, title.length - m[0].length).replace(/[\s:：\-–—~〜,、]+$/, "").trim();
+  return base.length >= 2 && base !== title ? base : null;
+}
 
 /** 「12月22日に発売されたゲーム」のような記事タイトルはシリーズ名ではないので捨てる。 */
 function cleanSeries(s) {
@@ -98,16 +136,26 @@ function makeLookup(entries) {
   };
 }
 
-function tierOf(hit) {
-  if (!hit) return 1;
-  const sl = hit.sitelinks ?? 0;
-  if (sl >= S_MIN) return 3;
-  if (sl >= A_MIN) return 2;
-  return 1;
+const ERA_BUCKETS = [
+  [1989, "1983-89"],
+  [1994, "1990-94"],
+  [1999, "1995-99"],
+  [2004, "2000-04"],
+  [2009, "2005-09"],
+  [2014, "2010-14"],
+  [2019, "2015-19"],
+  [9999, "2020-23"],
+];
+
+function eraOf(date) {
+  const y = Number(date.slice(0, 4));
+  for (const [limit, label] of ERA_BUCKETS) if (y <= limit) return label;
+  return "2020-23";
 }
 
 async function main() {
   const src = JSON.parse(await readFile(SRC, "utf8"));
+
   let fame = { entries: {} };
   try {
     fame = JSON.parse(await readFile(FAME, "utf8"));
@@ -116,43 +164,92 @@ async function main() {
   }
   const lookup = makeLookup(fame.entries ?? {});
 
+  // 販売本数（日本語版Wikipedia「ミリオンセラーのゲームソフト一覧」）
+  const salesExact = new Map();
+  let salesCount = 0;
+  try {
+    const raw = JSON.parse(await readFile(SALES, "utf8"));
+    for (const e of raw.entries ?? []) {
+      for (const part of [e.title, ...e.title.split(/[・/／]/)]) {
+        const key = normalizeTitle(part);
+        if (!key || key.length < 3) continue;
+        const prev = salesExact.get(key);
+        if (prev === undefined || e.sales > prev) salesExact.set(key, e.sales);
+      }
+      salesCount += 1;
+    }
+    console.log(`販売本数: ${salesCount} 件（ミリオンセラー一覧）`);
+  } catch {
+    console.warn("sales-raw.json が無いので販売本数は使いません");
+  }
+
   const platforms = [...new Set(src.games.map((g) => g.p).filter(Boolean))].sort();
   const platformIndex = new Map(platforms.map((p, i) => [p, i]));
   const seriesList = [...new Set(src.games.map((g) => cleanSeries(g.s)).filter(Boolean))].sort();
   const seriesIndex = new Map(seriesList.map((s, i) => [s, i]));
 
-  const cards = [];
-  const tierCount = { 1: 0, 2: 0, 3: 0 };
-  const samples = { 1: [], 2: [], 3: [] };
-  const matched = new Set();
+  // 1) 各タイトルの材料を集める
+  const slByTitle = new Map();
+  const records = [];
   let skippedHardware = 0;
-
   for (const g of src.games) {
     if (DROP_HARDWARE && HARDWARE.has(g.t)) {
       skippedHardware += 1;
       continue;
     }
     const hit = lookup(g.t);
-    if (hit) matched.add(g.t);
-    const tier = tierOf(hit);
+    const sl = hit?.sitelinks ?? 0;
+    slByTitle.set(g.t, sl);
+    const own = salesExact.get(normalizeTitle(g.t));
+    const base = editionBase(g.t) ?? variantBasePrefix(g.t, slByTitle);
+    records.push({ g, sl, own, base, isVariant: Boolean(base && own === undefined) });
+  }
+
+  // 2) 定番の判定（年代の枠は使わない）
+  //    販売本数 S_SALES 万本以上、または言語版リンク数 S_MIN 以上のものを定番とする。
+  const isCanon = new Set();
+  for (const r of records) {
+    if (r.isVariant) continue;
+    const own = r.own ?? 0;
+    if (own >= S_SALES || r.sl >= S_MIN) isCanon.add(r.g.t);
+  }
+
+  // 3) 段階を決める
+  const cards = [];
+  const tierCount = { 1: 0, 2: 0, 3: 0 };
+  const samples = { 1: [], 2: [], 3: [] };
+  let demotedVariants = 0;
+  const eraCount = {};
+
+  for (const r of records) {
+    let tier = isCanon.has(r.g.t) ? 3 : r.sl >= A_MIN || (r.own ?? 0) >= 50 ? 2 : 1;
+
+    if (r.isVariant) {
+      tier = Math.min(tier, 2);
+      if ((slByTitle.get(r.base) ?? 0) >= A_MIN) tier = 1;
+      demotedVariants += 1;
+    }
+
     tierCount[tier] += 1;
-    if (samples[tier].length < 12) samples[tier].push(g.t + " (" + g.d + ")");
+    const era = eraOf(r.g.d);
+    if (tier === 3) eraCount[era] = (eraCount[era] ?? 0) + 1;
+    if (samples[tier].length < 12) samples[tier].push(r.g.t + " (" + r.g.d + ")");
     cards.push([
-      g.i,
-      g.t,
-      g.p ? platformIndex.get(g.p) : -1,
-      g.d,
+      r.g.i,
+      r.g.t,
+      r.g.p ? platformIndex.get(r.g.p) : -1,
+      r.g.d,
       tier,
-      cleanSeries(g.s) ? seriesIndex.get(cleanSeries(g.s)) : -1,
+      cleanSeries(r.g.s) ? seriesIndex.get(cleanSeries(r.g.s)) : -1,
     ]);
   }
 
   const out = {
     v: 1,
     source: "ゲーム発売日･周年データベース (https://game-release-date.com)",
-    fameSource: "Wikidata Query Service (日本語ラベル・言語版リンク数)",
+    fameSource: "販売本数（Wikipedia ミリオンセラー一覧）＋ Wikidata sitelinks",
     builtAt: new Date().toISOString(),
-    thresholds: { S: S_MIN, A: A_MIN },
+    thresholds: { S: S_MIN, A: A_MIN, quota: S_QUOTA, sales: S_SALES },
     platforms,
     series: seriesList,
     cards,
@@ -162,19 +259,30 @@ async function main() {
   const json = JSON.stringify(out);
   await writeFile(OUT, json);
 
-  console.log("cards: " + cards.length + " (fame match: " + matched.size + ", hardware skipped: " + skippedHardware + ")");
-  console.log("  S(定番)  : " + tierCount[3]);
-  console.log("  A(標準)  : " + tierCount[2]);
-  console.log("  B(マニア): " + tierCount[1]);
-  for (const tier of [3, 2, 1]) {
-    console.log("\n  [" + tier + "] 例: " + samples[tier].join(" / "));
+  console.log(`cards: ${cards.length} (hardware skipped: ${skippedHardware}, 再発売を格下げ: ${demotedVariants})`);
+  console.log(`  S(定番)  : ${tierCount[3]}`);
+  console.log(`  A(標準)  : ${tierCount[2]}`);
+  console.log(`  B(マニア): ${tierCount[1]}`);
+  const eraCountS = {};
+  for (const r of records) {
+    if (isCanon.has(r.g.t)) {
+      const e = eraOf(r.g.d);
+      eraCountS[e] = (eraCountS[e] ?? 0) + 1;
+    }
   }
-  console.log("\nplatforms: " + platforms.length + "  series: " + seriesList.length);
-  console.log("size: " + (json.length / 1024 / 1024).toFixed(2) + " MB -> " + OUT);
+  console.log("\n年代別の定番: " + Object.entries(eraCountS).sort().map(([e, n]) => `${e}:${n}`).join("  "));
+  for (const tier of [3, 2, 1]) {
+    console.log(`\n  [${tier}] 例: ${samples[tier].join(" / ")}`);
+  }
+  console.log(`\nplatforms: ${platforms.length}  series: ${seriesList.length}`);
+  console.log(`size: ${(json.length / 1024 / 1024).toFixed(2)} MB -> ${OUT}`);
 }
 
 main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
+
+
 
