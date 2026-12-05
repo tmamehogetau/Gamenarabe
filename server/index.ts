@@ -71,6 +71,12 @@ async function serveStatic(pathname: string, res: ServerResponse): Promise<void>
 
 async function main(): Promise<void> {
   const deck = await loadCards();
+  // ロビーに出す「定番◯本」等の数字はデッキから数える（画面側で固定値を持たない）
+  const tiers = {
+    S: deck.filter((c) => c.fame === 3).length,
+    A: deck.filter((c) => c.fame === 2).length,
+    B: deck.filter((c) => c.fame === 1).length,
+  };
   let keepalives = 0;
   const rooms = new RoomManager(deck);
 
@@ -84,6 +90,7 @@ async function main(): Promise<void> {
           ok: true,
           rooms: rooms.size,
           cards: deck.length,
+          tiers,
           keepalives,
           uptime: Math.round(process.uptime()),
         }),

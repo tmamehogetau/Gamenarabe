@@ -26,6 +26,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
   const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
   const [joinCode, setJoinCode] = useState(() => new URLSearchParams(location.search).get("room") ?? "");
   const [waiting, setWaiting] = useState(false);
+  const [stats, setStats] = useState<{ cards: number; tiers: { S: number; A: number; B: number } } | null>(null);
   const netRef = useRef<Net | null>(null);
   const identityRef = useRef<Identity | null>(identity);
 
@@ -56,6 +57,20 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
       setWaiting(false);
       setError(message.message);
     }
+  }, []);
+
+  // ロビーに出す本数はサーバーのデッキから取る（画面に固定値を書かない）
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/health", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (alive && typeof json?.cards === "number" && json?.tiers) setStats({ cards: json.cards, tiers: json.tiers });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -206,6 +221,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
   if (!view || view.phase === "setup") {
     return (
       <Lobby
+        stats={stats}
         lobby={lobby}
         myId={identity?.playerId ?? ""}
         isHost={me ? lobby.hostId === me.playerId : false}
@@ -235,6 +251,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
 }
 
 function Lobby({
+  stats,
   lobby,
   myId,
   isHost,
@@ -242,6 +259,7 @@ function Lobby({
   onLeave,
   error,
 }: {
+  stats: { cards: number; tiers: { S: number; A: number; B: number } } | null;
   lobby: { code: string; seats: SeatPublic[] };
   myId: string;
   isHost: boolean;
@@ -254,10 +272,15 @@ function Lobby({
   const [tokensEnabled, setTokensEnabled] = useState(true);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
 
-  const TIERS: { label: string; sub: string; count: string; tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]] }[] = [
-    { label: "定番だけ", sub: "誰でも知ってる有名作のみ", count: "799本", tiers: [3] },
-    { label: "定番＋標準", sub: "定番に中堅タイトルも混ぜる", count: "4,495本", tiers: [3, 2] },
-    { label: "全タイトル", sub: "マニア向け・ハード本体も含む全部入り", count: "31,204本", tiers: [3, 2, 1] },
+  const fmt = (n: number) => n.toLocaleString("ja-JP");
+  const countOf = (tiers: (1 | 2 | 3)[]) => {
+    if (!stats) return null;
+    return tiers.reduce((sum, t) => sum + (t === 3 ? stats.tiers.S : t === 2 ? stats.tiers.A : stats.tiers.B), 0);
+  };
+  const TIERS: { label: string; sub: string; count: number | null; tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]] }[] = [
+    { label: "定番だけ", sub: "誰でも知ってる有名作のみ", count: countOf([3]), tiers: [3] },
+    { label: "定番＋標準", sub: "定番に中堅タイトルも混ぜる", count: countOf([3, 2]), tiers: [3, 2] },
+    { label: "全タイトル", sub: "マニア向け・ハード本体も含む全部入り", count: countOf([3, 2, 1]), tiers: [3, 2, 1] },
   ];
 
   const link = `${location.origin}${location.pathname}?room=${lobby.code}`;
@@ -358,7 +381,7 @@ function Lobby({
                 >
                   <div className="tier-option__top">
                     <b>{t.label}</b>
-                    <span className="tier-option__count">{t.count}</span>
+                    <span className="tier-option__count">{t.count === null ? "—" : `${fmt(t.count)}本`}</span>
                   </div>
                   <small>{t.sub}</small>
                 </button>
@@ -400,3 +423,4 @@ function Lobby({
     </div>
   );
 }
+
