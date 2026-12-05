@@ -1,0 +1,27 @@
+# Render の Blueprint。New > Blueprint でこのリポジトリを指定すると同じ構成で作れる。
+# 画面をビルドして dist に置き、同じ Node プロセスが静的配信と WebSocket を兼ねる 1 サービス構成。
+# 部屋の状態はサーバーのメモリ上にあるので、インスタンスは 1 台固定（スケールさせない）。
+#
+# 無料プランのスリープ対策:
+#   - クライアントが画面を開いている間 5 分おきに /api/keepalive を叩く（src/net/keepalive.ts）
+#   - WebSocket はサーバーから 30 秒おきに ping を打つ（server/index.ts）
+#   これで「無操作 15 分で停止 → 部屋が消える」を避ける。
+#   ただしデプロイ・再起動ではメモリが飛ぶので、進行中の対戦は消える（Free プランの仕様）。
+services:
+  - type: web
+    name: htster
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    # npm start はビルドをやり直すので使わない。ビルドと起動を分ける。
+    buildCommand: npm ci && npm run build
+    startCommand: node server/dist/index.js
+    healthCheckPath: /api/health
+    # 部屋をメモリに持つので 1 台固定。増やすと WebSocket が散って部屋が見えなくなる。
+    numInstances: 1
+    autoDeploy: true
+    envVars:
+      # ビルドに typescript を使うので 22 以上が要る。既定値は時期で変わるため固定する。
+      - key: NODE_VERSION
+        value: "24"

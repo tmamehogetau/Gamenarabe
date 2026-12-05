@@ -1,0 +1,234 @@
+import { randomUUID } from "node:crypto";
+import { reduce } from "../src/game/game";
+import { filterByTiers } from "../src/deck/loadDeck";
+import type { Card, FameTier, GameConfig, GameState } from "../src/game/types";
+import type { ClientMessage, ServerMessage } from "./protocol";
+import { toClientView } from "./view";
+
+export const MAX_SEATS = 6;
+const IDLE_MS = 1000 * 60 * 60 * 3;
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export interface Connection {
+  send(message: ServerMessage): void;
+}
+
+export interface Seat {
+  playerId: string;
+  name: string;
+  token: string;
+  conn: Connection | null;
+}
+
+export class RoomError extends Error {
+  readonly code: string;
+
+  constructor(code: string, message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+function sanitizeName(input: unknown): string {
+  if (typeof input !== "string") return "プレイヤー";
+  const cleaned = input.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 12);
+  return cleaned.length > 0 ? cleaned : "プレイヤー";
+}
+
+function sanitizeConfig(raw: unknown): Omit<GameConfig, "playerNames"> {
+  const input = (raw ?? {}) as Partial<GameConfig>;
+  const targetCards = Math.min(20, Math.max(3, Math.round(Number(input.targetCards ?? 10)) || 10));
+  const tiers = Array.isArray(input.tiers)
+    ? ([...new Set(input.tiers.filter((t): t is FameTier => t === 1 || t === 2 || t === 3))] as FameTier[])
+    : ([3, 2] as FameTier[]);
+  return {
+    targetCards,
+    tiers: tiers.length ? tiers : [3, 2],
+    tokensEnabled: input.tokensEnabled !== false,
+  };
+}
+
+export class Room {
+  readonly code: string;
+  readonly seats: (Seat | null)[] = Array.from({ length: MAX_SEATS }, () => null);
+  state: GameState | null = null;
+  hostSeat = 0;
+  lastActivity = Date.now();
+
+  constructor(
+    code: string,
+    private readonly deck: Card[],
+  ) {
+    this.code = code;
+  }
+
+  players(): { seat: number; seatInfo: Seat }[] {
+    return this.seats.flatMap((seatInfo, seat) => (seatInfo ? [{ seat, seatInfo }] : []));
+  }
+
+  get started(): boolean {
+    return this.state !== null;
+  }
+
+  takeSeat(name: string): { seat: number; seatInfo: Seat } {
+    const index = this.seats.findIndex((s) => s === null);
+    if (index < 0) throw new RoomError("room_full", "この部屋は満員です（6人まで）");
+    const seatInfo: Seat = { playerId: randomUUID(), name: sanitizeName(name), token: randomUUID(), conn: null };
+    this.seats[index] = seatInfo;
+    if (this.players().length === 1) this.hostSeat = index;
+    return { seat: index, seatInfo };
+  }
+
+  resume(playerId: string, token: string): number {
+    const seat = this.seats.findIndex((s) => s !== null && s.playerId === playerId && s.token === token);
+    if (seat < 0) throw new RoomError("bad_token", "この部屋には戻れません");
+    return seat;
+  }
+
+  start(raw: unknown): void {
+    const seated = this.players();
+    if (seated.length < 2) throw new RoomError("not_enough_players", "2人以上で開始できます");
+    const config: GameConfig = { ...sanitizeConfig(raw), playerNames: seated.map(({ seatInfo }) => seatInfo.name) };
+    const pool = filterByTiers(this.deck, config.tiers);
+    if (pool.length < seated.length * 2 + config.targetCards) {
+      throw new RoomError("deck_too_small", "この難易度ではカードが足りません。難易度を上げてください");
+    }
+    this.state = reduce(
+      { ...baseState(), phase: "setup" },
+      { type: "start", config, deck: pool },
+    );
+    this.lastActivity = Date.now();
+    this.broadcast();
+  }
+
+  /** 手番の席だけが操作できる。それ以外は弾く。 */
+  act(seat: number, message: ClientMessage): void {
+    const state = this.state;
+    if (!state) throw new RoomError("not_started", "まだ対戦が始まっていません");
+    const turnSeat = this.players()[state.turn]?.seat;
+    if (turnSeat !== seat) throw new RoomError("not_your_turn", "手番ではありません");
+
+    let next: GameState;
+    switch (message.t) {
+      case "place":
+        if (!Number.isInteger(message.slot)) throw new RoomError("bad_slot", "位置が不正です");
+        next = reduce(state, { type: "place", slot: message.slot });
+        break;
+      case "skip":
+        next = reduce(state, { type: "skip" });
+        break;
+      case "buy":
+        next = reduce(state, { type: "buy" });
+        break;
+      case "next":
+        next = reduce(state, { type: "next" });
+        break;
+      default:
+        throw new RoomError("unknown_action", "不明な操作です");
+    }
+    if (next === state) throw new RoomError("rejected", "その操作は今はできません");
+    this.state = next;
+    this.lastActivity = Date.now();
+    this.broadcast();
+  }
+
+  playerIds(): string[] {
+    return this.players().map(({ seatInfo }) => seatInfo.playerId);
+  }
+
+  connectedIds(): Set<string> {
+    return new Set(this.players().filter(({ seatInfo }) => seatInfo.conn).map(({ seatInfo }) => seatInfo.playerId));
+  }
+
+  lobby(): ServerMessage {
+    return {
+      t: "lobby",
+      code: this.code,
+      hostId: this.seats[this.hostSeat]?.playerId ?? "",
+      started: this.started,
+      seats: this.players().map(({ seat, seatInfo }) => ({
+        seat,
+        playerId: seatInfo.playerId,
+        name: seatInfo.name,
+        connected: seatInfo.conn !== null,
+        host: seat === this.hostSeat,
+      })),
+    };
+  }
+
+  broadcast(): void {
+    const lobby = this.lobby();
+    const playerIds = this.playerIds();
+    const connected = this.connectedIds();
+    for (const { seatInfo } of this.players()) {
+      if (!seatInfo.conn) continue;
+      seatInfo.conn.send(lobby);
+      if (this.state) {
+        seatInfo.conn.send({
+          t: "state",
+          view: toClientView(this.state, {
+            code: this.code,
+            youId: seatInfo.playerId,
+            playerIds,
+            connected,
+          }),
+        });
+      }
+    }
+  }
+}
+
+function baseState(): GameState {
+  return {
+    phase: "setup",
+    config: { playerNames: [], targetCards: 10, tiers: [3, 2], tokensEnabled: true },
+    players: [],
+    deck: [],
+    discard: [],
+    turn: 0,
+    pending: null,
+    result: null,
+    winner: null,
+    log: [],
+  };
+}
+
+function newCode(): string {
+  let code = "";
+  for (let i = 0; i < 4; i++) code += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+  return code;
+}
+
+export class RoomManager {
+  private readonly rooms = new Map<string, Room>();
+
+  constructor(private readonly deck: Card[]) {}
+
+  create(): Room {
+    let code = newCode();
+    while (this.rooms.has(code)) code = newCode();
+    const room = new Room(code, this.deck);
+    this.rooms.set(code, room);
+    return room;
+  }
+
+  get(code: string): Room | null {
+    return this.rooms.get(code.toUpperCase()) ?? null;
+  }
+
+  remove(code: string): void {
+    this.rooms.delete(code);
+  }
+
+  sweep(): void {
+    const now = Date.now();
+    for (const [code, room] of this.rooms) {
+      const alive = room.players().some(({ seatInfo }) => seatInfo.conn !== null);
+      if (!alive && now - room.lastActivity > IDLE_MS) this.remove(code);
+    }
+  }
+
+  get size(): number {
+    return this.rooms.size;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.npm-cache/
+.tmp/
+data/raw/
+browser-screenshots/
+server/dist/

@@ -1,0 +1,38 @@
+{
+  "name": "htster",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run build:server",
+    "build:server": "vite build --config vite.server.config.ts",
+    "start": "node server/dist/index.js",
+    "dev:server": "npm run build:server && node server/dist/index.js",
+    "preview": "vite preview",
+    "test": "vitest run --pool=threads",
+    "data:source": "node scripts/fetch-source.mjs",
+    "data:fame": "node scripts/score-fame.mjs",
+    "data:deck": "node scripts/build-deck.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
+

@@ -1,0 +1,402 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ClientView, SeatPublic, ServerMessage } from "../../server/protocol";
+import { connect, type Net, type NetStatus } from "../net/socket";
+import OnlineGame from "./OnlineGame";
+
+const IDENTITY_KEY = "htster.online.v1";
+const NAME_KEY = "htster.name.v1";
+
+type Identity = { code: string; playerId: string; token: string };
+
+function loadIdentity(): Identity | null {
+  try {
+    const raw = sessionStorage.getItem(IDENTITY_KEY);
+    return raw ? (JSON.parse(raw) as Identity) : null;
+  } catch {
+    return null;
+  }
+}
+
+export default function OnlineApp({ onExit }: { onExit?: () => void }) {
+  const [status, setStatus] = useState<NetStatus>("connecting");
+  const [error, setError] = useState<string | null>(null);
+  const [lobby, setLobby] = useState<{ code: string; hostId: string; started: boolean; seats: SeatPublic[] } | null>(null);
+  const [view, setView] = useState<ClientView | null>(null);
+  const [identity, setIdentity] = useState<Identity | null>(() => loadIdentity());
+  const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
+  const [joinCode, setJoinCode] = useState(() => new URLSearchParams(location.search).get("room") ?? "");
+  const [waiting, setWaiting] = useState(false);
+  const netRef = useRef<Net | null>(null);
+  const identityRef = useRef<Identity | null>(identity);
+
+  identityRef.current = identity;
+
+  const onMessage = useCallback((message: ServerMessage) => {
+    if (message.t === "welcome") {
+      const next = { code: message.code, playerId: message.playerId, token: message.token };
+      setIdentity(next);
+      identityRef.current = next;
+      sessionStorage.setItem(IDENTITY_KEY, JSON.stringify(next));
+      setWaiting(false);
+      setError(null);
+      const url = new URL(location.href);
+      url.searchParams.set("room", message.code);
+      history.replaceState(null, "", url);
+      return;
+    }
+    if (message.t === "lobby") {
+      setLobby({ code: message.code, hostId: message.hostId, started: message.started, seats: message.seats });
+      return;
+    }
+    if (message.t === "state") {
+      setView(message.view);
+      return;
+    }
+    if (message.t === "error") {
+      setWaiting(false);
+      setError(message.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    const net = connect({
+      onStatus: setStatus,
+      onMessage,
+      onOpen: () => {
+        const saved = identityRef.current;
+        if (saved) net.send({ t: "resume", code: saved.code, playerId: saved.playerId, token: saved.token });
+      },
+    });
+    netRef.current = net;
+    return () => net.close();
+  }, [onMessage]);
+
+  const send = useCallback((message: Parameters<Net["send"]>[0]) => {
+    netRef.current?.send(message);
+  }, []);
+
+  const me = useMemo(() => lobby?.seats.find((s) => s.playerId === identity?.playerId) ?? null, [lobby, identity]);
+
+  const create = () => {
+    setError(null);
+    setWaiting(true);
+    localStorage.setItem(NAME_KEY, name);
+    send({ t: "hello", name: name || "プレイヤー" });
+  };
+
+  const join = () => {
+    setError(null);
+    setWaiting(true);
+    localStorage.setItem(NAME_KEY, name);
+    send({ t: "hello", name: name || "プレイヤー", code: joinCode.trim().toUpperCase() });
+  };
+
+  const leaveRoom = () => {
+    send({ t: "leave" });
+    sessionStorage.removeItem(IDENTITY_KEY);
+    setIdentity(null);
+    setLobby(null);
+    setView(null);
+    const url = new URL(location.href);
+    url.searchParams.delete("room");
+    history.replaceState(null, "", url);
+  };
+
+  if (!lobby) {
+    return (
+      <div className="entry">
+        <header className="entry__hero">
+          <div className="entry__title-row">
+            <span className="entry__eyebrow">CHRONOLOGICAL GAME QUIZ</span>
+            <span className="conn-badge">
+              <span className={`dot dot--${status}`} />
+              {status === "open" ? "サーバー接続中" : status === "connecting" ? "接続しています…" : "再接続中…"}
+            </span>
+          </div>
+          <h1>発売日ならべ</h1>
+          <p className="entry__lead">
+            1983〜2023年の日本のゲーム <b>31,204本</b> から出題。お題のゲームが発売された日を予想して、手元のタイムラインの正しい位置へ差し込んでいくオンライン対戦クイズです。
+          </p>
+        </header>
+
+        {error && <p className="error error--banner">{error}</p>}
+
+        <section className="panel entry__profile">
+          <label className="entry__name-field">
+            <span className="field-label">プレイヤー名</span>
+            <input
+              className="text"
+              value={name}
+              maxLength={12}
+              placeholder="名前を入力（未入力なら「プレイヤー」）"
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+        </section>
+
+        <div className="entry__grid">
+          <section className="panel entry__card">
+            <div className="entry__card-body">
+              <span className="entry__step">HOST A ROOM</span>
+              <h2>新しい部屋をつくる</h2>
+              <p className="muted">
+                4文字の部屋コードを発行します。友達にコードや招待URLを送って、2〜6人で対戦できます。
+              </p>
+            </div>
+            <button type="button" className="primary" disabled={status !== "open" || waiting} onClick={create}>
+              新しい部屋を作る
+            </button>
+          </section>
+
+          <section className="panel entry__card">
+            <div className="entry__card-body">
+              <span className="entry__step">JOIN WITH CODE</span>
+              <h2>コードで部屋に入る</h2>
+              <p className="muted">部屋主から共有された4文字のコードを入力して参加します。</p>
+              <div className="join">
+                <input
+                  className="text text--code"
+                  value={joinCode}
+                  maxLength={4}
+                  placeholder="ABCD"
+                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && status === "open" && !waiting && joinCode.trim().length === 4) {
+                      join();
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className="primary join__btn"
+                  disabled={status !== "open" || waiting || joinCode.trim().length !== 4}
+                  onClick={join}
+                >
+                  参加する
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer className="entry__rules">
+          <div className="rule-item">
+            <b>1. お題を見る</b>
+            <span>ゲームタイトルと機種だけが表示され、発売日は伏せられています。</span>
+          </div>
+          <div className="rule-item">
+            <b>2. 位置を選ぶ</b>
+            <span>自分のタイムラインの「前・間・後」のどこに入るかを予想して配置します。</span>
+          </div>
+          <div className="rule-item">
+            <b>3. 目標枚数で勝利</b>
+            <span>正解すればカード獲得＆★トークン+1。先に目標枚数を並べた人の勝ち！</span>
+          </div>
+        </footer>
+
+        {onExit && (
+          <button type="button" className="link" onClick={onExit}>
+            ← 1台で遊ぶに戻る
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  if (!view || view.phase === "setup") {
+    return (
+      <Lobby
+        lobby={lobby}
+        myId={identity?.playerId ?? ""}
+        isHost={me ? lobby.hostId === me.playerId : false}
+        onStart={(config) => send({ t: "start", config })}
+        onLeave={leaveRoom}
+        error={error}
+      />
+    );
+  }
+
+  return (
+    <OnlineGame
+      view={view}
+      status={status}
+      error={error}
+      onPlace={(slot) => send({ t: "place", slot })}
+      onSkip={() => send({ t: "skip" })}
+      onBuy={() => send({ t: "buy" })}
+      onNext={() => send({ t: "next" })}
+      onLeave={leaveRoom}
+      onRestart={() => {
+        leaveRoom();
+        onExit?.();
+      }}
+    />
+  );
+}
+
+function Lobby({
+  lobby,
+  myId,
+  isHost,
+  onStart,
+  onLeave,
+  error,
+}: {
+  lobby: { code: string; seats: SeatPublic[] };
+  myId: string;
+  isHost: boolean;
+  onStart: (config: { targetCards: number; tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]]; tokensEnabled: boolean }) => void;
+  onLeave: () => void;
+  error: string | null;
+}) {
+  const [targetCards, setTargetCards] = useState(10);
+  const [difficulty, setDifficulty] = useState(1);
+  const [tokensEnabled, setTokensEnabled] = useState(true);
+  const [copied, setCopied] = useState<"link" | "code" | null>(null);
+
+  const TIERS: { label: string; sub: string; count: string; tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]] }[] = [
+    { label: "定番だけ", sub: "誰でも知ってる有名作のみ", count: "799本", tiers: [3] },
+    { label: "定番＋標準", sub: "定番に中堅タイトルも混ぜる", count: "4,495本", tiers: [3, 2] },
+    { label: "全タイトル", sub: "マニア向け・ハード本体も含む全部入り", count: "31,204本", tiers: [3, 2, 1] },
+  ];
+
+  const link = `${location.origin}${location.pathname}?room=${lobby.code}`;
+
+  const copyText = (text: string, kind: "link" | "code") => {
+    void navigator.clipboard?.writeText(text);
+    setCopied(kind);
+    window.setTimeout(() => setCopied((prev) => (prev === kind ? null : prev)), 1800);
+  };
+
+  return (
+    <div className="lobby">
+      <header className="lobby__bar">
+        <div>
+          <span className="entry__eyebrow">WAITING LOBBY</span>
+          <h1>対戦ロビー</h1>
+        </div>
+        <button type="button" className="ghost-btn" onClick={onLeave}>
+          部屋を出る
+        </button>
+      </header>
+
+      {error && <p className="error error--banner">{error}</p>}
+
+      <div className="lobby__grid">
+        <section className="panel lobby__left">
+          <div className="code-card">
+            <span className="field-label">ROOM CODE</span>
+            <div className="code-card__row">
+              <strong className="room-code">{lobby.code}</strong>
+              <div className="code-card__actions">
+                <button type="button" className="ghost-btn ghost-btn--sm" onClick={() => copyText(lobby.code, "code")}>
+                  {copied === "code" ? "✓ コードをコピーしました" : "コードをコピー"}
+                </button>
+                <button type="button" className="ghost-btn ghost-btn--sm" onClick={() => copyText(link, "link")}>
+                  {copied === "link" ? "✓ 招待URLをコピーしました" : "招待URLをコピー"}
+                </button>
+              </div>
+            </div>
+            <p className="code-card__url muted">{link}</p>
+          </div>
+
+          <div className="lobby__members">
+            <div className="lobby__members-head">
+              <h2>参加メンバー</h2>
+              <span className="muted">{lobby.seats.length} / 6 人</span>
+            </div>
+            <ul className="seats">
+              {lobby.seats.map((seat, idx) => (
+                <li key={seat.playerId} className={seat.connected ? "" : "seat--off"}>
+                  <span className="seat__no">{idx + 1}</span>
+                  <span className="seat__name">{seat.name}</span>
+                  {seat.playerId === myId && <span className="badge badge--you">あなた</span>}
+                  {seat.host && <span className="badge badge--host">部屋主</span>}
+                  {!seat.connected && <span className="seat__off">切断中</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="panel lobby__right">
+          <h2>ルール設定</h2>
+
+          <div className="setting-group">
+            <span className="field-label">勝利条件（並べる枚数）</span>
+            <div className="chips">
+              {[
+                { n: 5, tag: "短め" },
+                { n: 7, tag: "標準" },
+                { n: 10, tag: "公式ルール" },
+                { n: 15, tag: "じっくり" },
+              ].map(({ n, tag }) => (
+                <button
+                  key={n}
+                  type="button"
+                  disabled={!isHost}
+                  className={`chip${targetCards === n ? " chip--on" : ""}`}
+                  onClick={() => setTargetCards(n)}
+                >
+                  <b>{n}枚</b>
+                  <small>{tag}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setting-group">
+            <span className="field-label">出題デッキ（知名度フィルタ）</span>
+            <div className="tier-list">
+              {TIERS.map((t, i) => (
+                <button
+                  key={t.label}
+                  type="button"
+                  disabled={!isHost}
+                  className={`tier-option${difficulty === i ? " tier-option--on" : ""}`}
+                  onClick={() => setDifficulty(i)}
+                >
+                  <div className="tier-option__top">
+                    <b>{t.label}</b>
+                    <span className="tier-option__count">{t.count}</span>
+                  </div>
+                  <small>{t.sub}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setting-group">
+            <label className="toggle">
+              <input
+                type="checkbox"
+                disabled={!isHost}
+                checked={tokensEnabled}
+                onChange={(e) => setTokensEnabled(e.target.checked)}
+              />
+              <span>
+                <b>★トークンを使う</b>
+                <small className="toggle__sub">（★1でパス引き直し、★3で無条件獲得）</small>
+              </span>
+            </label>
+          </div>
+
+          {isHost ? (
+            <button
+              type="button"
+              className="primary lobby__start"
+              disabled={lobby.seats.length < 2}
+              onClick={() => onStart({ targetCards, tiers: TIERS[difficulty].tiers, tokensEnabled })}
+            >
+              {lobby.seats.length < 2 ? "2人以上そろうと開始できます（待機中…）" : "この設定でゲーム開始！"}
+            </button>
+          ) : (
+            <div className="lobby__wait-box">
+              部屋主が設定を選んで開始するのを待っています…
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
