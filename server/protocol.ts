@@ -60,7 +60,7 @@ export type ClientMessage =
   | { t: "start"; config: Omit<GameConfig, "playerNames"> }
   | { t: "place"; slot: number }
   | { t: "skip" }
-  | { t: "buy" }
   | { t: "next" }
   | { t: "ping" }
   | { t: "leave" };
+

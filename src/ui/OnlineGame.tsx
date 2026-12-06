@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import type { ClientView } from "../../server/protocol";
-import { BUY_COST } from "../game/game";
 import { eraLabel, formatDate, formatNumeric, weekday } from "../game/timeline";
 import type { Card } from "../game/types";
 import GameCard from "./GameCard";
@@ -11,7 +10,6 @@ type Props = {
   error?: string | null;
   onPlace: (slot: number) => void;
   onSkip: () => void;
-  onBuy: () => void;
   onNext: () => void;
   onLeave: () => void;
   onRestart: () => void;
@@ -34,7 +32,7 @@ function slotRangeHint(prevDate: string | undefined, nextDate: string | undefine
   return `${shortSlashDate(prevDate!)} 〜 ${shortSlashDate(nextDate!)} の間`;
 }
 
-export default function OnlineGame({ view, status, error, onPlace, onSkip, onBuy, onNext, onLeave, onRestart }: Props) {
+export default function OnlineGame({ view, status, error, onPlace, onSkip, onNext, onLeave, onRestart }: Props) {
   const current = view.players[view.turn];
   const me = view.players.find((p) => p.id === view.youId);
   const isMyTurn = current?.id === view.youId;
@@ -320,20 +318,11 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onBuy
                     <span className="action-btn__title">パスして引き直す</span>
                     <span className="action-btn__cost">★1 消費</span>
                   </button>
-                  <button
-                    type="button"
-                    className="action-btn action-btn--buy"
-                    disabled={me.tokens < BUY_COST}
-                    onClick={onBuy}
-                    title="年を当てずに正解の位置へ直接獲得します"
-                  >
-                    <span className="action-btn__title">無条件で獲得する</span>
-                    <span className="action-btn__cost">★{BUY_COST} 消費</span>
-                  </button>
+
                 </div>
               ) : (
                 <p className="token-box__hint">
-                  自分の手番で ★1 パス引き直し / ★{BUY_COST} 無条件獲得 が使えます（正解ごとに ★+1）
+                  自分の手番で ★1 を使ってパス（引き直し）ができます（正解ごとに ★+1）
                 </p>
               )}
             </section>
@@ -468,3 +457,4 @@ function Slot({
     </div>
   );
 }
+

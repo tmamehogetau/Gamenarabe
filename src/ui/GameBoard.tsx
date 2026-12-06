@@ -1,5 +1,4 @@
 import type { Dispatch, ReactNode } from "react";
-import { BUY_COST } from "../game/game";
 import { formatDate, weekday } from "../game/timeline";
 import type { Action } from "../game/game";
 import type { Card, GameState } from "../game/types";
@@ -121,14 +120,7 @@ export default function GameBoard({ state, dispatch }: Props) {
           >
             スキップ（1枚）
           </button>
-          <button
-            type="button"
-            className="ghost-btn"
-            disabled={tokens < BUY_COST}
-            onClick={() => dispatch({ type: "buy" })}
-          >
-            トークン{BUY_COST}枚で獲得
-          </button>
+
         </footer>
       )}
 
@@ -177,3 +169,4 @@ function GhostCard({ label, card }: { label: string; card: Card }) {
     </div>
   );
 }
+

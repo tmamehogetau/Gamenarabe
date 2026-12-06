@@ -117,9 +117,7 @@ export class Room {
       case "skip":
         next = reduce(state, { type: "skip" });
         break;
-      case "buy":
-        next = reduce(state, { type: "buy" });
-        break;
+
       case "next":
         next = reduce(state, { type: "next" });
         break;
@@ -232,3 +230,4 @@ export class RoomManager {
     return this.rooms.size;
   }
 }
+

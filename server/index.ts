@@ -206,7 +206,7 @@ async function main(): Promise<void> {
 
         case "place":
         case "skip":
-        case "buy":
+
         case "next": {
           if (!room) throw new RoomError("no_session", "先に部屋へ入ってください");
           room.act(seat, message);
@@ -291,4 +291,5 @@ main().catch((error) => {
   console.error(error);
   process.exit(1);
 });
+
 

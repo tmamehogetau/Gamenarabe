@@ -234,6 +234,19 @@ async function main() {
     console.warn("gamerslist.json が無いので読者ランキングは使いません");
   }
 
+  // 日本語版Wikipedia のページビュー（直近12ヶ月）。記事への注目度を標準の底上げに使う
+  let pageviews = new Map();
+  try {
+    const pv = JSON.parse(await readFile(VIEWS, "utf8"));
+    for (const [key, article] of Object.entries(pv.labels ?? {})) {
+      const v = pv.articles?.[article];
+      if (typeof v === "number") pageviews.set(key, v);
+    }
+    console.log(`ページビュー: ${pageviews.size} タイトル（${pv.window?.start}-${pv.window?.end}）`);
+  } catch {
+    console.warn("pageviews.json が無いのでページビューは使いません");
+  }
+
   // ゲームカタログ@Wiki で「良作」と判定されている作品（標準の底上げに使う）
   let catalogGood = new Set();
   let catalogRated = new Set();
@@ -290,7 +303,8 @@ async function main() {
     const apps = appExact.get(normalizeTitle(r.g.t)) ?? 0;
     const key = normalizeTitle(r.g.t);
     const inCatalog = catalogGood.has(key) || catalogRated.has(key);
-    let tier = isCanon.has(r.g.t) ? 3 : (r.own ?? 0) >= A_SALES || apps >= 1 || r.sl >= A_MIN || inCatalog ? 2 : 1;
+    const views = pageviews.get(key) ?? 0;
+    let tier = isCanon.has(r.g.t) ? 3 : (r.own ?? 0) >= A_SALES || apps >= 1 || r.sl >= A_MIN || inCatalog || views >= A_VIEWS ? 2 : 1;
 
     if (FORCE_B.has(r.g.t)) tier = 1;
 
@@ -352,6 +366,7 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
 
 
 

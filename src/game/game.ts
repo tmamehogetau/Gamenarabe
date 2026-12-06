@@ -1,15 +1,15 @@
-import { correctSlot, insertAt, validSlots } from "./timeline";
+import { insertAt, validSlots } from "./timeline";
 import type { Card, GameConfig, GameState, Player } from "./types";
 
 export const MAX_TOKENS = 5;
-export const BUY_COST = 3;
+/** 自分の山がこの枚数に達するまでは、同じ年のカードを避けて配る */
+export const SAME_YEAR_GUARD = 3;
 
 export type Action =
   | { type: "start"; config: GameConfig; deck: Card[]; rand?: () => number }
   | { type: "place"; slot: number }
   | { type: "next" }
   | { type: "skip" }
-  | { type: "buy" }
   | { type: "restart" };
 
 export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
@@ -36,16 +36,44 @@ export function initialState(): GameState {
   };
 }
 
-function draw(deck: Card[], discard: Card[], rand: () => number): { card: Card | null; deck: Card[]; discard: Card[] } {
-  const pool = deck.slice();
+/**
+ * 山札から1枚引く。
+ * avoidYears に入っている年（＝自分の山にある年）のカードは、
+ * 山の枚数が少ないうちは避けて山札の末尾へ回す。
+ */
+function draw(
+  deck: Card[],
+  discard: Card[],
+  rand: () => number,
+  avoidYears: Set<string> = new Set(),
+): { card: Card | null; deck: Card[]; discard: Card[] } {
+  let pool = deck.slice();
   let trash = discard.slice();
   if (pool.length === 0) {
     if (trash.length === 0) return { card: null, deck: [], discard: [] };
-    pool.push(...shuffle(trash, rand));
+    pool = shuffle(trash, rand);
     trash = [];
   }
+  let attempts = 0;
+  while (attempts < pool.length) {
+    const card = pool.shift()!;
+    if (avoidYears.has(card.date.slice(0, 4))) {
+      pool.push(card);
+      attempts += 1;
+      continue;
+    }
+    return { card, deck: pool, discard: trash };
+  }
+  // 全部その年だった場合はそのまま配る（無限ループを避ける）
   const card = pool.shift() ?? null;
   return { card, deck: pool, discard: trash };
+}
+
+/** そのプレイヤーが「同じ年を避ける」対象になっているか。山が3枚未満のときだけ避ける */
+function avoidYearsFor(state: GameState, playerIndex: number): Set<string> {
+  const timeline = state.players[playerIndex]?.timeline ?? [];
+  if (timeline.length >= SAME_YEAR_GUARD) return new Set();
+  return new Set(timeline.map((c) => c.date.slice(0, 4)));
 }
 
 function withPlayers(players: Player[], index: number, patch: (p: Player) => Player): Player[] {
@@ -67,7 +95,7 @@ function startGame(config: GameConfig, deck: Card[], rand: () => number): GameSt
     if (first) player.timeline = [first];
   }
 
-  const drawn = draw(pool, [], rand);
+  const drawn = draw(pool, [], rand, avoidYearsFor({ ...initialState(), players }, 0));
   return {
     ...initialState(),
     phase: drawn.card ? "placing" : "finished",
@@ -85,7 +113,7 @@ function startGame(config: GameConfig, deck: Card[], rand: () => number): GameSt
 
 function advance(state: GameState, rand: () => number): GameState {
   const nextTurn = (state.turn + 1) % state.players.length;
-  const drawn = draw(state.deck, state.discard, rand);
+  const drawn = draw(state.deck, state.discard, rand, avoidYearsFor(state, nextTurn));
   if (!drawn.card) {
     return { ...state, phase: "finished", turn: nextTurn, pending: null };
   }
@@ -159,7 +187,7 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       if (player.tokens < 1) return state;
       const players = withPlayers(state.players, state.turn, (p) => ({ ...p, tokens: p.tokens - 1 }));
       const skipped = state.pending;
-      const drawn = draw(state.deck, [...state.discard, skipped], rand);
+      const drawn = draw(state.deck, [...state.discard, skipped], rand, avoidYearsFor(state, state.turn));
       return {
         ...state,
         players,
@@ -171,30 +199,6 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       };
     }
 
-    case "buy": {
-      if (state.phase !== "placing" || !state.pending) return state;
-      if (!state.config.tokensEnabled) return state;
-      const player = state.players[state.turn];
-      if (player.tokens < BUY_COST) return state;
-      const pending = state.pending;
-      const slot = correctSlot(player.timeline, pending.date) ?? player.timeline.length;
-      const timeline = insertAt(player.timeline, slot, pending);
-      const players = withPlayers(state.players, state.turn, (p) => ({
-        ...p,
-        timeline,
-        tokens: p.tokens - BUY_COST,
-      }));
-      const won = timeline.length >= state.config.targetCards;
-      return {
-        ...state,
-        phase: won ? "finished" : "revealed",
-        players,
-        pending: null,
-        winner: won ? players[state.turn] : null,
-        result: { card: pending, slot, correct: true, validSlots: validSlots(player.timeline, pending.date) },
-        log: [`${player.name} がトークン${BUY_COST}枚で獲得（${pending.title} / ${pending.date}）`, ...state.log].slice(0, 30),
-      };
-    }
 
     case "restart":
       return initialState();
@@ -203,3 +207,4 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       return state;
   }
 }
+

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUY_COST, initialState, reduce, shuffle } from "./game";
+import { initialState, reduce, shuffle, SAME_YEAR_GUARD } from "./game";
 import type { Card, GameConfig } from "./types";
 
 const card = (id: number, title: string, date: string): Card => ({
@@ -105,28 +105,38 @@ describe("トークン", () => {
     expect(s.pending!.id).toBe(id);
   });
 
-  it("3枚で山札のカードを正しい位置に獲得できる", () => {
-    let s = reduce(initialState(), { type: "start", config: config(), deck: deck(), rand: seeded() });
-    s = { ...s, players: s.players.map((p, i) => (i === 0 ? { ...p, tokens: 3 } : p)) };
-    s = reduce(s, { type: "buy" });
-    expect(s.players[0].tokens).toBe(0);
-    expect(s.players[0].timeline).toHaveLength(2);
-    const dates = s.players[0].timeline.map((c) => c.date);
-    expect(dates).toEqual(dates.slice().sort());
-  });
-
-  it("トークン無効なら購入もスキップもできない", () => {
+  it("トークン無効ならスキップできない", () => {
     let s = reduce(initialState(), { type: "start", config: config({ tokensEnabled: false }), deck: deck(), rand: seeded() });
     s = { ...s, players: s.players.map((p) => ({ ...p, tokens: 5 })) };
     const id = s.pending!.id;
-    s = reduce(s, { type: "buy" });
-    expect(s.pending!.id).toBe(id);
     s = reduce(s, { type: "skip" });
     expect(s.pending!.id).toBe(id);
   });
+});
 
-  it("購入コストは3枚", () => {
-    expect(BUY_COST).toBe(3);
+describe("同じ年を避ける配り方", () => {
+  it("山が3枚未満のあいだは、同じ年のカードが配られない", () => {
+    // すべて1990年のカードと、1999年のカードを混ぜた山
+    const mixed = [
+      ...Array.from({ length: 6 }, (_, i) => card(200 + i, `S${i}`, "1990-04-01")),
+      ...Array.from({ length: 6 }, (_, i) => card(300 + i, `T${i}`, "1999-07-01")),
+    ];
+    let s = reduce(initialState(), { type: "start", config: config(), deck: mixed, rand: seeded() });
+    const startYear = s.players[0].timeline[0].date.slice(0, 4);
+    expect(s.players[0].timeline).toHaveLength(1);
+    expect(s.pending!.date.slice(0, 4)).not.toBe(startYear);
+  });
+
+  it("山が3枚になったら同じ年も出る", () => {
+    let s = reduce(initialState(), { type: "start", config: config(), deck: deck(), rand: seeded() });
+    s = { ...s, players: s.players.map((p, i) => (i === 0 ? { ...p, timeline: [
+      card(900, "A", "1990-01-01"),
+      card(901, "B", "1991-01-01"),
+      card(902, "C", "1992-01-01"),
+    ] } : p)) };
+    expect(s.players[0].timeline.length).toBeGreaterThanOrEqual(SAME_YEAR_GUARD);
+    const next = reduce(s, { type: "next" });
+    expect(next.pending).not.toBeNull();
   });
 });
 
@@ -140,3 +150,4 @@ describe("山札", () => {
     expect(s.deck.length).toBeGreaterThanOrEqual(0);
   });
 });
+

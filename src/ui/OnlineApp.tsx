@@ -239,7 +239,6 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
       error={error}
       onPlace={(slot) => send({ t: "place", slot })}
       onSkip={() => send({ t: "skip" })}
-      onBuy={() => send({ t: "buy" })}
       onNext={() => send({ t: "next" })}
       onLeave={leaveRoom}
       onRestart={() => {
@@ -399,7 +398,7 @@ function Lobby({
               />
               <span>
                 <b>★トークンを使う</b>
-                <small className="toggle__sub">（★1でパス引き直し、★3で無条件獲得）</small>
+                <small className="toggle__sub">（★1でパスして引き直し）</small>
               </span>
             </label>
           </div>
@@ -423,4 +422,5 @@ function Lobby({
     </div>
   );
 }
+
 
