@@ -282,7 +282,7 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
               </div>
               <p className="verdict__note">
                 {view.result.correct
-                  ? `${current?.name} さんのタイムラインに加わりました（トークン +1）`
+                  ? `${current?.name} さんのタイムラインに加わりました`
                   : `[${view.result.slot + 1}] に置きましたが、正解は [${view.result.validSlots[0] + 1}] の位置でした`}
               </p>
               {isMyTurn ? (
@@ -322,7 +322,7 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
                 </div>
               ) : (
                 <p className="token-box__hint">
-                  自分の手番で ★1 を使ってパス（引き直し）ができます（正解ごとに ★+1）
+                  自分の手番で ★1 を使ってパス（引き直し）ができます（不正解すると ★+1）
                 </p>
               )}
             </section>
@@ -457,4 +457,5 @@ function Slot({
     </div>
   );
 }
+
 

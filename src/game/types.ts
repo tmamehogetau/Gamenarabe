@@ -25,7 +25,7 @@ export type GameConfig = {
   targetCards: number;
   /** 使う難易度（1=マニア, 2=標準, 3=定番） */
   tiers: FameTier[];
-  /** トークン（スキップ・3枚交換）を使うか */
+  /** トークン（不正解でもらえるパス用）を使うか */
   tokensEnabled: boolean;
 };
 
@@ -55,3 +55,4 @@ export const DEFAULT_CONFIG: GameConfig = {
   tiers: [3, 2],
   tokensEnabled: true,
 };
+

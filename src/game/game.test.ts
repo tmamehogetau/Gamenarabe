@@ -85,6 +85,35 @@ describe("ゲーム進行", () => {
 });
 
 describe("トークン", () => {
+  it("不正解だとトークンが1枚増える", () => {
+    let s = reduce(initialState(), { type: "start", config: config(), deck: deck(), rand: seeded() });
+    const before = s.players[0].tokens;
+    const pending = s.pending!;
+    const wrongSlot = pending.date < s.players[0].timeline[0].date ? 1 : 0;
+    s = reduce(s, { type: "place", slot: wrongSlot });
+    expect(s.result?.correct).toBe(false);
+    expect(s.players[0].tokens).toBe(before + 1);
+  });
+
+  it("正解ではトークンが増えない", () => {
+    let s = reduce(initialState(), { type: "start", config: config(), deck: deck(), rand: seeded() });
+    const before = s.players[0].tokens;
+    const pending = s.pending!;
+    const slot = pending.date < s.players[0].timeline[0].date ? 0 : 1;
+    s = reduce(s, { type: "place", slot });
+    expect(s.result?.correct).toBe(true);
+    expect(s.players[0].tokens).toBe(before);
+  });
+
+  it("不正解でもトークンは5枚を超えない", () => {
+    let s = reduce(initialState(), { type: "start", config: config(), deck: deck(), rand: seeded() });
+    s = { ...s, players: s.players.map((p, i) => (i === 0 ? { ...p, tokens: 5 } : p)) };
+    const pending = s.pending!;
+    const wrongSlot = pending.date < s.players[0].timeline[0].date ? 1 : 0;
+    s = reduce(s, { type: "place", slot: wrongSlot });
+    expect(s.players[0].tokens).toBe(5);
+  });
+
   it("スキップで1枚消費して引き直す", () => {
     let s = reduce(initialState(), { type: "start", config: config(), deck: deck(), rand: seeded() });
     const before = s.pending!.id;
@@ -150,4 +179,5 @@ describe("山札", () => {
     expect(s.deck.length).toBeGreaterThanOrEqual(0);
   });
 });
+
 

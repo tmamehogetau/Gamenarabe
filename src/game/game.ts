@@ -142,9 +142,13 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       const result = { card: pending, slot: action.slot, correct: ok, validSlots: slots };
 
       if (!ok) {
+        // 不正解のときにトークンが1枚増える（お詫びのドロー）
+        const tokens = state.config.tokensEnabled ? Math.min(MAX_TOKENS, player.tokens + 1) : player.tokens;
+        const players = withPlayers(state.players, state.turn, (p) => ({ ...p, tokens }));
         return {
           ...state,
           phase: "revealed",
+          players,
           pending: null,
           discard: [...state.discard, pending],
           result,
@@ -156,8 +160,7 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       }
 
       const timeline = insertAt(player.timeline, action.slot, pending);
-      const tokens = state.config.tokensEnabled ? Math.min(MAX_TOKENS, player.tokens + 1) : player.tokens;
-      const players = withPlayers(state.players, state.turn, (p) => ({ ...p, timeline, tokens }));
+      const players = withPlayers(state.players, state.turn, (p) => ({ ...p, timeline }));
       const won = timeline.length >= state.config.targetCards;
       const me = players[state.turn];
 

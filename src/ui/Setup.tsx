@@ -143,7 +143,7 @@ export default function Setup({ onStart, poolSize, source, onOnline }: Props) {
             checked={tokensEnabled}
             onChange={(e) => setTokensEnabled(e.target.checked)}
           />
-          <span>トークンを使う（スキップ・3枚で獲得）</span>
+          <span>トークンを使う（不正解でもらえて、1枚でパス）</span>
         </label>
       </section>
 
@@ -162,3 +162,4 @@ export default function Setup({ onStart, poolSize, source, onOnline }: Props) {
     </div>
   );
 }
+

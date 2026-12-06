@@ -205,7 +205,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
           </div>
           <div className="rule-item">
             <b>3. 目標枚数で勝利</b>
-            <span>正解すればカード獲得＆★トークン+1。先に目標枚数を並べた人の勝ち！</span>
+            <span>正解すればカード獲得。間違えると★トークンが1枚もらえます。先に目標枚数を並べた人の勝ち！</span>
           </div>
         </footer>
 
@@ -422,5 +422,6 @@ function Lobby({
     </div>
   );
 }
+
 
 

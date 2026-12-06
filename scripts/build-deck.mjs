@@ -270,9 +270,15 @@ async function main() {
   const slByTitle = new Map();
   const records = [];
   let skippedHardware = 0;
+  let skippedYearTitles = 0;
   for (const g of src.games) {
     if (DROP_HARDWARE && HARDWARE.has(g.t)) {
       skippedHardware += 1;
+      continue;
+    }
+    // 「バイオハザード（2002）」のような、原題と区別するための年号付きタイトルは出題しない
+    if (/[（(]\d{4}[）)]\s*$/.test(g.t)) {
+      skippedYearTitles += 1;
       continue;
     }
     const hit = lookup(g.t);
@@ -308,6 +314,9 @@ async function main() {
     let tier = isCanon.has(r.g.t) ? 3 : (r.own ?? 0) >= A_SALES || apps >= 1 || r.sl >= A_MIN || inCatalog || views >= A_VIEWS ? 2 : 1;
 
     if (FORCE_B.has(r.g.t)) tier = 1;
+
+    // 検定・資格系の実用ソフトは、売れていても「定番のゲーム」としては扱わない
+    if (tier === 3 && /検定|漢検|英検|資格/.test(r.g.t)) tier = 2;
 
     if (r.isVariant) {
       tier = Math.min(tier, 2);
@@ -387,6 +396,8 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
+
 
 
 
