@@ -1,0 +1,7843 @@
+{
+ "source": "レトロゲームのしおり(https://retrogamebm.com/ranking/)",
+ "fetchedAt": "2026-12-06T00:15:04.357Z",
+ "count": 1306,
+ "entries": [
+  {
+   "title": "あつまれ どうぶつの森",
+   "sales": 846.9,
+   "date": "2020-03-20",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "スーパーマリオブラザーズ",
+   "sales": 681,
+   "date": "1985-09-13",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "マリオカート8 デラックス",
+   "sales": 660.2,
+   "date": "2017-04-28",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "New スーパーマリオブラザーズ",
+   "sales": 649,
+   "date": "2006-05-25",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "大乱闘スマッシュブラザーズ SPECIAL",
+   "sales": 594.6,
+   "date": "2018-12-07",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "おいでよ どうぶつの森",
+   "sales": 535,
+   "date": "2005-11-23",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "東北大学未来科学技術共同研究センター川島隆太教授監修 もっと脳を鍛える大人のDSトレーニング",
+   "sales": 510,
+   "date": "2005-12-29",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "New スーパーマリオブラザーズ Wii",
+   "sales": 467,
+   "date": "2009-12-03",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スプラトゥーン3",
+   "sales": 457.4,
+   "date": "2022-09-09",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "モンスターハンターポータブル 3rd",
+   "sales": 450.3,
+   "date": "2010-12-01",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "とびだせ どうぶつの森",
+   "sales": 447.7,
+   "date": "2012-11-08",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ドラゴンクエストIX 星空の守り人",
+   "sales": 440,
+   "date": "2009-07-11",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "Minecraft",
+   "sales": 427,
+   "date": "2018-06-21",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "テトリス",
+   "sales": 424,
+   "date": "1989-06-14",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スーパーマリオランド",
+   "sales": 419,
+   "date": "1989-04-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ポケットモンスター 赤",
+   "sales": 418,
+   "date": "1996-02-27",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スプラトゥーン2",
+   "sales": 412.1,
+   "date": "2017-07-21",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ポケットモンスター 緑",
+   "sales": 404,
+   "date": "1996-02-27",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "マリオカートDS",
+   "sales": 402,
+   "date": "2005-12-08",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "東北大学未来科学技術共同研究センター川島隆太教授監修 脳を鍛える大人のDSトレーニング",
+   "sales": 396,
+   "date": "2005-05-19",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ドラゴンクエストVII エデンの戦士たち",
+   "sales": 389.3,
+   "date": "2000-08-26",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "マリオカートWii",
+   "sales": 383,
+   "date": "2008-04-10",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーマリオカート",
+   "sales": 382,
+   "date": "1992-08-27",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ドラゴンクエストIII そして伝説へ…",
+   "sales": 380,
+   "date": "1988-02-10",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "Wii Sports",
+   "sales": 379,
+   "date": "2006-12-02",
+   "hardware": "Wii"
+  },
+  {
+   "title": "リングフィット アドベンチャー",
+   "sales": 377.1,
+   "date": "2019-10-18",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "トモダチコレクション",
+   "sales": 376,
+   "date": "2009-06-18",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ポケットモンスター 銀",
+   "sales": 364,
+   "date": "1999-11-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "Wii Fit",
+   "sales": 360,
+   "date": "2007-12-01",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ドラゴンクエストVIII 空と海と大地と呪われし姫君",
+   "sales": 355.5,
+   "date": "2004-11-27",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "スーパーマリオワールド",
+   "sales": 355,
+   "date": "1990-11-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "モンスターハンター4",
+   "sales": 354.2,
+   "date": "2013-09-14",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ポケットモンスター 金",
+   "sales": 353,
+   "date": "1999-11-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ファイナルファンタジーVIII",
+   "sales": 350.2,
+   "date": "1999-02-11",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ファイナルファンタジーVII",
+   "sales": 327.7,
+   "date": "1997-01-31",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ドラゴンクエストVI 幻の大地",
+   "sales": 320,
+   "date": "1995-12-09",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ポケットモンスター ダイヤモンド",
+   "sales": 318,
+   "date": "2006-09-28",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ポケットモンスター ピカチュウ",
+   "sales": 316,
+   "date": "1998-09-12",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "桃太郎電鉄 〜昭和 平成 令和も定番!〜",
+   "sales": 311.6,
+   "date": "2020-11-19",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ドラゴンクエストIV 導かれし者たち",
+   "sales": 304,
+   "date": "1990-02-11",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "スーパードンキーコング",
+   "sales": 300,
+   "date": "1994-11-26",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ストリートファイターII",
+   "sales": 290,
+   "date": "1992-06-10",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "はじめてのWii",
+   "sales": 290,
+   "date": "2006-12-02",
+   "hardware": "Wii"
+  },
+  {
+   "title": "モンスターハンタークロス",
+   "sales": 283.3,
+   "date": "2015-11-28",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ドラゴンクエストV 天空の花嫁",
+   "sales": 280,
+   "date": "1992-09-27",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ファイナルファンタジーIX",
+   "sales": 270.7,
+   "date": "2000-07-07",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "スーパーマリオランド2 6つの金貨",
+   "sales": 270,
+   "date": "1992-10-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "マリオカート ワールド",
+   "sales": 266.8,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ポケットモンスター プラチナ",
+   "sales": 265,
+   "date": "2008-09-13",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "スーパーマリオ オデッセイ",
+   "sales": 263,
+   "date": "2017-10-27",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ポケットモンスター パール",
+   "sales": 262,
+   "date": "2006-09-28",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "大乱闘スマッシュブラザーズ for Nintendo 3DS",
+   "sales": 261.4,
+   "date": "2014-09-13",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ポケットモンスター サファイア",
+   "sales": 261,
+   "date": "2002-11-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "モンスターハンター4G",
+   "sales": 255.7,
+   "date": "2014-10-11",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ポケットモンスター ルビー",
+   "sales": 255,
+   "date": "2002-11-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "妖怪ウォッチ2 真打",
+   "sales": 253.9,
+   "date": "2014-12-13",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "Wii Fit Plus",
+   "sales": 251,
+   "date": "2009-10-01",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ゴルフ",
+   "sales": 246,
+   "date": "1984-05-01",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ゴルフ",
+   "sales": 246,
+   "date": "1989-11-28",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "大乱闘スマッシュブラザーズX",
+   "sales": 246,
+   "date": "2008-01-31",
+   "hardware": "Wii"
+  },
+  {
+   "title": "モンスターハンターポータブル 2nd G",
+   "sales": 245.3,
+   "date": "2008-03-27",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "Pokémon LEGENDS アルセウス",
+   "sales": 244.3,
+   "date": "2022-01-28",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "Wii Party",
+   "sales": 243,
+   "date": "2010-07-08",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ドラゴンクエストII 悪霊の神々",
+   "sales": 240,
+   "date": "1987-01-26",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "スーパー マリオパーティ",
+   "sales": 235.2,
+   "date": "2018-10-05",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ベースボール",
+   "sales": 235,
+   "date": "1983-12-07",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "モンスターハンターライズ",
+   "sales": 232.6,
+   "date": "2021-03-26",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ファイナルファンタジーX",
+   "sales": 232.5,
+   "date": "2001-07-19",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ファイナルファンタジーXII",
+   "sales": 232.3,
+   "date": "2006-03-16",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ テリーのワンダーランド",
+   "sales": 230,
+   "date": "1998-09-25",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "マリオカート64",
+   "sales": 224,
+   "date": "1996-12-14",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "スーパードンキーコング2 ディクシー&#038;ディディー",
+   "sales": 221,
+   "date": "1995-11-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ポケットモンスター エメラルド",
+   "sales": 218.9,
+   "date": "2004-09-16",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "グランツーリスモ",
+   "sales": 218.6,
+   "date": "1997-12-23",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "マリオパーティDS",
+   "sales": 216,
+   "date": "2007-11-08",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "バイオハザード2",
+   "sales": 215.5,
+   "date": "1998-01-29",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "麻雀",
+   "sales": 213,
+   "date": "1983-08-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "スーパーマリオコレクション",
+   "sales": 212,
+   "date": "1993-07-14",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ストリートファイターIIターボ HYPER FIGHTING",
+   "sales": 210,
+   "date": "1993-07-11",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ゼルダの伝説 ティアーズ オブ ザ キングダム",
+   "sales": 209.2,
+   "date": "2023-05-12",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "スーパーマリオブラザーズ ワンダー",
+   "sales": 206,
+   "date": "2023-10-20",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "プロ野球ファミリースタジアム",
+   "sales": 205,
+   "date": "1986-12-10",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "クロノ・トリガー",
+   "sales": 203,
+   "date": "1995-03-11",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ポケットモンスター ソウルシルバー",
+   "sales": 203,
+   "date": "2009-09-12",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ポケットモンスター 青",
+   "sales": 201,
+   "date": "1996-10-15",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ニンテンドウオールスター!大乱闘スマッシュブラザーズ",
+   "sales": 197,
+   "date": "1999-01-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "リズム天国ゴールド",
+   "sales": 197,
+   "date": "2008-07-31",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ファイナルファンタジーX-2",
+   "sales": 196.1,
+   "date": "2003-03-13",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "スーパーマリオ 3Dランド",
+   "sales": 194.6,
+   "date": "2011-11-03",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "モンスターハンター:ワールド",
+   "sales": 194.3,
+   "date": "2018-01-26",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "アレイウェイ",
+   "sales": 194,
+   "date": "1989-04-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スーパーマリオ64",
+   "sales": 192,
+   "date": "1996-06-23",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ファイナルファンタジーXIII",
+   "sales": 190.6,
+   "date": "2009-12-17",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ポケットモンスター クリスタルバージョン",
+   "sales": 185,
+   "date": "2000-12-14",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ポケットモンスター ハートゴールド",
+   "sales": 185,
+   "date": "2009-09-12",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "みんなのGOLF",
+   "sales": 177.8,
+   "date": "1997-07-17",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "スーパーマリオ ヨッシーアイランド",
+   "sales": 177,
+   "date": "1995-08-05",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "スーパードンキーコング3 謎のクレミス島",
+   "sales": 177,
+   "date": "1996-11-23",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "Nintendo Switch Sports",
+   "sales": 175.3,
+   "date": "2022-04-29",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ドラゴンクエストXI 過ぎ去りし時を求めて",
+   "sales": 174.5,
+   "date": "2017-07-29",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ダービースタリオン",
+   "sales": 172.5,
+   "date": "1997-07-17",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "モンスターハンターポータブル 2nd",
+   "sales": 172.3,
+   "date": "2007-02-22",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "星のカービィ",
+   "sales": 172,
+   "date": "1992-04-27",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "トモダチコレクション 新生活",
+   "sales": 170.6,
+   "date": "2013-04-18",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "バーチャファイター2",
+   "sales": 170.4,
+   "date": "1995-12-01",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "す〜ぱ〜ぷよぷよ",
+   "sales": 170,
+   "date": "1993-12-10",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "監修 日本常識力検定協会 いまさら人には聞けない 大人の常識力トレーニングDS",
+   "sales": 168,
+   "date": "2006-10-26",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "やわらかあたま塾",
+   "sales": 167,
+   "date": "2005-06-30",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "マリオブラザーズ",
+   "sales": 165,
+   "date": "1983-09-09",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "Pokémon LEGENDS Z-A",
+   "sales": 164.9,
+   "date": "2025-10-16",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ドラゴンクエストV 天空の花嫁",
+   "sales": 161.5,
+   "date": "2004-03-25",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "遊☆戯☆王デュエルモンスターズ",
+   "sales": 161,
+   "date": "1998-12-17",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スーパーマリオランド3 ワリオランド",
+   "sales": 158,
+   "date": "1994-01-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "エキサイトバイク",
+   "sales": 157,
+   "date": "1984-11-30",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "テニス",
+   "sales": 156,
+   "date": "1984-01-14",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "テニス",
+   "sales": 156,
+   "date": "1989-05-29",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スプラトゥーン",
+   "sales": 153.6,
+   "date": "2015-05-28",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "スーパー マリオパーティ ジャンボリー",
+   "sales": 153.2,
+   "date": "2024-10-17",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ドクターマリオ",
+   "sales": 153,
+   "date": "1990-07-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "サッカー",
+   "sales": 153,
+   "date": "1985-04-09",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "F1レース",
+   "sales": 152,
+   "date": "1984-11-02",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "世界のアソビ大全51",
+   "sales": 152,
+   "date": "2020-06-05",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ロックマン2 Dr.ワイリーの謎",
+   "sales": 151,
+   "date": "1988-12-24",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "大乱闘スマッシュブラザーズDX",
+   "sales": 151,
+   "date": "2001-11-21",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ ジョーカー",
+   "sales": 151,
+   "date": "2006-12-28",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "マリオパーティ スーパースターズ",
+   "sales": 150.6,
+   "date": "2021-10-29",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "忍者ハットリくん 忍者は修行でござるの巻",
+   "sales": 150,
+   "date": "1986-03-05",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ドラゴンクエスト",
+   "sales": 150,
+   "date": "1986-05-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "北斗の拳",
+   "sales": 150,
+   "date": "1986-08-10",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "聖剣伝説2",
+   "sales": 150,
+   "date": "1993-08-06",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "マリオパーティ8",
+   "sales": 150,
+   "date": "2007-07-26",
+   "hardware": "Wii"
+  },
+  {
+   "title": "星のカービィ2",
+   "sales": 149,
+   "date": "1995-03-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "どうぶつの森 ハッピーホームデザイナー",
+   "sales": 147.9,
+   "date": "2015-07-30",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "スーパーマリオRPG",
+   "sales": 147,
+   "date": "1996-03-09",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "妖怪ウォッチ3 スキヤキ",
+   "sales": 146.3,
+   "date": "2016-12-15",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "グランツーリスモ2",
+   "sales": 146.1,
+   "date": "1999-12-11",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ゼルダの伝説 時のオカリナ",
+   "sales": 146,
+   "date": "1998-11-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "4人打ち麻雀",
+   "sales": 145,
+   "date": "1984-11-02",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ドラゴンボールZ 超武闘伝",
+   "sales": 145,
+   "date": "1993-03-20",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ファイナルファンタジーIV",
+   "sales": 144,
+   "date": "1991-07-19",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "グランツーリスモ3 A-spec",
+   "sales": 143.9,
+   "date": "2001-04-28",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "スーパーマリオメーカー2",
+   "sales": 143.9,
+   "date": "2019-06-28",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "スパルタンX",
+   "sales": 142,
+   "date": "1985-06-21",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "パズドラZ",
+   "sales": 141.8,
+   "date": "2013-12-12",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ファイナルファンタジーIII",
+   "sales": 140,
+   "date": "1990-04-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ドラゴンクエストIII そして伝説へ…",
+   "sales": 140,
+   "date": "1996-12-06",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ポケモンカードGB",
+   "sales": 139,
+   "date": "1998-12-18",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "バイオハザード3 LAST ESCAPE",
+   "sales": 138.3,
+   "date": "1999-09-22",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ポケモンスタジアム",
+   "sales": 137,
+   "date": "1998-08-01",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "スーパーマリオブラザーズ2",
+   "sales": 136,
+   "date": "1986-06-03",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ピクミン4",
+   "sales": 135.1,
+   "date": "2023-07-21",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ドラゴンクエストVI 幻の大地",
+   "sales": 135,
+   "date": "2010-01-28",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ジャイロセット",
+   "sales": 132,
+   "date": "1985-08-13",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "マリオカート8",
+   "sales": 131,
+   "date": "2014-05-29",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "スーパーマリオ 3Dワールド + フューリーワールド",
+   "sales": 130.5,
+   "date": "2021-02-12",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "プロ野球ファミリースタジアム&#8217;87",
+   "sales": 130,
+   "date": "1987-12-22",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ロマンシング サ・ガ3",
+   "sales": 130,
+   "date": "1995-11-11",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "スーパーマリオ64DS",
+   "sales": 130,
+   "date": "2004-12-02",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "妖怪ウォッチ",
+   "sales": 129.4,
+   "date": "2013-07-11",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "スーパーストリートファイターII The New Challengers",
+   "sales": 129,
+   "date": "1994-06-25",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "New スーパーマリオブラザーズ U デラックス",
+   "sales": 128.8,
+   "date": "2019-01-11",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ ジョーカー2",
+   "sales": 128.5,
+   "date": "2010-04-28",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ゼビウス",
+   "sales": 127,
+   "date": "1984-11-08",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "桃太郎電鉄ワールド 〜地球は希望でまわってる!〜",
+   "sales": 126.6,
+   "date": "2023-11-16",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "街へいこうよ どうぶつの森",
+   "sales": 126,
+   "date": "2008-11-20",
+   "hardware": "Wii"
+  },
+  {
+   "title": "星のカービィ ディスカバリー",
+   "sales": 125.2,
+   "date": "2022-03-25",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ゲゲゲの鬼太郎 妖怪大魔境",
+   "sales": 125,
+   "date": "1986-04-17",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "さわるメイドインワリオ",
+   "sales": 125,
+   "date": "2004-12-02",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "New スーパーマリオブラザーズ U",
+   "sales": 124.8,
+   "date": "2012-12-08",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ドラゴンクエストVII エデンの戦士たち",
+   "sales": 123.8,
+   "date": "2013-02-07",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ファイナルファンタジータクティクス",
+   "sales": 123.7,
+   "date": "1997-06-20",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ドラゴンボール 神龍の謎",
+   "sales": 120,
+   "date": "1986-11-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "がんばれゴエモン!からくり道中",
+   "sales": 120,
+   "date": "1986-07-30",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ダービースタリオンIII",
+   "sales": 120,
+   "date": "1995-01-20",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ドラゴンボールZ 超武闘伝2",
+   "sales": 120,
+   "date": "1993-12-17",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ドラゴンクエストI・II",
+   "sales": 120,
+   "date": "1993-12-18",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "星のカービィ ウルトラスーパーデラックス",
+   "sales": 120,
+   "date": "2008-11-06",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "真・三國無双3",
+   "sales": 119.7,
+   "date": "2003-02-27",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "バイオハザード",
+   "sales": 119.5,
+   "date": "1996-03-22",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "星のカービィ 参上! ドロッチェ団",
+   "sales": 119,
+   "date": "2006-11-02",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "鉄拳3",
+   "sales": 118.6,
+   "date": "1998-03-26",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ドラゴンクエストIV 導かれし者たち",
+   "sales": 117.4,
+   "date": "2001-11-22",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ロマンシング サ・ガ2",
+   "sales": 117,
+   "date": "1993-12-10",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "チョコボの不思議なダンジョン",
+   "sales": 116.6,
+   "date": "1997-12-23",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "イナズマイレブン2 脅威の侵略者 ファイア",
+   "sales": 115.8,
+   "date": "2009-10-01",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "イナズマイレブン2 脅威の侵略者 ブリザード",
+   "sales": 115.8,
+   "date": "2009-10-01",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ドラえもん",
+   "sales": 115,
+   "date": "1986-12-12",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ゼルダの伝説 神々のトライフォース",
+   "sales": 115,
+   "date": "1991-11-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "たまごっちのプチプチおみせっち",
+   "sales": 115,
+   "date": "2005-09-15",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "モンスターハンター3",
+   "sales": 115,
+   "date": "2009-08-01",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ポケモンスタジアム金銀",
+   "sales": 114,
+   "date": "2000-12-14",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ぽこ あ ポケモン",
+   "sales": 113.4,
+   "date": "2026-03-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "キングダム ハーツII",
+   "sales": 112.9,
+   "date": "2005-12-22",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ルイージマンション3",
+   "sales": 112.6,
+   "date": "2019-10-31",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "カービィのピンボール",
+   "sales": 112,
+   "date": "1993-11-27",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン6",
+   "sales": 111.7,
+   "date": "2002-04-25",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "スーパーマリオメーカー for ニンテンドー3DS",
+   "sales": 111.6,
+   "date": "2016-12-01",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ファミコンジャンプ 英雄列伝",
+   "sales": 110,
+   "date": "1989-02-25",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ロードランナー",
+   "sales": 110,
+   "date": "1984-07-20",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "遊☆戯☆王デュエルモンスターズII 闇界決闘記",
+   "sales": 110,
+   "date": "1999-07-08",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "魔界塔士Sa・Ga",
+   "sales": 110,
+   "date": "1989-12-15",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ダービースタリオン96",
+   "sales": 110,
+   "date": "1996-03-15",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "星のカービィ スーパーデラックス",
+   "sales": 110,
+   "date": "1996-03-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ドンキーコング64",
+   "sales": 110,
+   "date": "1999-12-10",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "マリオテニス64",
+   "sales": 110,
+   "date": "2000-07-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン7",
+   "sales": 110,
+   "date": "2003-08-07",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "イナズマイレブン3 世界への挑戦!! スパーク",
+   "sales": 110,
+   "date": "2010-07-01",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "イナズマイレブン3 世界への挑戦!! ボンバー",
+   "sales": 110,
+   "date": "2010-07-01",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ヨッシーアイランドDS",
+   "sales": 110,
+   "date": "2007-03-08",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "星のカービィ スターアライズ",
+   "sales": 109.5,
+   "date": "2018-03-16",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "プロ野球ファミリースタジアム&#8217;88",
+   "sales": 109,
+   "date": "1988-12-20",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ2 マルタのふしぎな鍵 ルカの旅立ち",
+   "sales": 109,
+   "date": "2001-03-09",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "Minecraft: PlayStation Vita Edition",
+   "sales": 108.4,
+   "date": "2014-10-29",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "みんなのGOLF4",
+   "sales": 108.3,
+   "date": "2003-11-27",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ロックマン3 Dr.ワイリーの最期!?",
+   "sales": 108,
+   "date": "1990-09-28",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "鉄拳2",
+   "sales": 108,
+   "date": "1996-03-29",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ファイナルファンタジーIII",
+   "sales": 108,
+   "date": "2006-08-24",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "マリオパーティ2",
+   "sales": 107,
+   "date": "1999-12-17",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "星のカービィ64",
+   "sales": 107,
+   "date": "2000-03-24",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "グランツーリスモ4",
+   "sales": 106.7,
+   "date": "2004-12-28",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン8",
+   "sales": 106,
+   "date": "2004-08-05",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "サガ フロンティア",
+   "sales": 105.7,
+   "date": "1997-07-11",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ルイージマンション2",
+   "sales": 105.4,
+   "date": "2013-03-20",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "キン肉マン マッスルタッグマッチ",
+   "sales": 105,
+   "date": "1985-11-08",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン10",
+   "sales": 105,
+   "date": "2006-04-27",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "真・三國無双2",
+   "sales": 104.3,
+   "date": "2001-09-20",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ドラゴンクエストIII そして伝説へ… HD-2D Remake",
+   "sales": 103.3,
+   "date": "2024-11-14",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "スーパーマリオギャラクシー2",
+   "sales": 103,
+   "date": "2010-05-27",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーマリオギャラクシー",
+   "sales": 102.6,
+   "date": "2007-11-01",
+   "hardware": "Wii"
+  },
+  {
+   "title": "戦国無双",
+   "sales": 102.4,
+   "date": "2004-02-11",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ファイナルファンタジーXV",
+   "sales": 102.4,
+   "date": "2016-11-29",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ポケモンピンボール",
+   "sales": 102,
+   "date": "1999-04-14",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "Dance Dance Revolution",
+   "sales": 100.5,
+   "date": "1999-04-10",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "鬼武者2",
+   "sales": 100.4,
+   "date": "2002-03-07",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "モンスターストライク",
+   "sales": 100.1,
+   "date": "2015-12-17",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ツインビー",
+   "sales": 100,
+   "date": "1986-01-04",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "星のカービィ 夢の泉の物語",
+   "sales": 100,
+   "date": "1993-03-23",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "アイスクライマー",
+   "sales": 100,
+   "date": "1985-01-30",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "グラディウス",
+   "sales": 100,
+   "date": "1986-04-25",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "スターソルジャー",
+   "sales": 100,
+   "date": "1986-06-13",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "忍者じゃじゃ丸くん",
+   "sales": 100,
+   "date": "1985-11-15",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "レイトン教授と不思議な町",
+   "sales": 100,
+   "date": "2007-02-15",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "パラサイト・イヴ",
+   "sales": 99.4,
+   "date": "1998-03-29",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "どうぶつの森+",
+   "sales": 99,
+   "date": "2001-12-14",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ロマンシング サ・ガ",
+   "sales": 98,
+   "date": "1992-01-28",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "見る力を実践で鍛える DS眼力トレーニング",
+   "sales": 98,
+   "date": "2007-05-31",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "スーパーマリオメーカー",
+   "sales": 97.2,
+   "date": "2015-09-10",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ドンキーコング リターンズ",
+   "sales": 96.7,
+   "date": "2010-12-09",
+   "hardware": "Wii"
+  },
+  {
+   "title": "実戦パチスロ必勝法! 北斗の拳",
+   "sales": 96.3,
+   "date": "2004-05-27",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ファイナルファンタジーVII リメイク",
+   "sales": 95.8,
+   "date": "2020-04-10",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "みんなのGOLF2",
+   "sales": 95.2,
+   "date": "1999-07-29",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "電車でGO!",
+   "sales": 95,
+   "date": "1997-12-18",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "レイトン教授と悪魔の箱",
+   "sales": 94.5,
+   "date": "2007-11-29",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "しゃべる!DSお料理ナビ",
+   "sales": 94.2,
+   "date": "2006-07-20",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "マリオカートアドバンス",
+   "sales": 93.8,
+   "date": "2001-07-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン9",
+   "sales": 93.4,
+   "date": "2005-08-04",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ドラゴンクエストVIII 空と海と大地と呪われし姫君",
+   "sales": 93.4,
+   "date": "2015-08-27",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ロックマン4 新たなる野望!!",
+   "sales": 93,
+   "date": "1991-12-06",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "鬼武者",
+   "sales": 92.8,
+   "date": "2001-01-25",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ビートマニア",
+   "sales": 92.3,
+   "date": "1998-10-01",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "みんなのGOLF3",
+   "sales": 92.2,
+   "date": "2001-07-26",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ゼルダの伝説1",
+   "sales": 92,
+   "date": "1994-02-19",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ゼルダの伝説",
+   "sales": 92,
+   "date": "1986-02-21",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "マリオパーティ4",
+   "sales": 92,
+   "date": "2002-11-08",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "スーパーマリオコレクション スペシャルパック",
+   "sales": 92,
+   "date": "2010-10-21",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーマリオアドバンス2",
+   "sales": 91.9,
+   "date": "2001-12-14",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ テリーのワンダーランド3D",
+   "sales": 91.9,
+   "date": "2012-05-31",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "真・三國無双4",
+   "sales": 91.8,
+   "date": "2005-02-24",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "クラッシュ・バンディクー3 ブッとび!世界一周",
+   "sales": 91.7,
+   "date": "1998-12-17",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ファイナルファンタジーXIII-2",
+   "sales": 91.7,
+   "date": "2011-12-15",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ゼルダの伝説 夢幻の砂時計",
+   "sales": 91,
+   "date": "2007-06-23",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ディシディア ファイナルファンタジー",
+   "sales": 90.2,
+   "date": "2008-12-18",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ドラゴンボールZ 強襲!サイヤ人",
+   "sales": 90,
+   "date": "1990-10-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "F-ZERO",
+   "sales": 90,
+   "date": "1990-11-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "シムシティー",
+   "sales": 90,
+   "date": "1991-04-26",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ドラゴンボールZ 超武闘伝3",
+   "sales": 90,
+   "date": "1994-09-29",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "わがままファッション ガールズモード",
+   "sales": 90,
+   "date": "2008-10-23",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "クラッシュ・バンディクー2 コルテックスの逆襲!",
+   "sales": 89.4,
+   "date": "1997-12-18",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ゼノギアス",
+   "sales": 89.2,
+   "date": "1998-02-11",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "スーパーマリオアドバンス",
+   "sales": 88.8,
+   "date": "2001-03-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "パラッパラッパー",
+   "sales": 87.8,
+   "date": "1996-12-06",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "キングダム ハーツIII",
+   "sales": 87.6,
+   "date": "2019-01-25",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "マリオカート ダブルダッシュ!!",
+   "sales": 87.3,
+   "date": "2003-11-07",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "レイトン教授と最後の時間旅行",
+   "sales": 87.3,
+   "date": "2008-11-27",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ダービースタリオン99",
+   "sales": 87.1,
+   "date": "1999-09-30",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "スーパーマリオサンシャイン",
+   "sales": 87,
+   "date": "2002-07-19",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "たまごっちのプチプチおみせっち ごひーきに",
+   "sales": 87,
+   "date": "2006-07-27",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "XI",
+   "sales": 86.5,
+   "date": "1998-06-18",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "Dance Dance Revolution 2ndReMIX",
+   "sales": 86.3,
+   "date": "1999-08-26",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ヨッシーストーリー",
+   "sales": 85.2,
+   "date": "1997-12-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "星のカービィ トリプルデラックス",
+   "sales": 85.1,
+   "date": "2014-01-11",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "Sa・Ga2 秘宝伝説",
+   "sales": 85,
+   "date": "1990-12-14",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "マリオパーティ3",
+   "sales": 84.6,
+   "date": "2000-12-07",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "キングダム ハーツ",
+   "sales": 84,
+   "date": "2002-03-28",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "バイオハザード6",
+   "sales": 83.8,
+   "date": "2012-10-04",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "星のカービィ Wii",
+   "sales": 83.6,
+   "date": "2011-10-27",
+   "hardware": "Wii"
+  },
+  {
+   "title": "モンスターハンターワイルズ",
+   "sales": 83.4,
+   "date": "2025-02-28",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "星のカービィ 夢の泉デラックス",
+   "sales": 83.2,
+   "date": "2002-10-25",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "テイルズ オブ デスティニー",
+   "sales": 83,
+   "date": "1997-12-23",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ワンピース 海賊無双",
+   "sales": 82.8,
+   "date": "2012-03-01",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "メタルギアソリッド3 スネークイーター",
+   "sales": 82,
+   "date": "2004-12-16",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "Wii Party U",
+   "sales": 81.8,
+   "date": "2013-10-31",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "アークザラッドII",
+   "sales": 81.7,
+   "date": "1996-11-01",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ロックマン",
+   "sales": 81,
+   "date": "1987-12-17",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "クライシス コア ファイナルファンタジーVII",
+   "sales": 81,
+   "date": "2007-09-13",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "どこでもいっしょ",
+   "sales": 80.8,
+   "date": "1999-07-22",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "機動戦士ガンダム 連邦vs.ジオンDX",
+   "sales": 80.8,
+   "date": "2001-12-06",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "たけしの挑戦状",
+   "sales": 80,
+   "date": "1986-12-10",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "パワプロクンポケット",
+   "sales": 80,
+   "date": "1999-04-01",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "聖剣伝説3",
+   "sales": 80,
+   "date": "1995-09-30",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "スターフォックス",
+   "sales": 80,
+   "date": "1993-02-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "トルネコの大冒険 不思議のダンジョン",
+   "sales": 80,
+   "date": "1993-09-19",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "メタルギアソリッド2 サンズ・オブ・リバティ METAL GEAR SOLID2 SONS OF LIBERTY",
+   "sales": 79.8,
+   "date": "2001-11-29",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "メタルギアソリッド ピースウォーカー",
+   "sales": 79.2,
+   "date": "2010-04-29",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ロックマン5 ブルースの罠!?",
+   "sales": 79,
+   "date": "1992-12-04",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ドラゴンボールZII 激神フリーザ!!",
+   "sales": 79,
+   "date": "1991-08-10",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ジャンプアルティメットスターズ",
+   "sales": 79,
+   "date": "2006-11-23",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "レイジレーサー",
+   "sales": 78.9,
+   "date": "1996-12-03",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "SIMPLE1500シリーズ Vol.1 THE 麻雀",
+   "sales": 78.8,
+   "date": "1998-10-22",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "セガラリーチャンピオンシップ",
+   "sales": 77.7,
+   "date": "1995-12-29",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ファイアーエムブレム 紋章の謎",
+   "sales": 77.6,
+   "date": "1994-01-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "英語が苦手な大人のDSトレーニング もっとえいご漬け",
+   "sales": 77.5,
+   "date": "2007-03-29",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "テイルズ オブ デスティニー2",
+   "sales": 76.3,
+   "date": "2002-11-28",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ファイナルファンタジーII",
+   "sales": 76,
+   "date": "1988-12-17",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ドラゴンボール3 悟空伝",
+   "sales": 76,
+   "date": "1989-10-27",
+   "hardware": "ファミコン"
+  },
+  {
+   "title": "ゲームボーイ ドラゴンクエストI・II",
+   "sales": 76,
+   "date": "1999-09-23",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "R4-RIDGE RACER TYPE4-",
+   "sales": 76,
+   "date": "1998-12-03",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ポケモン不思議のダンジョン 青の救助隊",
+   "sales": 76,
+   "date": "2005-11-17",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ゼルダの伝説 大地の汽笛",
+   "sales": 76,
+   "date": "2009-12-23",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "実況パワフルプロ野球&#8217;99開幕版",
+   "sales": 75.2,
+   "date": "1999-07-22",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ2 イルとルカの不思議なふしぎな鍵",
+   "sales": 75.2,
+   "date": "2014-02-06",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ワールドサッカー実況ウイニングイレブン3 ワールドカップ フランス&#8217;98",
+   "sales": 75.1,
+   "date": "1998-05-28",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "リンクの冒険",
+   "sales": 75,
+   "date": "1987-01-14",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "コロコロカービィ",
+   "sales": 75,
+   "date": "2000-08-23",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "マリオパーティ5",
+   "sales": 75,
+   "date": "2003-11-28",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ポケモンレンジャー",
+   "sales": 75,
+   "date": "2006-03-23",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "I.Q インテリジェントキューブ",
+   "sales": 74.9,
+   "date": "1997-01-31",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "グランツーリスモ4&#8243;プロローグ&#8221;版",
+   "sales": 74.8,
+   "date": "2003-12-04",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "大乱闘スマッシュブラザーズ for Wii U",
+   "sales": 74.6,
+   "date": "2014-12-06",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ピカチュウげんきでちゅう",
+   "sales": 74.4,
+   "date": "1998-12-12",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "太鼓の達人 タタコンでドドンがドン",
+   "sales": 74.3,
+   "date": "2002-10-24",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ゴルフJAPANコース",
+   "sales": 74,
+   "date": "1987-02-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ゼルダの伝説 風のタクト",
+   "sales": 74,
+   "date": "2002-12-13",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "太鼓の達人 Nintendo Switchば〜じょん!",
+   "sales": 73.6,
+   "date": "2018-07-19",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "キングダム ハーツ バース バイ スリープ",
+   "sales": 73.3,
+   "date": "2010-01-09",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ドラゴンボールZ 超サイヤ伝説",
+   "sales": 73,
+   "date": "1992-01-25",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "グランド・セフト・オートV",
+   "sales": 73,
+   "date": "2013-10-10",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "モンスターファーム",
+   "sales": 72.9,
+   "date": "1997-07-24",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "真・三國無双2 猛将伝",
+   "sales": 72.7,
+   "date": "2002-08-29",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ワールドサッカー実況ウイニングイレブン4",
+   "sales": 72.2,
+   "date": "1999-09-02",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "遊☆戯☆王デュエルモンスターズIII 三聖戦神降臨",
+   "sales": 72,
+   "date": "2000-07-13",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "マリオ&#038;ルイージRPG3!!!",
+   "sales": 72,
+   "date": "2009-02-11",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "スーパーマリオアドバンス4",
+   "sales": 71.8,
+   "date": "2003-07-11",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ファイナルファンタジー零式",
+   "sales": 71.7,
+   "date": "2011-10-27",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "スーパーロボット大戦α",
+   "sales": 71.5,
+   "date": "2000-05-25",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "ポケモン不思議のダンジョン 赤の救助隊",
+   "sales": 71.5,
+   "date": "2005-11-17",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "バーチャファイター",
+   "sales": 71.2,
+   "date": "1994-11-22",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "スーパーメトロイド",
+   "sales": 71,
+   "date": "1994-03-19",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ポケモンスタジアム2",
+   "sales": 71,
+   "date": "1999-04-30",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "マリオパーティ",
+   "sales": 71,
+   "date": "1998-12-18",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ポケモンコロシアム",
+   "sales": 71,
+   "date": "2003-11-21",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "みんなのリズム天国",
+   "sales": 71,
+   "date": "2011-07-21",
+   "hardware": "Wii"
+  },
+  {
+   "title": "聖剣伝説 レジェンド オブ マナ",
+   "sales": 70.6,
+   "date": "1999-07-15",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "メタルギアソリッド4 ガンズ・オブ・ザ・パトリオット",
+   "sales": 70.6,
+   "date": "2008-06-12",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "星のカービィ 鏡の大迷宮",
+   "sales": 70.4,
+   "date": "2004-04-15",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ぷよぷよ通 決定盤",
+   "sales": 70.2,
+   "date": "1996-11-15",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "かまいたちの夜",
+   "sales": 70,
+   "date": "1994-11-25",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "スターオーシャン セカンドストーリー",
+   "sales": 70,
+   "date": "1998-07-30",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "マリオパーティ9",
+   "sales": 70,
+   "date": "2012-04-26",
+   "hardware": "Wii"
+  },
+  {
+   "title": "リズム天国 ザ・ベスト+",
+   "sales": 70,
+   "date": "2015-06-11",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "だれでもアソビ大全",
+   "sales": 69,
+   "date": "2005-11-03",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "クロノ・クロス",
+   "sales": 68.9,
+   "date": "1999-11-18",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "スプラトゥーン レイダース",
+   "sales": 68.1,
+   "date": "2026-07-23",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2008",
+   "sales": 68,
+   "date": "2007-11-22",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ディノクライシス",
+   "sales": 67.7,
+   "date": "1999-07-01",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "レイトン教授と魔神の笛",
+   "sales": 67.6,
+   "date": "2009-11-26",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "メタルギアソリッド",
+   "sales": 67.5,
+   "date": "1998-09-03",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "桃太郎電鉄7",
+   "sales": 67.5,
+   "date": "1997-12-23",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "サガ フロンティア2",
+   "sales": 67.5,
+   "date": "1999-04-01",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "星のカービィ ロボボプラネット",
+   "sales": 67.1,
+   "date": "2016-04-28",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "メトロイド",
+   "sales": 67,
+   "date": "1986-08-06",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "テイルズ オブ エクシリア",
+   "sales": 67,
+   "date": "2011-09-08",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "テイルズ オブ エターニア",
+   "sales": 66.9,
+   "date": "2000-11-30",
+   "hardware": "PlayStation"
+  },
+  {
+   "title": "モンスターハンター ポータブル",
+   "sales": 66.9,
+   "date": "2005-12-01",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "釣りスピリッツ Nintendo Switchバージョン",
+   "sales": 66.5,
+   "date": "2019-07-25",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "桃太郎電鉄2010 戦国・維新のヒーロー大集合!の巻",
+   "sales": 66.4,
+   "date": "2009-11-26",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ポケモンレンジャー バトナージ",
+   "sales": 66,
+   "date": "2008-03-20",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ ジョーカー3",
+   "sales": 65.5,
+   "date": "2016-03-24",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "JUST DANCE Wii",
+   "sales": 65.4,
+   "date": "2011-10-13",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ディディーコングレーシング",
+   "sales": 65.3,
+   "date": "1997-11-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "無双OROCHI",
+   "sales": 65,
+   "date": "2007-03-21",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "おどる メイド イン ワリオ",
+   "sales": 65,
+   "date": "2006-12-02",
+   "hardware": "Wii"
+  },
+  {
+   "title": "MARIO SPORTS MIX",
+   "sales": 64.9,
+   "date": "2010-11-25",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ドラゴンボールZ3",
+   "sales": 64.2,
+   "date": "2005-02-10",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "機動戦士Ζガンダム エゥーゴvs.ティターンズ",
+   "sales": 63.9,
+   "date": "2003-12-04",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ファンタシースターポータブル",
+   "sales": 63.7,
+   "date": "2008-07-31",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "スーパーロボット大戦IMPACT",
+   "sales": 63.3,
+   "date": "2002-03-28",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "星のカービィ Wii デラックス",
+   "sales": 63.2,
+   "date": "2023-02-24",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン6 ファイナルエヴォリューション",
+   "sales": 63.1,
+   "date": "2002-12-12",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "バーチャコップ",
+   "sales": 62.9,
+   "date": "1995-11-24",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "逆転裁判4",
+   "sales": 62.6,
+   "date": "2007-04-12",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "メイド イン ワリオ",
+   "sales": 62.2,
+   "date": "2003-03-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ファイターズメガミックス",
+   "sales": 62,
+   "date": "1996-12-21",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "日本漢字能力検定協会公認 漢検DS",
+   "sales": 62,
+   "date": "2006-09-28",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ダービースタリオン04",
+   "sales": 61.6,
+   "date": "2004-04-22",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "リッジレーサーV",
+   "sales": 61.2,
+   "date": "2000-03-04",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ゼルダの伝説 時のオカリナ 3D",
+   "sales": 61.2,
+   "date": "2011-06-16",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "DS美文字トレーニング",
+   "sales": 60.9,
+   "date": "2008-03-13",
+   "hardware": "ニンテンドーDS"
+  },
+  {
+   "title": "ルイージマンション",
+   "sales": 60.4,
+   "date": "2001-09-14",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "第3次スーパーロボット大戦α 終焉の銀河へ",
+   "sales": 60.3,
+   "date": "2005-07-28",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "スーパーマリオ 3Dワールド",
+   "sales": 60.2,
+   "date": "2013-11-21",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ゼルダの伝説 ムジュラの仮面",
+   "sales": 60.1,
+   "date": "2000-04-27",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "グランツーリスモ5",
+   "sales": 60.1,
+   "date": "2010-11-25",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "スーパーマリオ 3Dコレクション",
+   "sales": 59.7,
+   "date": "2020-09-18",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "テイルズ オブ リバース",
+   "sales": 59.6,
+   "date": "2004-12-16",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ キャラバンハート",
+   "sales": 59.3,
+   "date": "2003-03-29",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ファンタシースターポータブル2",
+   "sales": 59.1,
+   "date": "2009-12-03",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "太鼓の達人 ちびドラゴンと不思議なオーブ",
+   "sales": 59.1,
+   "date": "2012-07-12",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "機動戦士ガンダム めぐりあい宇宙",
+   "sales": 59,
+   "date": "2003-09-04",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "実況パワフルプロ野球10",
+   "sales": 59,
+   "date": "2003-07-17",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "マリオ&#038;ソニック AT 北京オリンピック",
+   "sales": 59,
+   "date": "2007-11-22",
+   "hardware": "Wii"
+  },
+  {
+   "title": "龍が如く5 夢、叶えし者",
+   "sales": 58.4,
+   "date": "2012-12-06",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "太鼓の達人 あっぱれ三代目",
+   "sales": 57.9,
+   "date": "2003-10-30",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ミニ四駆 シャイニングスコーピオン レッツ&#038;ゴー!!",
+   "sales": 57.6,
+   "date": "1996-12-20",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "妖怪三国志",
+   "sales": 57.5,
+   "date": "2016-04-02",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "龍が如く2",
+   "sales": 57.3,
+   "date": "2006-12-07",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "モンスターハンター2",
+   "sales": 57.1,
+   "date": "2006-02-16",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "デビルメイクライ",
+   "sales": 57.1,
+   "date": "2001-08-23",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ゼルダの伝説 トワイライトプリンセス",
+   "sales": 57,
+   "date": "2006-12-02",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーペーパーマリオ",
+   "sales": 57,
+   "date": "2007-04-19",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ペーパーマリオ スーパーシール",
+   "sales": 57,
+   "date": "2012-12-06",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "鬼武者3",
+   "sales": 56.9,
+   "date": "2004-02-26",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ3 魔族の王子とエルフの旅",
+   "sales": 56.8,
+   "date": "2023-12-01",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "スターフォックス64",
+   "sales": 56.5,
+   "date": "1997-04-27",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "戦国無双2",
+   "sales": 56.2,
+   "date": "2006-02-24",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "ゴルフUSコース",
+   "sales": 56,
+   "date": "1987-06-14",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ピクミン",
+   "sales": 56,
+   "date": "2001-10-26",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ピクミン2",
+   "sales": 56,
+   "date": "2004-04-29",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ディズニー マジックキャッスル マイ・ハッピー・ライフ",
+   "sales": 56,
+   "date": "2013-08-01",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ドラゴンクエストXI 過ぎ去りし時を求めて S",
+   "sales": 56,
+   "date": "2019-09-27",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "サクラ大戦",
+   "sales": 55.8,
+   "date": "1996-09-27",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "龍が如く4 伝説を継ぐもの",
+   "sales": 55.8,
+   "date": "2010-03-18",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "デイトナUSA",
+   "sales": 55.7,
+   "date": "1995-04-01",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ピクミン3 デラックス",
+   "sales": 55.7,
+   "date": "2020-10-30",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "テイルズ オブ ジ アビス",
+   "sales": 55.6,
+   "date": "2005-12-15",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "北斗無双",
+   "sales": 55.3,
+   "date": "2010-03-25",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ドラゴンボールZ Sparking!",
+   "sales": 55.2,
+   "date": "2005-10-06",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "モンハン日記 ぽかぽかアイルー村",
+   "sales": 55.2,
+   "date": "2010-08-26",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ブリーダー",
+   "sales": 55,
+   "date": "1986-12-15",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "スーパーロボット大戦F",
+   "sales": 54.9,
+   "date": "1997-09-25",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "スーパーロボット大戦F〜完結編〜",
+   "sales": 54.8,
+   "date": "1998-04-23",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ドラゴンボールZ",
+   "sales": 54.3,
+   "date": "2003-02-13",
+   "hardware": "PlayStation 2"
+  },
+  {
+   "title": "サクラ大戦2 〜君、死にたもうことなかれ〜",
+   "sales": 53.6,
+   "date": "1998-04-04",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "マリオパーティ6",
+   "sales": 52.7,
+   "date": "2004-11-18",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "実況パワフルプロ野球9決定版",
+   "sales": 52,
+   "date": "2002-12-19",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "実況パワフルプロ野球9",
+   "sales": 52,
+   "date": "2002-07-18",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ドラゴンクエストソード 仮面の女王と鏡の塔",
+   "sales": 52,
+   "date": "2007-07-12",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーマリオアドバンス3",
+   "sales": 51.5,
+   "date": "2002-09-20",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "機動戦士ガンダム EXTREME VS.",
+   "sales": 51.5,
+   "date": "2011-12-01",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "スーパーマリオRPG",
+   "sales": 51.1,
+   "date": "2023-11-17",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "プロレス",
+   "sales": 51,
+   "date": "1986-10-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "実況パワフルプロ野球12",
+   "sales": 51,
+   "date": "2005-07-14",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "龍が如く3",
+   "sales": 50.9,
+   "date": "2009-02-26",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "NiGHTS",
+   "sales": 50.5,
+   "date": "1996-07-05",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ジョジョの奇妙な冒険 オールスターバトル",
+   "sales": 50.5,
+   "date": "2013-08-29",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "マリオパーティ アイランドツアー",
+   "sales": 50.5,
+   "date": "2014-03-20",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ゼルダの伝説 夢をみる島",
+   "sales": 50,
+   "date": "1993-06-06",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ゼルダの伝説 夢をみる島DX",
+   "sales": 50,
+   "date": "1998-12-12",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "タクティクスオウガ",
+   "sales": 50,
+   "date": "1995-10-06",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "バトルネットワーク ロックマンエグゼ3",
+   "sales": 50,
+   "date": "2002-12-06",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "毛糸のカービィ",
+   "sales": 50,
+   "date": "2010-10-14",
+   "hardware": "Wii"
+  },
+  {
+   "title": "真・女神転生デビルサマナー",
+   "sales": 49.8,
+   "date": "1995-12-25",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ポケモンスナップ",
+   "sales": 49.5,
+   "date": "1999-03-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2012",
+   "sales": 49.3,
+   "date": "2011-10-06",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "1-2-Switch",
+   "sales": 49.1,
+   "date": "2017-03-03",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ファミコングランプリ F1レース",
+   "sales": 49,
+   "date": "1987-10-30",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ワリオランドアドバンス ヨーキのお宝",
+   "sales": 48.5,
+   "date": "2001-08-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "パイロットウイングス",
+   "sales": 48,
+   "date": "1990-12-21",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "コール オブ デューティ ブラックオプス 4",
+   "sales": 48,
+   "date": "2018-10-12",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "メタルギア ライジング リベンジェンス",
+   "sales": 47.9,
+   "date": "2013-02-21",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ヒューマン フォール フラット",
+   "sales": 47.8,
+   "date": "2017-12-28",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "真・三國無双6",
+   "sales": 47.6,
+   "date": "2011-03-10",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "バハムートラグーン",
+   "sales": 47.4,
+   "date": "1996-02-09",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "太鼓の達人 ドンダフルフェスティバル",
+   "sales": 47.4,
+   "date": "2022-09-22",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "マリオゴルフ64",
+   "sales": 47,
+   "date": "1999-06-11",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ドラゴンズドグマ",
+   "sales": 47,
+   "date": "2012-05-24",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "マリオ&#038;ルイージRPG4 ドリームアドベンチャー",
+   "sales": 47,
+   "date": "2013-07-18",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "Jリーグ プロサッカークラブをつくろう!2",
+   "sales": 46.6,
+   "date": "1997-11-20",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "まわるメイドインワリオ",
+   "sales": 46.4,
+   "date": "2004-10-14",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ディシディア デュオデシム ファイナルファンタジー",
+   "sales": 46.1,
+   "date": "2011-03-03",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "テイルズ オブ エクシリア2",
+   "sales": 46.1,
+   "date": "2012-11-01",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ファイティングバイパーズ",
+   "sales": 46,
+   "date": "1996-08-30",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "実況パワフルプロ野球11",
+   "sales": 46,
+   "date": "2004-07-15",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ドラゴンクエストヒーローズ 闇竜と世界樹の城",
+   "sales": 46,
+   "date": "2015-02-26",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ゼルダの伝説 ムジュラの仮面 3D",
+   "sales": 46,
+   "date": "2015-02-14",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ロックマンエグゼ6 電脳獣グレイガ",
+   "sales": 45.8,
+   "date": "2005-11-23",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ファイアーエムブレム 覚醒",
+   "sales": 45.5,
+   "date": "2012-04-19",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "マリオパーティ7",
+   "sales": 45.4,
+   "date": "2005-11-10",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2011",
+   "sales": 45.1,
+   "date": "2010-10-28",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "聖剣伝説 〜ファイナルファンタジー外伝〜",
+   "sales": 45,
+   "date": "1991-06-28",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "カービィのエアライド",
+   "sales": 45,
+   "date": "2003-07-11",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2013",
+   "sales": 45,
+   "date": "2012-10-04",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "バトルネットワーク ロックマンエグゼ2",
+   "sales": 44.7,
+   "date": "2001-12-14",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "エネミー・ゼロ",
+   "sales": 44.5,
+   "date": "1996-12-13",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "マリオテニス エース",
+   "sales": 44.3,
+   "date": "2018-06-22",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "電脳戦機バーチャロン",
+   "sales": 44.2,
+   "date": "1996-11-29",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ヴァンパイアハンター",
+   "sales": 44.2,
+   "date": "1996-02-23",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ファイナルファンタジータクティクスアドバンス",
+   "sales": 44.1,
+   "date": "2003-02-14",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "モンスターハンター ポータブル 3rd HD Ver.",
+   "sales": 44.1,
+   "date": "2011-08-25",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "マリオ&#038;ルイージRPG",
+   "sales": 43.9,
+   "date": "2003-11-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2010",
+   "sales": 43.9,
+   "date": "2009-11-05",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ドンキーコング バナンザ",
+   "sales": 43.5,
+   "date": "2025-07-17",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ゼルダの伝説 神々のトライフォース2",
+   "sales": 43.4,
+   "date": "2013-12-26",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "Nintendo Land",
+   "sales": 43.4,
+   "date": "2012-12-08",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ペーパーマリオRPG",
+   "sales": 43,
+   "date": "2004-07-22",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ファイアーエムブレム 聖戦の系譜",
+   "sales": 42.9,
+   "date": "1996-05-14",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ドンキーコンガ",
+   "sales": 42.7,
+   "date": "2003-12-12",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ライトニング リターンズ ファイナルファンタジーXIII",
+   "sales": 42.7,
+   "date": "2013-11-21",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "Ghost of Tsushima",
+   "sales": 42.7,
+   "date": "2020-07-17",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "マリオストーリー",
+   "sales": 42.5,
+   "date": "2000-08-11",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "カービィのエアライダー",
+   "sales": 42.4,
+   "date": "2025-11-20",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "メタルギアソリッドV ファントムペイン",
+   "sales": 42.2,
+   "date": "2015-09-02",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "Minecraft: PlayStation 4 Edition",
+   "sales": 42.1,
+   "date": "2014-12-25",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "Wii Music",
+   "sales": 42,
+   "date": "2008-10-16",
+   "hardware": "Wii"
+  },
+  {
+   "title": "龍が如く OF THE END",
+   "sales": 41.8,
+   "date": "2011-06-09",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ロックマンエグゼ5 チーム オブ ブルース",
+   "sales": 41.6,
+   "date": "2004-12-09",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "機動戦士ガンダム ガンダムVS.ガンダム",
+   "sales": 41.6,
+   "date": "2008-11-20",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ゼルダの伝説 知恵のかりもの",
+   "sales": 41.6,
+   "date": "2024-09-26",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ファイナルファンタジーXVI",
+   "sales": 41.4,
+   "date": "2023-06-22",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "第2次スーパーロボット大戦Z 破界篇",
+   "sales": 41.3,
+   "date": "2011-04-14",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "AKB1/48 アイドルと恋したら…",
+   "sales": 41.1,
+   "date": "2010-12-23",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ドラゴンクエストモンスターズ2 マルタのふしぎな鍵 イルの冒険",
+   "sales": 41,
+   "date": "2001-04-12",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ロックマンエグゼ6 電脳獣ファルザー",
+   "sales": 41,
+   "date": "2005-11-23",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "みんなのGOLF 5",
+   "sales": 41,
+   "date": "2007-07-26",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "コール オブ デューティ ブラックオプス3",
+   "sales": 41,
+   "date": "2015-11-06",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ワンピース 海賊無双2",
+   "sales": 40.9,
+   "date": "2013-03-20",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "テイルズ オブ ヴェスペリア",
+   "sales": 40.8,
+   "date": "2009-09-17",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "戦国BASARA3",
+   "sales": 40.8,
+   "date": "2010-07-29",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2009",
+   "sales": 40.6,
+   "date": "2008-11-27",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "バンジョーとカズーイの大冒険",
+   "sales": 40.5,
+   "date": "1998-12-06",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "バイオハザード CODE:Veronica",
+   "sales": 40.4,
+   "date": "2000-02-03",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "NARUTO -ナルト- 激闘忍者大戦!3",
+   "sales": 40.4,
+   "date": "2004-11-20",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ドラゴンクエスト25周年記念 ファミコン&#038;スーパーファミコン ドラゴンクエストI・II・III",
+   "sales": 40.4,
+   "date": "2011-09-15",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ポケモン不思議のダンジョン マグナゲートと∞迷宮",
+   "sales": 40.4,
+   "date": "2012-11-23",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "バイオハザード RE:2",
+   "sales": 40.4,
+   "date": "2019-01-25",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ストリートファイターZERO2",
+   "sales": 40.3,
+   "date": "1996-09-14",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "マリオ&#038;ソニック AT 東京2020オリンピック",
+   "sales": 40.3,
+   "date": "2019-11-01",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "パンツァードラグーン",
+   "sales": 40.1,
+   "date": "1995-03-10",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "バイオハザード0",
+   "sales": 40.075,
+   "date": "2002-11-21",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "中山美穂のトキメキハイスクール",
+   "sales": 40,
+   "date": "1987-12-01",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "アクトレイザー",
+   "sales": 40,
+   "date": "1990-12-16",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "あつまれ!!メイドインワリオ",
+   "sales": 40,
+   "date": "2003-10-17",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "KNACK",
+   "sales": 40,
+   "date": "2014-02-22",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "シーマン 〜禁断のペット〜",
+   "sales": 39.9,
+   "date": "1999-07-29",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "遊☆戯☆王デュエルモンスターズ5 エキスパート1",
+   "sales": 39.9,
+   "date": "2001-07-05",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "みんなのGOLF ポータブル",
+   "sales": 39.9,
+   "date": "2004-12-12",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "パワフルプロ野球2024-2025",
+   "sales": 39.9,
+   "date": "2024-07-18",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "NARUTO -ナルト- 激闘忍者大戦!2",
+   "sales": 39.6,
+   "date": "2003-12-04",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "グランツーリスモ7",
+   "sales": 39.6,
+   "date": "2022-03-04",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "機動戦士ガンダム ガンダムVS.ガンダムNEXT PLUS",
+   "sales": 39.5,
+   "date": "2009-12-03",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "無双OROCHI 2",
+   "sales": 39.5,
+   "date": "2011-12-22",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ARMS",
+   "sales": 39.3,
+   "date": "2017-06-16",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ふたりで!にゃんこ大戦争",
+   "sales": 39.1,
+   "date": "2018-12-20",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ソニックアドベンチャー",
+   "sales": 38.5,
+   "date": "1998-12-23",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ソニックアドベンチャーDX",
+   "sales": 38.5,
+   "date": "2003-06-19",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "真・三國無双 MULTI RAID",
+   "sales": 38.4,
+   "date": "2009-02-26",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "スーパーファミスタ5",
+   "sales": 38.2,
+   "date": "1996-02-29",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "ガンダム無双3",
+   "sales": 38.2,
+   "date": "2010-12-16",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "グランツーリスモ6",
+   "sales": 38.1,
+   "date": "2013-12-05",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "第4次スーパーロボット大戦",
+   "sales": 38,
+   "date": "1995-03-17",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "Wiiでやわらかあたま塾",
+   "sales": 38,
+   "date": "2007-04-26",
+   "hardware": "Wii"
+  },
+  {
+   "title": "パズル&#038;ドラゴンズ スーパーマリオブラザーズ エディション",
+   "sales": 37.8,
+   "date": "2015-04-29",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "桃太郎電鉄2 〜あなたの町も きっとある〜 東日本編+西日本編",
+   "sales": 37.8,
+   "date": "2025-11-13",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "マリオテニスGC",
+   "sales": 37.7,
+   "date": "2004-10-28",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ファイナルファンタジー",
+   "sales": 37.6,
+   "date": "2000-12-09",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "セガラリー2",
+   "sales": 37.5,
+   "date": "1999-01-28",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "機動戦士ガンダム エクストリームバーサス フルブースト",
+   "sales": 37.5,
+   "date": "2014-01-30",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "テイルズ オブ ゼスティリア",
+   "sales": 37.4,
+   "date": "2015-01-22",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ファンタシースターポータブル2 インフィニティ",
+   "sales": 37.3,
+   "date": "2011-02-24",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "逆転裁判5",
+   "sales": 37.2,
+   "date": "2013-07-25",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ディズニー マジックキャッスル マイ･ハッピー･ライフ2",
+   "sales": 37.1,
+   "date": "2015-11-05",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ゼルダの伝説 ふしぎの木の実 〜大地の章〜",
+   "sales": 37,
+   "date": "2001-02-27",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ゼルダの伝説 ふしぎの木の実 〜時空の章〜",
+   "sales": 37,
+   "date": "2001-02-27",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スーパーロボット大戦EX",
+   "sales": 37,
+   "date": "1994-03-25",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "Minecraft: Wii U Edition",
+   "sales": 37,
+   "date": "2015-12-17",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "MOTHER3",
+   "sales": 36.8,
+   "date": "2006-04-20",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "DARK SOULS",
+   "sales": 36.8,
+   "date": "2011-09-22",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "初音ミク -Project DIVA- 2nd",
+   "sales": 36.7,
+   "date": "2010-07-29",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "コール オブ デューティ ワールドウォーII",
+   "sales": 36.5,
+   "date": "2017-11-03",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ニーア オートマタ",
+   "sales": 36.4,
+   "date": "2017-02-23",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ペルソナ5",
+   "sales": 36.3,
+   "date": "2016-09-15",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "実況パワフルプロ野球ポータブル3",
+   "sales": 36.2,
+   "date": "2008-05-29",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "AKB1/48 アイドルとグアムで恋したら…",
+   "sales": 36.2,
+   "date": "2011-10-06",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "レイトン教授と奇跡の仮面",
+   "sales": 36.2,
+   "date": "2011-02-26",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "龍が如く6 命の詩。",
+   "sales": 36.2,
+   "date": "2016-12-08",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "マリオテニスGB",
+   "sales": 36,
+   "date": "2000-11-01",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "星のカービィ3",
+   "sales": 36,
+   "date": "1998-03-27",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "真・三國無双7",
+   "sales": 36,
+   "date": "2013-02-28",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ゼルダの伝説 スカイウォードソード",
+   "sales": 36,
+   "date": "2011-11-23",
+   "hardware": "Wii"
+  },
+  {
+   "title": "メタルギアソリッド ポータブル・オプス",
+   "sales": 35.8,
+   "date": "2006-12-21",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ゼルダ無双 厄災の黙示録",
+   "sales": 35.8,
+   "date": "2020-11-20",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "ファイナルファンタジーVII リバース",
+   "sales": 35.8,
+   "date": "2024-02-29",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "スーパーボンバーマン4",
+   "sales": 35.6,
+   "date": "1996-04-26",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "シェンムー 一章 横須賀",
+   "sales": 35.6,
+   "date": "1999-12-29",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "メタルギアソリッド ポータブル・オプス+",
+   "sales": 35.6,
+   "date": "2007-09-20",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "新世紀エヴァンゲリオン 2nd Impression",
+   "sales": 35.4,
+   "date": "1997-03-07",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ときめきメモリアル〜forever with you〜",
+   "sales": 35.4,
+   "date": "1996-07-19",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ファイナルファンタジー・クリスタルクロニクル",
+   "sales": 35.4,
+   "date": "2003-08-08",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ゴッドイーター2",
+   "sales": 35.4,
+   "date": "2013-11-14",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "とっとこハム太郎3 ラブラブ大冒険でちゅ",
+   "sales": 35.1,
+   "date": "2002-05-31",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "デッドゾーン",
+   "sales": 35,
+   "date": "1986-11-20",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "水晶の龍",
+   "sales": 35,
+   "date": "1986-12-15",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ポケモンXD 闇の旋風ダーク・ルギア",
+   "sales": 35,
+   "date": "2005-08-04",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "太鼓の達人 ぽ〜たぶる DX",
+   "sales": 35,
+   "date": "2011-07-14",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "マリオテニス オープン",
+   "sales": 35,
+   "date": "2012-05-24",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ビクトリーゴール&#8217;96",
+   "sales": 34.9,
+   "date": "1996-03-22",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "GO VACATION",
+   "sales": 34.9,
+   "date": "2011-10-20",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ファイアーエムブレム 封印の剣",
+   "sales": 34.8,
+   "date": "2002-03-29",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "わがままファッション GIRLS MODE よくばり宣言!",
+   "sales": 34.7,
+   "date": "2012-09-27",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "スライムもりもりドラゴンクエスト 衝撃のしっぽ団",
+   "sales": 34.6,
+   "date": "2003-11-14",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ELDEN RING",
+   "sales": 34.4,
+   "date": "2022-02-25",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "GOD EATER 2 RAGE BURST",
+   "sales": 34.3,
+   "date": "2015-02-19",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "New ポケモンスナップ",
+   "sales": 34.3,
+   "date": "2021-04-30",
+   "hardware": "Nintendo Switch"
+  },
+  {
+   "title": "キングダム ハーツ チェイン オブ メモリーズ",
+   "sales": 34.2,
+   "date": "2004-11-11",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ドラゴンフォース",
+   "sales": 34,
+   "date": "1996-03-29",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "白騎士物語-古の鼓動-",
+   "sales": 34,
+   "date": "2008-12-25",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "DARK SOULS II",
+   "sales": 34,
+   "date": "2014-03-13",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "テイルズ オブ グレイセス エフ",
+   "sales": 33.9,
+   "date": "2010-12-02",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "黄金の太陽 開かれし封印",
+   "sales": 33.8,
+   "date": "2001-08-01",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "SDガンダム GGENERATION WORLD",
+   "sales": 33.7,
+   "date": "2011-02-24",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "コール オブ デューティ ブラックオプス2字幕版",
+   "sales": 33.6,
+   "date": "2012-11-22",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "バイオハザード オペレーション・ラクーンシティ",
+   "sales": 33.6,
+   "date": "2012-04-26",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "ドンキーコング リターンズ 3D",
+   "sales": 33.6,
+   "date": "2013-06-13",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "バイオハザード7 レジデント イービル",
+   "sales": 33.5,
+   "date": "2017-01-26",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "F-ZERO FOR GAMEBOY ADVANCE",
+   "sales": 33.4,
+   "date": "2001-03-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ポケモンバトルレボリューション",
+   "sales": 33.3,
+   "date": "2006-12-14",
+   "hardware": "Wii"
+  },
+  {
+   "title": "野々村病院の人々",
+   "sales": 33.2,
+   "date": "1996-04-26",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "星のカービィ 20周年スペシャルコレクション",
+   "sales": 33,
+   "date": "2012-07-19",
+   "hardware": "Wii"
+  },
+  {
+   "title": "DARK SOULS III",
+   "sales": 33,
+   "date": "2016-03-24",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "戦国無双3 Z",
+   "sales": 32.9,
+   "date": "2011-02-10",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "レイトン教授VS逆転裁判",
+   "sales": 32.9,
+   "date": "2012-11-29",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "Marvel&#8217;s Spider-Man 2",
+   "sales": 32.5,
+   "date": "2023-10-20",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;95",
+   "sales": 32.4,
+   "date": "1996-03-28",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ダンボール戦機",
+   "sales": 32.4,
+   "date": "2011-06-16",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "実況パワフルプロ野球6",
+   "sales": 32.3,
+   "date": "1999-03-25",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ポケモン超不思議のダンジョン",
+   "sales": 32.2,
+   "date": "2015-09-17",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "第2次スーパーロボット大戦Z 再世篇",
+   "sales": 32.1,
+   "date": "2012-04-05",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "カービィのブロックボール",
+   "sales": 32,
+   "date": "1995-12-14",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "スターフォックスアドベンチャー",
+   "sales": 32,
+   "date": "2002-09-27",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ポケパーク2 〜Beyond the World〜",
+   "sales": 31.9,
+   "date": "2011-11-12",
+   "hardware": "Wii"
+  },
+  {
+   "title": "テイルズ オブ ザ ワールド レディアント マイソロジー2",
+   "sales": 31.8,
+   "date": "2009-01-29",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ガンダム無双",
+   "sales": 31.8,
+   "date": "2007-03-01",
+   "hardware": "PlayStation 3"
+  },
+  {
+   "title": "機動戦士ガンダム外伝I 戦慄のブルー",
+   "sales": 31.4,
+   "date": "1996-09-20",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "NARUTO -ナルト- 激闘忍者大戦!4",
+   "sales": 31.4,
+   "date": "2005-11-21",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "バーチャコップ2",
+   "sales": 31.3,
+   "date": "1996-11-22",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "スーパーロボット大戦A",
+   "sales": 31.1,
+   "date": "2001-09-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "テイルズ オブ シンフォニア",
+   "sales": 31.1,
+   "date": "2003-08-29",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "スーパーマリオブラザーズ",
+   "sales": 31,
+   "date": "1986-02-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ドラゴンクエスト モンスターバトルロードビクトリー",
+   "sales": 31,
+   "date": "2010-07-15",
+   "hardware": "Wii"
+  },
+  {
+   "title": "機動戦士ガンダム",
+   "sales": 30.9,
+   "date": "1995-12-22",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ぷよぷよ通",
+   "sales": 30.4,
+   "date": "1995-10-27",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "サクラ大戦3 〜巴里は燃えているか〜",
+   "sales": 30.4,
+   "date": "2001-03-22",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ポケモンピンボール ルビー&#038;サファイア",
+   "sales": 30.3,
+   "date": "2003-08-01",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ファイナルファンタジータクティクス 獅子戦争",
+   "sales": 30.2,
+   "date": "2007-05-10",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "グランツーリスモ",
+   "sales": 30.1,
+   "date": "2009-10-01",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ファミコングランプリII 3Dホットラリー",
+   "sales": 30,
+   "date": "1988-04-14",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "とびだせ大作戦",
+   "sales": 30,
+   "date": "1987-03-12",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "銀河伝承",
+   "sales": 30,
+   "date": "1986-11-06",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "弟切草",
+   "sales": 30,
+   "date": "1992-03-07",
+   "hardware": "スーパーファミコン"
+  },
+  {
+   "title": "初音ミク -Project DIVA- EXTEND",
+   "sales": 30,
+   "date": "2011-11-10",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ワンピース ROMANCE DAWN 冒険の夜明け",
+   "sales": 30,
+   "date": "2012-12-20",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "パンツァードラグーン ツヴァイ",
+   "sales": 29.8,
+   "date": "1996-03-22",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "伝説のスタフィー2",
+   "sales": 29.8,
+   "date": "2003-09-05",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "伝説のスタフィー",
+   "sales": 29.8,
+   "date": "2002-09-06",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "東北大学未来科学技術共同研究センター川島隆太教授監修 脳力トレーナー ポータブル",
+   "sales": 29.8,
+   "date": "2005-10-20",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ブレイブリーデフォルト フライングフェアリー",
+   "sales": 29.6,
+   "date": "2012-10-11",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "太鼓の達人 どんとかつの時空大冒険",
+   "sales": 29.6,
+   "date": "2014-06-26",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ゼルダの伝説 神々のトライフォース&#038;4つの剣",
+   "sales": 29.3,
+   "date": "2003-03-14",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "逆転裁判6",
+   "sales": 29.3,
+   "date": "2016-06-09",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "キングダム ハーツ HD 1.5+2.5 リミックス",
+   "sales": 29.3,
+   "date": "2017-03-09",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ドラゴンボールヒーローズ アルティメットミッション2",
+   "sales": 29.2,
+   "date": "2014-08-07",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ドラゴンクエストビルダーズ アレフガルドを復活せよ",
+   "sales": 29.2,
+   "date": "2016-01-28",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "夢工場ドキドキパニック",
+   "sales": 29,
+   "date": "1987-07-10",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "F-ZERO X",
+   "sales": 29,
+   "date": "1998-07-14",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "進撃の巨人〜人類最後の翼〜",
+   "sales": 29,
+   "date": "2013-12-05",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "ソウルキャリバー",
+   "sales": 28.9,
+   "date": "1999-08-05",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ファンタジーライフ",
+   "sales": 28.8,
+   "date": "2012-12-27",
+   "hardware": "ニンテンドー3DS"
+  },
+  {
+   "title": "みんなのGOLFポータブル2",
+   "sales": 28.7,
+   "date": "2007-12-06",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "FREEDOM WARS フリーダムウォーズ",
+   "sales": 28.7,
+   "date": "2014-06-26",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "真・三國無双",
+   "sales": 28.6,
+   "date": "2004-12-16",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "不思議のダンジョン 風来のシレン2 鬼襲来!シレン城!",
+   "sales": 28.3,
+   "date": "2000-09-27",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "スーパーロボット大戦R",
+   "sales": 28.2,
+   "date": "2002-08-02",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "タクティクスオウガ外伝 The Knight of Lodis",
+   "sales": 28.2,
+   "date": "2001-06-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ファイナルファンタジーVI アドバンス",
+   "sales": 28.1,
+   "date": "2006-11-30",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ふぁみこんむかし話 新・鬼ヶ島(前後編)",
+   "sales": 28,
+   "date": "1987-09-04",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "パワプロクンポケット2",
+   "sales": 28,
+   "date": "2000-03-30",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "バーチャファイター3tb",
+   "sales": 28,
+   "date": "1998-11-27",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "新約 聖剣伝説",
+   "sales": 28,
+   "date": "2003-08-29",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "タクティクスオウガ 運命の輪",
+   "sales": 27.9,
+   "date": "2010-11-11",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "SDガンダム Gジェネレーション・ポータブル",
+   "sales": 27.9,
+   "date": "2006-08-03",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "JUDGE EYES:死神の遺言",
+   "sales": 27.9,
+   "date": "2018-12-13",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ファイナルファンタジーI・II アドバンス",
+   "sales": 27.8,
+   "date": "2004-07-29",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "MOTHER1+2",
+   "sales": 27.8,
+   "date": "2003-06-20",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "テイルズ オブ ザ ワールド レディアント マイソロジー3",
+   "sales": 27.8,
+   "date": "2011-02-10",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "バイオハザード RE:3",
+   "sales": 27.7,
+   "date": "2020-04-03",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "デカスリート",
+   "sales": 27.6,
+   "date": "1996-07-12",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "Jリーグプロサッカークラブをつくろう!",
+   "sales": 27.5,
+   "date": "1999-09-30",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "クロヒョウ 龍が如く新章",
+   "sales": 27.5,
+   "date": "2010-09-22",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "下級生",
+   "sales": 27.4,
+   "date": "1997-04-25",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "リッジレーサーズ",
+   "sales": 27.4,
+   "date": "2004-12-12",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ファイアーエムブレム 烈火の剣",
+   "sales": 27.2,
+   "date": "2003-04-25",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "リズム天国",
+   "sales": 27,
+   "date": "2006-08-03",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "戦国無双3",
+   "sales": 27,
+   "date": "2009-12-03",
+   "hardware": "Wii"
+  },
+  {
+   "title": "バイオハザード アンブレラ・クロニクルズ",
+   "sales": 27,
+   "date": "2007-11-15",
+   "hardware": "Wii"
+  },
+  {
+   "title": "SEKIRO: SHADOWS DIE TWICE",
+   "sales": 26.8,
+   "date": "2019-03-22",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "バイオハザード",
+   "sales": 26.747,
+   "date": "2002-03-22",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "実況パワフルプロ野球2000",
+   "sales": 26.6,
+   "date": "2000-04-29",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "パワプロクンポケット6",
+   "sales": 26.5,
+   "date": "2003-12-04",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "くるくるくるりん",
+   "sales": 26.5,
+   "date": "2001-03-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "カスタムロボV2",
+   "sales": 26.4,
+   "date": "2000-11-10",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "遊☆戯☆王デュエルモンスターズ6 エキスパート2",
+   "sales": 26.4,
+   "date": "2001-12-20",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ドラゴンクエストビルダーズ2 破壊神シドーとからっぽの島",
+   "sales": 26.4,
+   "date": "2018-12-20",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ピクミン3",
+   "sales": 26.3,
+   "date": "2013-07-13",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "龍が如く7 光と闇の行方",
+   "sales": 26.3,
+   "date": "2020-01-16",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "実況パワフルプロ野球ポータブル4",
+   "sales": 26.2,
+   "date": "2009-09-17",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ヨッシーの万有引力",
+   "sales": 26.1,
+   "date": "2004-12-09",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ワリオランド2 盗まれた財宝",
+   "sales": 26,
+   "date": "1998-10-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ファイナルファンタジーV アドバンス",
+   "sales": 26,
+   "date": "2006-10-12",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "プロ野球スピリッツ2019",
+   "sales": 25.9,
+   "date": "2019-07-18",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "SDガンダム GGENERATION OVER WORLD",
+   "sales": 25.8,
+   "date": "2012-09-27",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "サクラ大戦4 〜恋せよ乙女〜",
+   "sales": 25.7,
+   "date": "2002-03-21",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "パワプロクンポケット3",
+   "sales": 25.7,
+   "date": "2001-03-21",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ペルソナ4 ザ・ゴールデン",
+   "sales": 25.6,
+   "date": "2012-06-14",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "パワプロクンポケット4",
+   "sales": 25.5,
+   "date": "2002-03-20",
+   "hardware": "ゲームボーイアドバンス"
+  },
+  {
+   "title": "ガンダムバトルユニバース",
+   "sales": 25.2,
+   "date": "2008-07-17",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "天外魔境 第四の黙示録",
+   "sales": 25.1,
+   "date": "1997-01-14",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "From TV animation ONE PIECE トレジャーバトル!",
+   "sales": 25.1,
+   "date": "2002-11-01",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "アイスホッケー",
+   "sales": 25,
+   "date": "1988-01-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "びっくり熱血新記録! どこでも金メダル",
+   "sales": 25,
+   "date": "1993-07-16",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ワールドサッカー ウイニングイレブン 2009",
+   "sales": 25,
+   "date": "2009-01-29",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ONE PIECE アンリミテッドクルーズ エピソード2 目覚める勇者",
+   "sales": 25,
+   "date": "2009-02-26",
+   "hardware": "Wii"
+  },
+  {
+   "title": "リンクのボウガントレーニング",
+   "sales": 25,
+   "date": "2008-05-01",
+   "hardware": "Wii"
+  },
+  {
+   "title": "カラオケJOYSOUND Wii",
+   "sales": 25,
+   "date": "2008-12-18",
+   "hardware": "Wii"
+  },
+  {
+   "title": "けいおん! 放課後ライブ!!",
+   "sales": 24.7,
+   "date": "2010-09-30",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "The Last of Us Part II",
+   "sales": 24.7,
+   "date": "2020-06-19",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ビクトリーゴール",
+   "sales": 24.6,
+   "date": "1995-01-20",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "モンハン日記 ぽかぽかアイルー村G",
+   "sales": 24.5,
+   "date": "2011-08-10",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ワールドサッカーウイニングイレブン9 ユビキタスエヴォリューション",
+   "sales": 24.4,
+   "date": "2005-09-15",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "ペルソナ5 ザ・ロイヤル",
+   "sales": 24.4,
+   "date": "2019-10-31",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ファイナルファンタジーII",
+   "sales": 24.2,
+   "date": "2001-05-03",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ソードアート・オンライン -ホロウ・フラグメント-",
+   "sales": 24.1,
+   "date": "2014-04-24",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ドラゴンボールZ 悟空飛翔伝",
+   "sales": 24,
+   "date": "1994-11-25",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ドンキーコング2001",
+   "sales": 24,
+   "date": "2001-01-21",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "バーチャストライカー2 Ver.2000.1",
+   "sales": 24,
+   "date": "1999-12-02",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "実況パワフルメジャーリーグ",
+   "sales": 24,
+   "date": "2006-05-11",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "モンスターハンターG",
+   "sales": 24,
+   "date": "2009-04-23",
+   "hardware": "Wii"
+  },
+  {
+   "title": "テイルズ オブ バーサス",
+   "sales": 23.8,
+   "date": "2009-08-06",
+   "hardware": "PlayStation Portable"
+  },
+  {
+   "title": "レインボーシックス シージ",
+   "sales": 23.8,
+   "date": "2015-12-10",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "メダロット3 カブトバージョン",
+   "sales": 23.6,
+   "date": "2000-07-23",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "メダロット3 クワガタバージョン",
+   "sales": 23.6,
+   "date": "2000-07-23",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ザ・ハウス・オブ・ザ・デッド2",
+   "sales": 23.5,
+   "date": "1999-03-25",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "どうぶつの森e+",
+   "sales": 23.5,
+   "date": "2003-06-27",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "モンスターハンター3(トライ)G HD Ver.",
+   "sales": 23.4,
+   "date": "2012-12-08",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "バトルフィールド1",
+   "sales": 23.4,
+   "date": "2016-10-21",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ルナ シルバースターストーリー",
+   "sales": 23.2,
+   "date": "1996-10-25",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "バーチャファイターキッズ",
+   "sales": 23.2,
+   "date": "1996-07-26",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "Wiiであそぶ ピクミン2",
+   "sales": 23.1,
+   "date": "2009-03-12",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ポケモンボックス ルビー&#038;サファイア",
+   "sales": 23,
+   "date": "2003-05-30",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "マリオストライカーズ チャージド",
+   "sales": 23,
+   "date": "2007-09-20",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーマリオスタジアム ファミリーベースボール",
+   "sales": 23,
+   "date": "2008-06-19",
+   "hardware": "Wii"
+  },
+  {
+   "title": "マリオ&#038;ソニック AT バンクーバーオリンピック",
+   "sales": 23,
+   "date": "2009-11-05",
+   "hardware": "Wii"
+  },
+  {
+   "title": "スーパーマリオスタジアム ミラクルベースボール",
+   "sales": 22.9,
+   "date": "2005-07-21",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "討鬼伝",
+   "sales": 22.9,
+   "date": "2013-06-27",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ラングリッサー III",
+   "sales": 22.7,
+   "date": "1996-10-18",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "同級生if",
+   "sales": 22.6,
+   "date": "1996-08-09",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "Ghost of Yōtei",
+   "sales": 22.6,
+   "date": "2025-10-02",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "JUST DANCE Wii 2",
+   "sales": 22.4,
+   "date": "2012-07-26",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ぷよぷよSUN",
+   "sales": 22.3,
+   "date": "1997-02-14",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "地球防衛軍5",
+   "sales": 22.3,
+   "date": "2017-12-07",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "THE KING OF FIGHTERS &#8217;96",
+   "sales": 22.1,
+   "date": "1996-12-31",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "カスタムロボ",
+   "sales": 22.1,
+   "date": "1999-12-08",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "イナズマイレブン ストライカーズ",
+   "sales": 22.1,
+   "date": "2011-07-16",
+   "hardware": "Wii"
+  },
+  {
+   "title": "バイオハザード4",
+   "sales": 22.0799,
+   "date": "2005-01-27",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ゴルフ",
+   "sales": 22,
+   "date": "1986-02-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "マリオゴルフGB",
+   "sales": 22,
+   "date": "1999-08-10",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "Wiiであそぶ マリオテニスGC",
+   "sales": 22,
+   "date": "2009-01-15",
+   "hardware": "Wii"
+  },
+  {
+   "title": "ONE PIECE アンリミテッドクルーズ エピソード1 波に揺れる秘宝",
+   "sales": 22,
+   "date": "2008-09-11",
+   "hardware": "Wii"
+  },
+  {
+   "title": "エースコンバット7 スカイズ・アンノウン",
+   "sales": 22,
+   "date": "2019-01-17",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ドラゴンクエストヒーローズII 双子の王と予言の終わり",
+   "sales": 21.9,
+   "date": "2016-05-27",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "バトルフィールドV",
+   "sales": 21.9,
+   "date": "2018-11-20",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "デッド オア アライブ3",
+   "sales": 21.7,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "初音ミク -Project DIVA- f",
+   "sales": 21.7,
+   "date": "2012-08-30",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "スレイヤーズろいやる",
+   "sales": 21.6,
+   "date": "1997-07-25",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "バイオハザード ヴィレッジ",
+   "sales": 21.6,
+   "date": "2021-05-08",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "テイルズ オブ ベルセリア",
+   "sales": 21.5,
+   "date": "2016-08-18",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "どうぶつの森",
+   "sales": 21.3,
+   "date": "2001-04-14",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "テイルズ オブ アライズ",
+   "sales": 21.3,
+   "date": "2021-09-09",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "麻雀",
+   "sales": 21,
+   "date": "1986-02-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ファミコン探偵倶楽部 消えた後継者 前編",
+   "sales": 21,
+   "date": "1988-04-27",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ドンキーコングGB ディンキーコング&#038;ディクシーコング",
+   "sales": 21,
+   "date": "2000-01-28",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "Horizon Zero Dawn",
+   "sales": 21,
+   "date": "2017-03-02",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "スターオーシャン4 -THE LAST HOPE-",
+   "sales": 20.9,
+   "date": "2009-02-19",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "コール オブ デューティ モダン・ウォーフェア",
+   "sales": 20.9,
+   "date": "2019-10-25",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "機動戦士ガンダム外伝II 蒼を受け継ぐ者",
+   "sales": 20.8,
+   "date": "1996-12-06",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "バイオハザード レクイエム",
+   "sales": 20.8,
+   "date": "2026-02-27",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ガングリフォンTHE EURASIAN CONFLICT",
+   "sales": 20.7,
+   "date": "1996-03-15",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "Wii Fit U",
+   "sales": 20.5,
+   "date": "2014-02-01",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "Jリーグ プロサッカークラブをつくろう!",
+   "sales": 20.4,
+   "date": "1996-02-23",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "テイルズ オブ ヴェスペリア",
+   "sales": 20.4,
+   "date": "2008-08-07",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ブルードラゴン",
+   "sales": 20.4,
+   "date": "2006-12-07",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Bloodborne",
+   "sales": 20.4,
+   "date": "2015-03-26",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "グレイテストナイン&#8217;96",
+   "sales": 20.1,
+   "date": "1996-07-19",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "クレオパトラの魔宝",
+   "sales": 20,
+   "date": "1987-07-24",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "第2次スーパーロボット大戦G",
+   "sales": 20,
+   "date": "1995-06-30",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "SAMURAI SPIRITS",
+   "sales": 20,
+   "date": "1994-09-09",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "オウガバトル64 Person of Lordly Caliber",
+   "sales": 20,
+   "date": "1999-07-14",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "CAPCOM VS. SNK ミレニアムファイト2000",
+   "sales": 20,
+   "date": "2000-09-07",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ドンキーコングジャングルビート",
+   "sales": 20,
+   "date": "2004-12-16",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "太鼓の達人 Wii Uば～じょん!",
+   "sales": 20,
+   "date": "2013-11-21",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "レッド・デッド・リデンプション2",
+   "sales": 19.9,
+   "date": "2018-10-26",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "グランド・セフト・オートV",
+   "sales": 19.7,
+   "date": "2014-12-11",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "スターフォックス アサルト",
+   "sales": 19.5,
+   "date": "2005-02-24",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "マリオパーティ10",
+   "sales": 19.5,
+   "date": "2015-03-12",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "バンジョーとカズーイの大冒険2",
+   "sales": 19.4,
+   "date": "2000-11-27",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "グランツーリスモSPORT",
+   "sales": 19.4,
+   "date": "2017-10-19",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ゴーストリコン ワイルドランズ",
+   "sales": 19.4,
+   "date": "2017-03-09",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "Days Gone",
+   "sales": 19.3,
+   "date": "2019-04-26",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ソニックアドベンチャー2バトル",
+   "sales": 19.2,
+   "date": "2001-12-20",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ソードアート・オンライン -ロスト・ソング-",
+   "sales": 19.2,
+   "date": "2015-03-26",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "スーパーマリオストライカーズ",
+   "sales": 19.1,
+   "date": "2006-01-19",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "SOUL SACRIFICE",
+   "sales": 19.1,
+   "date": "2013-03-07",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "艦これ改",
+   "sales": 19.1,
+   "date": "2016-02-18",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "スーパーロボット大戦",
+   "sales": 19,
+   "date": "1991-04-20",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "EVE burst error",
+   "sales": 19,
+   "date": "1997-01-24",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "マリオゴルフ ファミリーツアー",
+   "sales": 19,
+   "date": "2003-09-05",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "キングダム ハーツ HD 2.8 ファイナル チャプター プロローグ",
+   "sales": 19,
+   "date": "2017-01-12",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "eBASEBALLパワフルプロ野球2020",
+   "sales": 19,
+   "date": "2020-07-09",
+   "hardware": "PlayStation 4"
+  },
+  {
+   "title": "ゲイルレーサー",
+   "sales": 18.9,
+   "date": "1994-12-02",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ストリートファイターZERO",
+   "sales": 18.8,
+   "date": "1996-01-26",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "ワールドアドバンスド大戦略 〜鋼鉄の戦風〜",
+   "sales": 18.8,
+   "date": "1995-09-22",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "プロ野球チームをつくろう!",
+   "sales": 18.8,
+   "date": "1999-08-05",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "真SAMURAI SPIRITS 覇王丸地獄変",
+   "sales": 18.5,
+   "date": "1994-12-02",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "グランディアII",
+   "sales": 18.5,
+   "date": "2000-08-03",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ファンタシースターオンライン",
+   "sales": 18.5,
+   "date": "2000-12-21",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "実況パワフルプロ野球4",
+   "sales": 18.4,
+   "date": "1997-03-14",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "シムシティ2000",
+   "sales": 18.3,
+   "date": "1995-09-29",
+   "hardware": "セガサターン"
+  },
+  {
+   "title": "実況パワフルプロ野球2016",
+   "sales": 18.3,
+   "date": "2016-04-28",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "NARUTO -ナルト- 激闘忍者大戦!",
+   "sales": 18.2,
+   "date": "2003-04-11",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "チョコボの不思議なダンジョン for ワンダースワン",
+   "sales": 17.6,
+   "date": "1999-03-04",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "進め!キノピオ隊長",
+   "sales": 17.4,
+   "date": "2014-11-13",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "爆ボンバーマン",
+   "sales": 17.2,
+   "date": "1997-09-26",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "サカつく特大号 〜J.LEAGUEプロサッカークラブをつくろう!〜",
+   "sales": 17.2,
+   "date": "2000-12-21",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ファイアーエムブレム 万紫千紅",
+   "sales": 17.2,
+   "date": "2026-09-17",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ファミコン探偵倶楽部 消えた後継者 後編",
+   "sales": 17,
+   "date": "1988-06-14",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "みんなのGOLF 6",
+   "sales": 17,
+   "date": "2011-12-17",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ファンタシースターオンラインVer.2",
+   "sales": 16.7,
+   "date": "2001-06-07",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "第3次スーパーロボット大戦Z 時獄篇",
+   "sales": 16.5,
+   "date": "2014-04-10",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ポッ拳 POKKÉN TOURNAMENT",
+   "sales": 16.5,
+   "date": "2016-03-18",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "実況パワフルプロ野球5",
+   "sales": 16.4,
+   "date": "1998-03-26",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "GOD EATER RESURRECTION",
+   "sales": 16.4,
+   "date": "2015-10-29",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "首都高バトル",
+   "sales": 16.1,
+   "date": "1999-06-24",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ONE PIECE グランドバトル! 3",
+   "sales": 16,
+   "date": "2003-12-11",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;95",
+   "sales": 15.9,
+   "date": "1995-09-01",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;95",
+   "sales": 15.9,
+   "date": "1995-09-27",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "ファイアーエムブレム 蒼炎の軌跡",
+   "sales": 15.6,
+   "date": "2005-04-20",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "討鬼伝 極",
+   "sales": 15.5,
+   "date": "2014-08-28",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ウェーブレース64",
+   "sales": 15.4,
+   "date": "1996-09-27",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ラスト レムナント",
+   "sales": 15.4,
+   "date": "2008-11-20",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "マリオテニス ウルトラスマッシュ",
+   "sales": 15.4,
+   "date": "2016-01-28",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "機動戦士ガンダム エクストリームバーサス フォース",
+   "sales": 15.3,
+   "date": "2015-12-23",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "龍が如く8",
+   "sales": 15.2,
+   "date": "2024-01-26",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "Horizon Forbidden West",
+   "sales": 15.2,
+   "date": "2022-02-18",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ジェイスターズ ビクトリーバーサス",
+   "sales": 15.1,
+   "date": "2014-03-19",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "サッカー",
+   "sales": 15,
+   "date": "1986-02-21",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "亜空戦記ライジン",
+   "sales": 15,
+   "date": "1988-07-12",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "あつまれ どうぶつの森",
+   "sales": 15,
+   "date": "2026-01-15",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "エースコンバット6 解放への戦火",
+   "sales": 14.9,
+   "date": "2007-11-01",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "初音ミク -Project DIVA- F 2nd",
+   "sales": 14.9,
+   "date": "2014-03-27",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ゼルダ無双 封印戦記",
+   "sales": 14.8,
+   "date": "2025-11-06",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ファンタシースター NOVA",
+   "sales": 14.7,
+   "date": "2014-11-27",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ARMORED CORE VI FIRES OF RUBICON",
+   "sales": 14.7,
+   "date": "2023-08-25",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "Kinect アドベンチャー!",
+   "sales": 14.6,
+   "date": "2010-11-20",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "閃乱カグラ SHINOVI VERSUS -少女達の証明-",
+   "sales": 14.6,
+   "date": "2013-02-28",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ドラゴンクエストVII Reimagined",
+   "sales": 14.6,
+   "date": "2026-02-05",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "スーパーロボット大戦COMPACT",
+   "sales": 14.4,
+   "date": "1999-04-28",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "カスタムロボ バトルレボリューション",
+   "sales": 14.4,
+   "date": "2004-03-04",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "Rise of the Ronin",
+   "sales": 14.4,
+   "date": "2024-03-22",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "MARVEL VS. CAPCOM 2 NEW AGE OF HEROES",
+   "sales": 14.3,
+   "date": "2000-03-30",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "GUNPEY",
+   "sales": 14.3,
+   "date": "1999-03-04",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ワリオワールド",
+   "sales": 14.3,
+   "date": "2004-05-27",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "がんばれゴエモン〜ネオ桃山幕府のおどり〜",
+   "sales": 14.1,
+   "date": "1997-08-07",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ふぁみこんむかし話 新・鬼ヶ島 後編",
+   "sales": 14,
+   "date": "1987-09-30",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "熱血!ビーチバレーだよ くにおくん",
+   "sales": 14,
+   "date": "1994-07-29",
+   "hardware": "ゲームボーイ"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;94",
+   "sales": 14,
+   "date": "1994-11-02",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "ソードアート・オンライン ホロウ・リアリゼーション",
+   "sales": 13.9,
+   "date": "2016-10-27",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "New スーパールイージ U",
+   "sales": 13.9,
+   "date": "2013-06-19",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ゼルダ無双",
+   "sales": 13.9,
+   "date": "2014-08-14",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ファンタシースターオンライン エピソード1&#038;2",
+   "sales": 13.8,
+   "date": "2002-09-12",
+   "hardware": "ニンテンドーゲームキューブ"
+  },
+  {
+   "title": "パワーストーン",
+   "sales": 13.7,
+   "date": "1999-02-25",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "Stellar Blade",
+   "sales": 13.7,
+   "date": "2024-04-26",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "パイロットウイングス64",
+   "sales": 13.6,
+   "date": "1996-06-23",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ドラゴンクエストI&#038;II",
+   "sales": 13.5,
+   "date": "2025-10-30",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "GUILTY GEAR X",
+   "sales": 13.2,
+   "date": "2000-12-14",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "Forza Motorsport 2",
+   "sales": 13.1,
+   "date": "2007-05-24",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "第3次スーパーロボット大戦Z 天獄篇",
+   "sales": 13.1,
+   "date": "2015-04-02",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "メルヘンヴェール",
+   "sales": 13,
+   "date": "1987-03-03",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "真SAMURAI SPIRITS 覇王丸地獄変",
+   "sales": 13,
+   "date": "1994-12-15",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "デッド オア アライブ エクストリーム ビーチバレーボール",
+   "sales": 12.8,
+   "date": "2003-01-23",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "俺の屍を越えてゆけ2",
+   "sales": 12.8,
+   "date": "2014-07-17",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ドンキーコング トロピカルフリーズ",
+   "sales": 12.8,
+   "date": "2014-02-13",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ゼルダの伝説 ブレス オブ ザ ワイルド",
+   "sales": 12.8,
+   "date": "2017-03-03",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "バイオハザード RE:4",
+   "sales": 12.8,
+   "date": "2023-03-24",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "デッド オア アライブ2",
+   "sales": 12.7,
+   "date": "2000-09-28",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "シェンムーII",
+   "sales": 12.6,
+   "date": "2001-09-06",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "マリオテニス フィーバー",
+   "sales": 12.6,
+   "date": "2026-02-12",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ドラゴンクエストX いにしえの竜の伝承 オンライン",
+   "sales": 12.5,
+   "date": "2015-04-30",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "バイオハザード5",
+   "sales": 12.4,
+   "date": "2009-03-05",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "東亰ザナドゥ",
+   "sales": 12.3,
+   "date": "2015-09-30",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "セガGT ホモロゲーションスペシャル",
+   "sales": 12.2,
+   "date": "2000-02-17",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "マリオ&#038;ソニック AT リオオリンピック",
+   "sales": 12.2,
+   "date": "2016-06-23",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ゲットバス",
+   "sales": 12,
+   "date": "1999-04-01",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "実況パワフルプロ野球2018",
+   "sales": 12,
+   "date": "2018-04-26",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "CAPCOM VS. SNK 2 MILLIONAIRE FIGHTING 2001",
+   "sales": 11.9,
+   "date": "2001-09-13",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ペルソナ4 ダンシング・オールナイト",
+   "sales": 11.9,
+   "date": "2015-06-25",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "英雄伝説 閃の軌跡",
+   "sales": 11.9,
+   "date": "2013-09-26",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "スーパーロボット大戦64",
+   "sales": 11.8,
+   "date": "1999-10-29",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "機動戦士ガンダム外伝 コロニーの落ちた地で…",
+   "sales": 11.8,
+   "date": "1999-08-26",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ニューダンガンロンパV3 みんなのコロシアイ新学期",
+   "sales": 11.8,
+   "date": "2017-01-12",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "英雄伝説 閃の軌跡II",
+   "sales": 11.8,
+   "date": "2014-09-25",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "進撃の巨人",
+   "sales": 11.8,
+   "date": "2016-02-18",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ガンダムブレイカー3",
+   "sales": 11.7,
+   "date": "2016-03-03",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "爆ボンバーマン2",
+   "sales": 11.6,
+   "date": "1999-12-03",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ビューティフル塊魂",
+   "sales": 11.6,
+   "date": "2007-10-18",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "デジモンストーリー サイバースルゥース",
+   "sales": 11.6,
+   "date": "2015-03-12",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ドラゴンクエストI＆II",
+   "sales": 11.6,
+   "date": "2025-10-30",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "アストロボット",
+   "sales": 11.6,
+   "date": "2024-09-06",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "電脳戦機バーチャロン オラトリオ・タングラム",
+   "sales": 11.5,
+   "date": "1999-12-09",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "クレイジータクシー",
+   "sales": 11.5,
+   "date": "2000-01-27",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ゼノブレイドクロス",
+   "sales": 11.5,
+   "date": "2015-04-29",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "実況Jリーグ1999 パーフェクトストライカー2",
+   "sales": 11.4,
+   "date": "1999-07-29",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "スーパーロボット大戦COMPACT2 第1部:地上激動編",
+   "sales": 11.4,
+   "date": "2000-03-30",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ペルソナ3 リロード",
+   "sales": 11.4,
+   "date": "2024-02-02",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "インフィニット アンディスカバリー",
+   "sales": 11.3,
+   "date": "2008-09-11",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "実況パワフルプロ野球Basic版2001",
+   "sales": 11.2,
+   "date": "2001-03-29",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "あつまれ!ピニャータ",
+   "sales": 11.2,
+   "date": "2007-01-11",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ベヨネッタ",
+   "sales": 11.2,
+   "date": "2009-10-29",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "スーパーロボット大戦V",
+   "sales": 11.2,
+   "date": "2017-02-23",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "がんばれゴエモン〜でろでろ道中 オバケてんこ盛り〜",
+   "sales": 11.1,
+   "date": "1998-12-23",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "MARVEL VS. CAPCOM CLASH OF SUPER HEROES",
+   "sales": 11.1,
+   "date": "1999-03-25",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "神機世界エヴォリューション",
+   "sales": 11.1,
+   "date": "1999-01-21",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "サクラ大戦",
+   "sales": 11,
+   "date": "2000-05-25",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ブルー スティンガー",
+   "sales": 11,
+   "date": "1999-03-25",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ロストオデッセイ",
+   "sales": 11,
+   "date": "2007-12-06",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ドラゴンズクラウン",
+   "sales": 11,
+   "date": "2013-07-25",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "SDガンダム GGENERATION GENESIS",
+   "sales": 11,
+   "date": "2016-11-22",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "メタファー:リファンタジオ",
+   "sales": 11,
+   "date": "2024-10-11",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "デッド オア アライブ4",
+   "sales": 10.9,
+   "date": "2005-12-29",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "実況Jリーグ パーフェクトストライカー",
+   "sales": 10.8,
+   "date": "1996-12-20",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "ソニックアドベンチャー2",
+   "sales": 10.8,
+   "date": "2001-06-23",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "デジタルモンスター Ver. ワンダースワン",
+   "sales": 10.8,
+   "date": "1999-03-25",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ファンタシースターオンライン2",
+   "sales": 10.8,
+   "date": "2013-02-28",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "討鬼伝2",
+   "sales": 10.8,
+   "date": "2016-07-28",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ドラゴンクエストX 眠れる勇者と導きの盟友 オンライン",
+   "sales": 10.7,
+   "date": "2013-12-05",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "エキサイトバイク64",
+   "sales": 10.6,
+   "date": "2000-06-23",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "初音ミク -Project DIVA- X",
+   "sales": 10.5,
+   "date": "2016-03-24",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ DREAM MATCH 1999",
+   "sales": 10.4,
+   "date": "1999-06-24",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "SOUL SACRIFICE DELTA",
+   "sales": 10.4,
+   "date": "2014-03-06",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "太鼓の達人 Vバージョン",
+   "sales": 10.3,
+   "date": "2015-07-09",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "プロ野球スピリッツ2024-2025",
+   "sales": 10.3,
+   "date": "2024-10-17",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "Marvel&#8217;s Spider-Man: Miles Morales",
+   "sales": 10.2,
+   "date": "2020-11-12",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "真・三國無双 ORIGINS",
+   "sales": 10.1,
+   "date": "2025-01-17",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ナゾラーランド 創刊号",
+   "sales": 10,
+   "date": "1987-02-06",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "カリーンの剣",
+   "sales": 10,
+   "date": "1987-10-02",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ムーンボールマジック",
+   "sales": 10,
+   "date": "1988-07-12",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ココナワールド",
+   "sales": 10,
+   "date": "1987-04-10",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ハオ君の不思議な旅",
+   "sales": 10,
+   "date": "1987-05-01",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ダンガンロンパ1・2 Reload",
+   "sales": 10,
+   "date": "2013-10-10",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "サガ スカーレット グレイス",
+   "sales": 9.9,
+   "date": "2016-12-15",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "ワンピース 海賊無双3",
+   "sales": 9.8,
+   "date": "2015-03-26",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "実況ワールドサッカー ワールドカップフランス&#8217;98",
+   "sales": 9.7,
+   "date": "1998-06-04",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "超空間ナイター プロ野球キング",
+   "sales": 9.7,
+   "date": "1996-12-20",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "Fate/EXTELLA",
+   "sales": 9.7,
+   "date": "2016-11-10",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "レゴシティ アンダーカバー",
+   "sales": 9.7,
+   "date": "2013-07-25",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ヨッシー ウールワールド",
+   "sales": 9.7,
+   "date": "2015-07-16",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "太鼓の達人 特盛り!",
+   "sales": 9.7,
+   "date": "2014-11-20",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "DEATH STRANDING 2: ON THE BEACH",
+   "sales": 9.7,
+   "date": "2025-06-26",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "アンチャーテッド 地図なき冒険の始まり",
+   "sales": 9.6,
+   "date": "2011-12-17",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "絶対絶望少女 ダンガンロンパ AnotherEpisode",
+   "sales": 9.6,
+   "date": "2014-09-25",
+   "hardware": "PlayStation Vita"
+  },
+  {
+   "title": "鬼武者 Way of the Sword",
+   "sales": 9.6,
+   "date": "2026-09-04",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "パーフェクトダーク",
+   "sales": 9.5,
+   "date": "2000-10-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "首都高バトル2",
+   "sales": 9.5,
+   "date": "2000-06-22",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ドラゴンズドグマ2",
+   "sales": 9.5,
+   "date": "2024-03-22",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "スペースチャンネル5",
+   "sales": 9.4,
+   "date": "1999-12-16",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ドラゴンボール Sparking! ZERO",
+   "sales": 9.4,
+   "date": "2024-10-10",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "牧場物語2",
+   "sales": 9.3,
+   "date": "1999-02-05",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "タッチ!カービィ スーパーレインボー",
+   "sales": 9.3,
+   "date": "2015-01-22",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ジャイアントグラム 〜全日本プロレス2 IN 日本武道館〜",
+   "sales": 9.2,
+   "date": "1999-06-24",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "サクラ大戦2 〜君、死にたもうことなかれ〜",
+   "sales": 9.1,
+   "date": "2000-09-21",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "こみっくパーティー",
+   "sales": 9,
+   "date": "2001-08-09",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ゼルダの伝説 トワイライトプリンセス HD",
+   "sales": 9,
+   "date": "2016-03-10",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ぬし釣り64",
+   "sales": 8.9,
+   "date": "1998-11-27",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "どうぶつの森 amiiboフェスティバル",
+   "sales": 8.8,
+   "date": "2015-11-21",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "スター・ウォーズ エピソード1 レーサー",
+   "sales": 8.7,
+   "date": "1999-07-21",
+   "hardware": "NINTENDO64"
+  },
+  {
+   "title": "コール オブ デューティ モダン・ウォーフェア2",
+   "sales": 8.7,
+   "date": "2009-12-10",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;96",
+   "sales": 8.5,
+   "date": "1996-10-25",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "たまごっちのプチプチおみせっち おまちど〜さま!",
+   "sales": 8.5,
+   "date": "2025-06-26",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "Halo 3",
+   "sales": 8.4,
+   "date": "2007-09-27",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "龍が如く8外伝 Pirates in Hawaii",
+   "sales": 8.4,
+   "date": "2025-02-21",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ヨッシーとフカシギの図鑑",
+   "sales": 8.4,
+   "date": "2026-05-21",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ドラゴンクエストX 目覚めし五つの種族 オンライン",
+   "sales": 8.2,
+   "date": "2013-03-30",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ダイナマイト刑事2",
+   "sales": 8.1,
+   "date": "1999-05-27",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ファイヤーバム",
+   "sales": 8,
+   "date": "1988-02-01",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ダビつく 〜ダービー馬をつくろう!〜",
+   "sales": 8,
+   "date": "2000-07-27",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "SDガンダム エモーショナルジャム",
+   "sales": 8,
+   "date": "1999-05-27",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "龍が如く7外伝 名を消した男",
+   "sales": 8,
+   "date": "2023-11-09",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "リアルバウト餓狼伝説",
+   "sales": 7.9,
+   "date": "1996-02-23",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "新日本プロレスリング闘魂列伝4",
+   "sales": 7.8,
+   "date": "1999-09-02",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "HALO",
+   "sales": 7.7,
+   "date": "2002-04-25",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ゼルダの伝説 風のタクト HD",
+   "sales": 7.7,
+   "date": "2013-09-26",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "スーパーロボット大戦α for Dreamcast",
+   "sales": 7.5,
+   "date": "2001-08-30",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "アイドルマスター ライブフォーユー!",
+   "sales": 7.5,
+   "date": "2008-02-28",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "エターナルアルカディア",
+   "sales": 7.4,
+   "date": "2000-10-05",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "ルーマニア＃203",
+   "sales": 7.4,
+   "date": "2000-01-27",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "リッジレーサー6",
+   "sales": 7.4,
+   "date": "2005-12-10",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Dの食卓",
+   "sales": 7.3,
+   "date": "1995-04-01",
+   "hardware": "3DO"
+  },
+  {
+   "title": "Dの食卓2",
+   "sales": 7.3,
+   "date": "1999-12-23",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "eFootball Kick-Off!",
+   "sales": 7.3,
+   "date": "2026-06-04",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "機動戦艦ナデシコ NADESICO THE MISSION",
+   "sales": 7.2,
+   "date": "1999-08-26",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "The Elder Scrolls IV: Oblivion",
+   "sales": 7.2,
+   "date": "2007-07-26",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "龍が如く 極3 / 龍が如く3外伝 DARK TIES",
+   "sales": 7.2,
+   "date": "2026-02-12",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ELDEN RING NIGHTREIGN",
+   "sales": 7.2,
+   "date": "2025-05-30",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "魔剣X",
+   "sales": 7.1,
+   "date": "1999-11-25",
+   "hardware": "ドリームキャスト"
+  },
+  {
+   "title": "トラスティベル 〜ショパンの夢〜",
+   "sales": 7,
+   "date": "2007-06-14",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "The Elder Scrolls V: Skyrim",
+   "sales": 7,
+   "date": "2011-12-08",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "プラグマタ",
+   "sales": 6.9,
+   "date": "2026-04-24",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "Star Fox",
+   "sales": 6.9,
+   "date": "2026-06-25",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ポリスノーツ パイロットディスク",
+   "sales": 6.8,
+   "date": "1995-04-21",
+   "hardware": "3DO"
+  },
+  {
+   "title": "サムライスピリッツ 斬紅郎無双剣",
+   "sales": 6.8,
+   "date": "1995-12-29",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "デジタルパートナー",
+   "sales": 6.8,
+   "date": "2000-05-25",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "beatmania for WonderSwan",
+   "sales": 6.8,
+   "date": "1999-04-28",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "Gears of War",
+   "sales": 6.8,
+   "date": "2007-01-18",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "デッドライジング",
+   "sales": 6.8,
+   "date": "2006-09-28",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "From TV animation ONE PIECE グランドバトル 〜スワンコロシアム〜",
+   "sales": 6.7,
+   "date": "2002-07-12",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "Gears of War 2",
+   "sales": 6.7,
+   "date": "2009-07-30",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "マリオ&#038;ソニック AT ソチオリンピック",
+   "sales": 6.7,
+   "date": "2013-12-05",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "クライシス コア -ファイナルファンタジーVII- リユニオン",
+   "sales": 6.7,
+   "date": "2022-12-13",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "モンスターハンターストーリーズ3 〜運命の双竜〜",
+   "sales": 6.6,
+   "date": "2026-03-13",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "グランド・セフト・オートIV",
+   "sales": 6.5,
+   "date": "2008-10-30",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ファイナルファンタジーIV",
+   "sales": 6.4,
+   "date": "2002-03-28",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "Fallout 3",
+   "sales": 6.4,
+   "date": "2008-12-04",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ガンダム無双2",
+   "sales": 6.4,
+   "date": "2008-12-18",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ベヨネッタ2",
+   "sales": 6.4,
+   "date": "2014-09-20",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "デッド オア アライブ アルティメット",
+   "sales": 6.3,
+   "date": "2004-11-03",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "Forza Motorsport 3",
+   "sales": 6.3,
+   "date": "2009-10-22",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ドラゴンクエストX オールインワンパッケージ (ver.1-2)",
+   "sales": 6.3,
+   "date": "2014-08-07",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ペーパーマリオ カラースプラッシュ",
+   "sales": 6.3,
+   "date": "2016-10-13",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "零 〜濡鴉ノ巫女〜",
+   "sales": 6.3,
+   "date": "2014-09-27",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "SDガンダム Gジェネレーション ギャザービート",
+   "sales": 6.2,
+   "date": "2000-07-13",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "デジモンアドベンチャー02 ダッグテイマーズ",
+   "sales": 6.2,
+   "date": "2000-08-03",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ロスト プラネット エクストリーム コンディション",
+   "sales": 6.2,
+   "date": "2006-12-21",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "デッド オア アライブ エクストリーム2",
+   "sales": 6.1,
+   "date": "2006-11-22",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Gears of War 3",
+   "sales": 6,
+   "date": "2011-09-22",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "HUNTER×HUNTER 〜意志を継ぐ者〜",
+   "sales": 5.9,
+   "date": "2000-06-01",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "TERRORS",
+   "sales": 5.9,
+   "date": "1999-08-05",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "仁王3",
+   "sales": 5.9,
+   "date": "2026-02-06",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ドリームクラブ",
+   "sales": 5.8,
+   "date": "2009-08-27",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "NINJA GAIDEN",
+   "sales": 5.7,
+   "date": "2004-03-11",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "マグナカルタ2",
+   "sales": 5.7,
+   "date": "2009-08-06",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;97",
+   "sales": 5.6,
+   "date": "1997-10-30",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "デッドライジング2",
+   "sales": 5.6,
+   "date": "2010-09-30",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Fable II",
+   "sales": 5.6,
+   "date": "2008-12-18",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ファミコンリミックス 1+2",
+   "sales": 5.6,
+   "date": "2014-04-24",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "アサシン クリード",
+   "sales": 5.5,
+   "date": "2007-11-29",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "コール オブ デューティ4 モダン・ウォーフェア",
+   "sales": 5.5,
+   "date": "2007-12-27",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "デビルメイクライ4",
+   "sales": 5.5,
+   "date": "2008-01-31",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Beast of Reincarnation",
+   "sales": 5.5,
+   "date": "2026-08-04",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "From TV animation ONE PIECE 〜めざせ海賊王!〜",
+   "sales": 5.4,
+   "date": "2000-07-19",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "スーパーロボット大戦COMPACT2 第2部:宇宙激震編",
+   "sales": 5.4,
+   "date": "2000-09-14",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "Halo:Reach",
+   "sales": 5.4,
+   "date": "2010-09-15",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Halo 3: ODST",
+   "sales": 5.4,
+   "date": "2009-09-24",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ゴッド・オブ・ウォー ラグナロク",
+   "sales": 5.4,
+   "date": "2022-11-09",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "DEATH STRANDING DIRECTOR&#8217;S CUT",
+   "sales": 5.4,
+   "date": "2021-09-24",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "コール オブ デューティ ブラックオプス 6",
+   "sales": 5.4,
+   "date": "2024-10-25",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ソウルキャリバーIV",
+   "sales": 5.3,
+   "date": "2008-07-31",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "ストリートファイターIV",
+   "sales": 5.3,
+   "date": "2009-02-12",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "スーパーストリートファイターIIX",
+   "sales": 5.2,
+   "date": "1994-11-13",
+   "hardware": "3DO"
+  },
+  {
+   "title": "叢-MURAKUMO-",
+   "sales": 5.2,
+   "date": "2002-07-25",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "STEINS;GATE",
+   "sales": 5.2,
+   "date": "2009-10-15",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "STEINS;GATE 比翼恋理のだーりん",
+   "sales": 5.2,
+   "date": "2011-06-16",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "コール オブ デューティ ブラックオプス（字幕版）",
+   "sales": 5.2,
+   "date": "2010-11-18",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "Demon&#8217;s Souls",
+   "sales": 5.2,
+   "date": "2020-11-12",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ストリートファイター6",
+   "sales": 5.2,
+   "date": "2023-06-02",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "VS.エキサイトバイク",
+   "sales": 5,
+   "date": "1988-12-09",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "磁界少年メット・マグ",
+   "sales": 5,
+   "date": "1987-07-03",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ナゾラーランド第3号",
+   "sales": 5,
+   "date": "1988-03-11",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ドンキーコング",
+   "sales": 5,
+   "date": "1988-04-08",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "謎の村雨城",
+   "sales": 5,
+   "date": "1986-04-14",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ナゾラーランド第2号",
+   "sales": 5,
+   "date": "1987-06-12",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "幻魔 鬼武者",
+   "sales": 5,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ゾンビU",
+   "sales": 5,
+   "date": "2012-12-08",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "バイオハザード リベレーションズ アンベールド エディション",
+   "sales": 5,
+   "date": "2013-05-23",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "サムライスピリッツ 斬紅郎無双剣",
+   "sales": 4.9,
+   "date": "1995-12-01",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "機動戦士ガンダムVol.1 SIDE7",
+   "sales": 4.9,
+   "date": "2001-02-01",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ロマンシング サ・ガ",
+   "sales": 4.9,
+   "date": "2001-12-20",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ロストプラネット2",
+   "sales": 4.9,
+   "date": "2010-05-20",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "アイドルマスター",
+   "sales": 4.9,
+   "date": "2007-01-25",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "NINJA GAIDEN 2",
+   "sales": 4.9,
+   "date": "2008-06-05",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "真・三國無双5",
+   "sales": 4.9,
+   "date": "2007-11-11",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "鉄拳6",
+   "sales": 4.8,
+   "date": "2009-10-29",
+   "hardware": "Xbox 360"
+  },
+  {
+   "title": "紅の砂漠",
+   "sales": 4.8,
+   "date": "2026-03-20",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "スーパーロボット大戦COMPACT2 第3部:銀河決戦編",
+   "sales": 4.7,
+   "date": "2001-01-18",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "無双OROCHI2 Hyper",
+   "sales": 4.7,
+   "date": "2012-12-08",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "TANK!TANK!TANK!",
+   "sales": 4.7,
+   "date": "2012-12-26",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "犬夜叉 〜かごめの戦国日記〜",
+   "sales": 4.6,
+   "date": "2001-11-02",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "HALO2",
+   "sales": 4.6,
+   "date": "2004-11-11",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "Ghost of Tsushima DIRECTOR&#8217;S CUT",
+   "sales": 4.6,
+   "date": "2021-08-20",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "太鼓の達人 あつめて☆ともだち大作戦!",
+   "sales": 4.5,
+   "date": "2015-11-26",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "ガンダムブレイカー4",
+   "sales": 4.5,
+   "date": "2024-08-29",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "WILD HEARTS",
+   "sales": 4.5,
+   "date": "2023-02-17",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "パンツァードラグーン オルタ",
+   "sales": 4.4,
+   "date": "2002-12-19",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "Wii Sports Club",
+   "sales": 4.4,
+   "date": "2013-10-30",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "Wo Long: Fallen Dynasty",
+   "sales": 4.4,
+   "date": "2023-03-03",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ユニコーンオーバーロード",
+   "sales": 4.4,
+   "date": "2024-03-08",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ELDEN RING Tarnished Edition",
+   "sales": 4.4,
+   "date": "2026-08-28",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "真・女神転生 NINE",
+   "sales": 4.3,
+   "date": "2002-12-05",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "デジモンテイマーズ バトルスピリット",
+   "sales": 4.2,
+   "date": "2001-10-06",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "プロジェクトゴッサム ワールドストリートレーサー",
+   "sales": 4.2,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "名探偵コナン 魔術師の挑戦状!",
+   "sales": 4.1,
+   "date": "1999-08-05",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "鉄拳8",
+   "sales": 4.1,
+   "date": "2024-01-26",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ほの暮しの庭",
+   "sales": 4.1,
+   "date": "2026-07-30",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ナゾラーランドスペシャル!!「クイズ王を探せ」",
+   "sales": 4,
+   "date": "1987-12-18",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "バトルフィールド6",
+   "sales": 4,
+   "date": "2025-10-10",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ファイナルファンタジーVII リメイク インターグレード",
+   "sales": 4,
+   "date": "2021-06-10",
+   "hardware": "PlayStation 5"
+  },
+  {
+   "title": "ダービースタリオン2",
+   "sales": 4,
+   "date": "2026-09-24",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "SIMPLEシリーズ for Wii U Vol.1 THEファミリーパーティ",
+   "sales": 3.9,
+   "date": "2012-12-20",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "アイドル雀士スーチーパイ Special",
+   "sales": 3.8,
+   "date": "1995-01-12",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ゼルダの伝説 ブレス オブ ザ ワイルド",
+   "sales": 3.8,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "電車でGO!",
+   "sales": 3.7,
+   "date": "1999-03-04",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "鉄拳タッグトーナメント2 Wii U EDITION",
+   "sales": 3.7,
+   "date": "2012-12-08",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "幻影異聞録♯FE",
+   "sales": 3.7,
+   "date": "2015-12-26",
+   "hardware": "Wii U"
+  },
+  {
+   "title": "SDガンダム Gジェネレーション ギャザービート2",
+   "sales": 3.6,
+   "date": "2001-06-14",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "仙界伝 〜TVアニメーション仙界伝封神演義より〜",
+   "sales": 3.5,
+   "date": "2000-02-24",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "テーマパーク",
+   "sales": 3.4,
+   "date": "1995-07-21",
+   "hardware": "3DO"
+  },
+  {
+   "title": "Jリーグ バーチャルスタジアム",
+   "sales": 3.4,
+   "date": "1994-11-03",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;96",
+   "sales": 3.3,
+   "date": "1996-09-27",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "ショックウェーブ",
+   "sales": 3.3,
+   "date": "1994-09-16",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ポリスノーツ",
+   "sales": 3.3,
+   "date": "1995-09-29",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ソウルキャリバーII",
+   "sales": 3.2,
+   "date": "2003-03-27",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ゼルダの伝説 ティアーズ オブ ザ キングダム",
+   "sales": 3.2,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "犬夜叉 〜風雲絵巻〜",
+   "sales": 3.1,
+   "date": "2002-07-27",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "From TV animation ONE PIECE トレジャーウォーズ",
+   "sales": 3.1,
+   "date": "2002-01-03",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ディノクライシス3",
+   "sales": 3.1,
+   "date": "2003-06-26",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "CRAZY TAXI3 HighRoller",
+   "sales": 3.1,
+   "date": "2002-07-25",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "牧場物語 Let&#8217;s風のグランドバザール",
+   "sales": 3.1,
+   "date": "2025-08-28",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "アイスクライマー",
+   "sales": 3,
+   "date": "1988-11-18",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "HUNTER×HUNTER 〜それぞれの決意〜",
+   "sales": 3,
+   "date": "2001-04-26",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ワイルドカード",
+   "sales": 3,
+   "date": "2001-03-29",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "プロジェクトゴッサムレーシング2",
+   "sales": 3,
+   "date": "2003-11-20",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "紅の海 Crimson Sea",
+   "sales": 3,
+   "date": "2002-12-12",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "冒険家エリオットの千年物語",
+   "sales": 2.9,
+   "date": "2026-06-18",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "式神の城",
+   "sales": 2.8,
+   "date": "2002-03-14",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "JSRF ジェット セット ラジオ フューチャー",
+   "sales": 2.8,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "空の軌跡 the 2nd",
+   "sales": 2.8,
+   "date": "2026-09-17",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ソード&#038;ソーサリー",
+   "sales": 2.7,
+   "date": "1995-09-14",
+   "hardware": "3DO"
+  },
+  {
+   "title": "鉄騎",
+   "sales": 2.7,
+   "date": "2002-09-12",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ガンヴァルキリー",
+   "sales": 2.7,
+   "date": "2002-03-21",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "タイタンフォール",
+   "sales": 2.7,
+   "date": "2014-09-04",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "From TV animation ONE PIECE 〜虹の島伝説〜",
+   "sales": 2.6,
+   "date": "2001-09-13",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ART OF FIGHTING 龍虎の拳 外伝",
+   "sales": 2.5,
+   "date": "1996-04-26",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "ART OF FIGHTING 龍虎の拳 外伝",
+   "sales": 2.5,
+   "date": "1996-06-14",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "メトロイドプライム4 ビヨンド",
+   "sales": 2.4,
+   "date": "2025-12-04",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "リアルバウト餓狼伝説",
+   "sales": 2.3,
+   "date": "1996-01-26",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;98 〜DREAM MATCH NEVER ENDS〜",
+   "sales": 2.3,
+   "date": "1998-09-28",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "幕末浪漫 月華の剣士",
+   "sales": 2.3,
+   "date": "1998-03-26",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "O・TO・GI 〜御伽〜",
+   "sales": 2.3,
+   "date": "2002-12-12",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "segaGT2002",
+   "sales": 2.2,
+   "date": "2002-09-12",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "龍の国 ルーンファクトリー",
+   "sales": 2.2,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "卒業FINAL",
+   "sales": 2.1,
+   "date": "1994-12-09",
+   "hardware": "3DO"
+  },
+  {
+   "title": "エアフォースデルタII",
+   "sales": 2.1,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "デジモンストーリー タイムストレンジャー",
+   "sales": 2.1,
+   "date": "2026-07-09",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "龍が如く 極3 / 龍が如く3外伝 Dark Ties",
+   "sales": 2.1,
+   "date": "2026-02-12",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "龍が如く0 誓いの場所 Director&#8217;s Cut",
+   "sales": 2.1,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "オクトパストラベラー0",
+   "sales": 2.1,
+   "date": "2025-12-04",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "レッキングクルー",
+   "sales": 2,
+   "date": "1989-02-03",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "シルヴィアーナ",
+   "sales": 2,
+   "date": "1988-08-10",
+   "hardware": "ディスクシステム"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;97",
+   "sales": 2,
+   "date": "1997-09-25",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "リアルバウト餓狼伝説スペシャル",
+   "sales": 2,
+   "date": "1997-03-28",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "真説サムライスピリッツ武士道烈伝",
+   "sales": 2,
+   "date": "1997-06-27",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "アークザラッド 機神復活",
+   "sales": 2,
+   "date": "2002-07-04",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "美少女戦士セーラームーンS",
+   "sales": 1.9,
+   "date": "1995-03-17",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;99 〜Millennium Battle〜",
+   "sales": 1.9,
+   "date": "1999-12-02",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "アローン・イン・ザ・ダーク",
+   "sales": 1.7,
+   "date": "1994-10-21",
+   "hardware": "3DO"
+  },
+  {
+   "title": "Mobile Suit GUNDAM MSVS",
+   "sales": 1.7,
+   "date": "1999-08-26",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "O・TO・GI 〜百鬼討伐絵巻〜",
+   "sales": 1.7,
+   "date": "2003-12-25",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ダブル・スティール",
+   "sales": 1.7,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "信長の野望・嵐世記",
+   "sales": 1.7,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "イナズマイレブン 英雄たちのヴィクトリーロード",
+   "sales": 1.7,
+   "date": "2025-11-14",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "アナザーエデン ビギンズ",
+   "sales": 1.6,
+   "date": "2026-09-17",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;99 〜Millennium Battle〜",
+   "sales": 1.5,
+   "date": "1999-09-23",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "サムライショーダウン",
+   "sales": 1.5,
+   "date": "1995-02-10",
+   "hardware": "3DO"
+  },
+  {
+   "title": "信長の野望・覇王伝",
+   "sales": 1.5,
+   "date": "1994-09-16",
+   "hardware": "3DO"
+  },
+  {
+   "title": "天外魔境 真伝",
+   "sales": 1.5,
+   "date": "1995-11-24",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "ねずみくす",
+   "sales": 1.5,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "Tales of ARISE &#8211; Beyond the Dawn Edition",
+   "sales": 1.5,
+   "date": "2026-05-21",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "Minecraft Dungeons II",
+   "sales": 1.5,
+   "date": "2026-09-29",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "魔界塔士Sa・Ga",
+   "sales": 1.4,
+   "date": "2002-03-20",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "風のクロノア ムーンライトミュージアム",
+   "sales": 1.4,
+   "date": "1999-05-20",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "半熟英雄 ああ、世界よ半熟なれ…!!",
+   "sales": 1.4,
+   "date": "2002-02-14",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "真・三國無双2",
+   "sales": 1.4,
+   "date": "2002-09-26",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "マズル フラッシュ",
+   "sales": 1.4,
+   "date": "2003-02-27",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "N.U.D.E.@ Natural Ultimate Digital Experiment",
+   "sales": 1.4,
+   "date": "2003-04-24",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "マイクロソフト ラリースポーツチャレンジ",
+   "sales": 1.4,
+   "date": "2002-06-13",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "格闘超人",
+   "sales": 1.4,
+   "date": "2003-01-01",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "フェイブル",
+   "sales": 1.4,
+   "date": "2005-03-17",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "真・三國無双2 with 猛将伝 Remastered",
+   "sales": 1.4,
+   "date": "2026-10-01",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "カルドセプト ビギンズ",
+   "sales": 1.4,
+   "date": "2026-07-16",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ドラゴンクエストXI 過ぎ去りし時を求めて S",
+   "sales": 1.4,
+   "date": "2026-09-24",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "新世紀エヴァンゲリオン シト育成",
+   "sales": 1.3,
+   "date": "1999-07-22",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "デジモンテイマーズ デジモンメドレー",
+   "sales": 1.3,
+   "date": "2001-07-12",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "アルティメット ファイティング チャンピオンシップ2 タップアウト",
+   "sales": 1.3,
+   "date": "2002-04-18",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "デッド トゥ ライツ",
+   "sales": 1.3,
+   "date": "2002-11-28",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ブリンクス・ザ・タイムスイーパー",
+   "sales": 1.3,
+   "date": "2002-12-12",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ファントムクラッシュ",
+   "sales": 1.3,
+   "date": "2002-06-20",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "スター・ウォーズ レベル・アサルト",
+   "sales": 1.2,
+   "date": "1995-02-17",
+   "hardware": "3DO"
+  },
+  {
+   "title": "リアルバウト餓狼伝説2 〜THE NEWCOMERS〜",
+   "sales": 1.2,
+   "date": "1998-07-23",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "新日本プロレスリング闘魂烈伝",
+   "sales": 1.2,
+   "date": "1999-03-04",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ワンダースタジアム",
+   "sales": 1.2,
+   "date": "1999-03-11",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "NBAライブ2002",
+   "sales": 1.2,
+   "date": "2002-03-07",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "サイレントヒル2 最後の詩",
+   "sales": 1.2,
+   "date": "2002-02-22",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "メタルダンジョン",
+   "sales": 1.2,
+   "date": "2002-02-28",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "Kinect スポーツ ライバルズ",
+   "sales": 1.2,
+   "date": "2014-09-04",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "スターブレード",
+   "sales": 1.1,
+   "date": "1994-12-16",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ&#8217;96 ネオジオコレクション",
+   "sales": 1.1,
+   "date": "1997-02-14",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "スーパーロボット大戦COMPACT3",
+   "sales": 1.1,
+   "date": "2003-07-17",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "カードキャプターさくら 〜さくらとふしぎなクロウカード〜",
+   "sales": 1.1,
+   "date": "1999-12-02",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "スパイクアウト バトルストリート",
+   "sales": 1.1,
+   "date": "2005-03-24",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ギャラクシーエンジェル",
+   "sales": 1.1,
+   "date": "2003-01-23",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ザ・ハウス・オブ・ザ・デッド3",
+   "sales": 1.1,
+   "date": "2003-01-30",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "JOCKEY&#8217;S ROAD",
+   "sales": 1.1,
+   "date": "2002-10-10",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "R:RACING EVOLUTION",
+   "sales": 1.1,
+   "date": "2003-11-27",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "ヒットマン：サイレントアサシン",
+   "sales": 1.1,
+   "date": "2003-07-03",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "グランドセフトオート ダブルパック",
+   "sales": 1.1,
+   "date": "2004-07-29",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "SDガンダム Gジェネレーション モノアイガンダムズ",
+   "sales": 1,
+   "date": "2002-09-26",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "GUILTY GEAR PETIT",
+   "sales": 1,
+   "date": "2001-01-25",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "Harobots 〜ハロボッツ〜",
+   "sales": 1,
+   "date": "1999-10-07",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "東京魔人学園符咒封録",
+   "sales": 1,
+   "date": "2000-10-12",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "魔牙霊 -magatama-",
+   "sales": 1,
+   "date": "2003-11-20",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "2002 FIFA ワールドカップ",
+   "sales": 1,
+   "date": "2002-05-02",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "真・三國無双 ORIGINS",
+   "sales": 1,
+   "date": "2026-01-22",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "METAL GEAR SOLID: MASTER COLLECTION Vol.2",
+   "sales": 1,
+   "date": "2026-08-27",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "サムライスピリッツ 天草降臨",
+   "sales": 0.9,
+   "date": "1996-11-29",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "リアルバウト餓狼伝説スペシャル",
+   "sales": 0.9,
+   "date": "1997-02-28",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "スクランブルコブラ",
+   "sales": 0.9,
+   "date": "1995-08-11",
+   "hardware": "3DO"
+  },
+  {
+   "title": "幕末浪漫第二幕 月華の剣士 〜月に咲く華、散りゆく花〜",
+   "sales": 0.9,
+   "date": "1999-02-25",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "LAST STAND ラストスタンド",
+   "sales": 0.9,
+   "date": "1999-05-27",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "HUNTER×HUNTER 〜導かれし者〜",
+   "sales": 0.9,
+   "date": "2001-08-23",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "名探偵コナン 西の名探偵 最大の危機!?",
+   "sales": 0.9,
+   "date": "2000-07-27",
+   "hardware": "ワンダースワン"
+  },
+  {
+   "title": "ブリンクス2: バトル・オブ・タイム&#038;スペース",
+   "sales": 0.9,
+   "date": "2004-11-18",
+   "hardware": "Xbox"
+  },
+  {
+   "title": "デッドライジング3",
+   "sales": 0.9,
+   "date": "2014-09-04",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Jリーグ バーチャルスタジアム‘95",
+   "sales": 0.8,
+   "date": "1995-10-27",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ストリートファイター6 Years 1-2 ファイターズエディション",
+   "sales": 0.8,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "シャインポスト Be Your アイドル!",
+   "sales": 0.8,
+   "date": "2025-06-05",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ドラゴンボール Sparking! ZERO",
+   "sales": 0.8,
+   "date": "2025-11-13",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "リトルナイトメア3",
+   "sales": 0.8,
+   "date": "2025-10-10",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "卒業II 〜Neo Generation〜 SPECIAL",
+   "sales": 0.7,
+   "date": "1995-11-22",
+   "hardware": "3DO"
+  },
+  {
+   "title": "EA Sports FC 26",
+   "sales": 0.7,
+   "date": "2025-09-26",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ゼノブレイド2",
+   "sales": 0.7,
+   "date": "2026-07-30",
+   "hardware": "Nintendo Switch 2"
+  },
+  {
+   "title": "ザ・キング・オブ・ファイターズ2001",
+   "sales": 0.6,
+   "date": "2002-03-14",
+   "hardware": "ネオジオ"
+  },
+  {
+   "title": "リターンファイアー",
+   "sales": 0.6,
+   "date": "1995-07-14",
+   "hardware": "3DO"
+  },
+  {
+   "title": "痛快GANGAN行進曲",
+   "sales": 0.6,
+   "date": "1995-01-13",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "超人学園ゴウカイザー",
+   "sales": 0.6,
+   "date": "1995-11-24",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "Fallout 4",
+   "sales": 0.6,
+   "date": "2015-12-17",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "ロード&#038;トラックプレゼンツ オーバードライビン",
+   "sales": 0.5,
+   "date": "1994-12-09",
+   "hardware": "3DO"
+  },
+  {
+   "title": "三國志IV",
+   "sales": 0.5,
+   "date": "1995-03-24",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ダンクドリーム",
+   "sales": 0.5,
+   "date": "1995-01-20",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "Forza Motorsport 5",
+   "sales": 0.5,
+   "date": "2014-09-04",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Halo 5: Guardians",
+   "sales": 0.5,
+   "date": "2015-10-29",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Halo: The Master Chief Collection",
+   "sales": 0.5,
+   "date": "2014-11-13",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "マカロニほうれん荘インタラクティブ",
+   "sales": 0.4,
+   "date": "1995-01-13",
+   "hardware": "3DO"
+  },
+  {
+   "title": "AD&#038;D ロストダンジョン",
+   "sales": 0.4,
+   "date": "1995-01-20",
+   "hardware": "3DO"
+  },
+  {
+   "title": "ウイニングポスト",
+   "sales": 0.4,
+   "date": "1994-09-16",
+   "hardware": "3DO"
+  },
+  {
+   "title": "アローン・イン・ザ・ダーク2",
+   "sales": 0.4,
+   "date": "1995-09-08",
+   "hardware": "3DO"
+  },
+  {
+   "title": "バーチャルカメラマン Part1 沢田奈緒美&#038;樹里あんな",
+   "sales": 0.4,
+   "date": "1995-02-17",
+   "hardware": "3DO"
+  },
+  {
+   "title": "フライングパワーディスク",
+   "sales": 0.4,
+   "date": "1995-01-20",
+   "hardware": "ネオジオCD"
+  },
+  {
+   "title": "Forza Motorsport 6",
+   "sales": 0.4,
+   "date": "2015-09-17",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "スーパーリアル麻雀PIV+相性診断",
+   "sales": 0.3,
+   "date": "1995-03-10",
+   "hardware": "3DO"
+  },
+  {
+   "title": "GEX",
+   "sales": 0.3,
+   "date": "1995-07-14",
+   "hardware": "3DO"
+  },
+  {
+   "title": "Quantum Break",
+   "sales": 0.3,
+   "date": "2016-04-07",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "FINAL FANTASY XV",
+   "sales": 0.3,
+   "date": "2016-11-29",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "PSYCHO-PASS サイコパス 選択なき幸福",
+   "sales": 0.3,
+   "date": "2015-05-28",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Forza Horizon 2",
+   "sales": 0.3,
+   "date": "2014-10-02",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "サイコブレイク",
+   "sales": 0.3,
+   "date": "2014-10-23",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "コール オブ デューティ アドバンスド・ウォーフェア 字幕版",
+   "sales": 0.3,
+   "date": "2014-11-13",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "アサシン クリード ユニティ",
+   "sales": 0.2,
+   "date": "2014-11-20",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "ファークライ4",
+   "sales": 0.2,
+   "date": "2015-01-22",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "バトルフィールド ハードライン",
+   "sales": 0.2,
+   "date": "2015-03-19",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "ライズ:サン・オブ・ローマ",
+   "sales": 0.2,
+   "date": "2014-09-04",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "ウィッチャー3 ワイルドハント",
+   "sales": 0.2,
+   "date": "2015-05-19",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Sunset Overdrive",
+   "sales": 0.2,
+   "date": "2014-10-30",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "スター・ウォーズ バトルフロント",
+   "sales": 0.2,
+   "date": "2015-11-19",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "デッド オア アライブ5 ラストラウンド",
+   "sales": 0.1,
+   "date": "2015-02-19",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Forza Horizon 3",
+   "sales": 0.1,
+   "date": "2016-09-29",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "Forza Horizon 4",
+   "sales": 0.1,
+   "date": "2018-10-02",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "デビルメイクライ5",
+   "sales": 0.1,
+   "date": "2019-03-08",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "コール オブ デューティ ブラックオプスIII",
+   "sales": 0.1,
+   "date": "2015-11-06",
+   "hardware": "Xbox One"
+  },
+  {
+   "title": "ライズ オブ ザ トゥームレイダー",
+   "sales": 0.1,
+   "date": "2015-11-12",
+   "hardware": "Xbox One"
+  }
+ ]
+}

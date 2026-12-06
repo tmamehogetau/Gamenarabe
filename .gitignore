@@ -7,3 +7,4 @@ data/raw/
 browser-screenshots/
 server/dist/
 data/pageviews.json
+data/catalog-cache/

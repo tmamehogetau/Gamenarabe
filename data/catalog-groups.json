@@ -1,0 +1,30 @@
+{
+ "source": "ゲームカタログ@Wiki",
+ "fetchedAt": "2026-12-06T01:02:01.231Z",
+ "result": {
+  "良作": {
+   "pages": 17,
+   "catalogTitles": 3703,
+   "inDeck": 2337,
+   "s": 376,
+   "a": 1944,
+   "b": 17
+  },
+  "判定あり": {
+   "pages": 11,
+   "catalogTitles": 2289,
+   "inDeck": 1094,
+   "s": 45,
+   "a": 248,
+   "b": 801
+  },
+  "判定なし": {
+   "pages": 32,
+   "catalogTitles": 3758,
+   "inDeck": 1945,
+   "s": 85,
+   "a": 454,
+   "b": 1406
+  }
+ }
+}

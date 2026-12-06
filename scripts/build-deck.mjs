@@ -19,6 +19,9 @@ const SRC = path.join(ROOT, "data", "source.json");
 const FAME = path.join(ROOT, "data", "fame.json");
 const VIEWS = path.join(ROOT, "data", "pageviews.json");
 const SALES = path.join(ROOT, "data", "sales-raw.json");
+const SALES_RETRO = path.join(ROOT, "data", "sales-retro.json");
+const GAMERSLIST = path.join(ROOT, "data", "gamerslist.json");
+const CATALOG = path.join(ROOT, "data", "gcmatome.json");
 const OUT_DIR = path.join(ROOT, "public");
 const OUT = path.join(OUT_DIR, "deck.json");
 
@@ -26,13 +29,23 @@ const S_MIN = Number(process.env.S_MIN ?? 25);
 const S_VIEWS = Number(process.env.S_VIEWS ?? 60000);
 const A_VIEWS = Number(process.env.A_VIEWS ?? 8000);
 // 日本のミリオンセラー（100万本）以上は無条件で定番とみなす
-const S_SALES = Number(process.env.S_SALES ?? 100);
+const S_SALES = Number(process.env.S_SALES ?? 50);
+const A_SALES = Number(process.env.A_SALES ?? 10);
+// 読者ランキング・アワードへの登場回数（ゲーマーズリスト）。2回以上で定番とみなす
+const APP_S = Number(process.env.APP_S ?? 2);
 // 定番は年代ごとの枠で選ぶ（1区分あたりの本数）
 const S_QUOTA = Number(process.env.S_QUOTA ?? 100);
 // 言語版リンク数が多い作品を枠外で定番に昇格させるか（既定 off）
 const OVERRIDE_SL = process.env.OVERRIDE_SL === "1";
 const A_MIN = Number(process.env.A_MIN ?? 8);
 const PREFIX_MIN = 4; // 前方一致に使う最小文字数
+
+// ゲーム単体として遊べない付属データ・周辺機器。売上やランキングに出てきても定番にしない。
+const FORCE_B = new Set([
+  "ジャイロセット",        // ジャイロマイトの付属ロボット
+  "ゴルフJAPANコース",     // ゴルフの追加ディスクコース
+  "ゴルフUSコース",
+]);
 
 // ハード本体の行（元データに混ざっている）。既定では収録する。
 // 除外したいときは DROP_HARDWARE=1 で実行する。
@@ -183,6 +196,57 @@ async function main() {
     console.warn("sales-raw.json が無いので販売本数は使いません");
   }
 
+  // レトロゲームのしおり（ハード別売上ランキング）。ミリオン未満も入るので精度が上がる
+  let retroCount = 0;
+  try {
+    const retro = JSON.parse(await readFile(SALES_RETRO, "utf8"));
+    for (const e of retro.entries ?? []) {
+      for (const part of [e.title, ...e.title.split(/[・/／]/)]) {
+        const key = normalizeTitle(part);
+        if (!key || key.length < 3) continue;
+        const prev = salesExact.get(key);
+        if (prev === undefined || e.sales > prev) salesExact.set(key, e.sales);
+      }
+      retroCount += 1;
+    }
+    console.log(`販売本数（レトロゲームのしおり）: ${retroCount} 件`);
+  } catch {
+    console.warn("sales-retro.json が無いのでレトロ側の売上は使いません");
+  }
+
+  // ゲーマーズリスト: 国内出荷本数（FC/GB/SFC）と、読者ランキングへの登場回数
+  const appExact = new Map();
+  try {
+    const gl = JSON.parse(await readFile(GAMERSLIST, "utf8"));
+    for (const s of gl.shipments ?? []) {
+      const key = normalizeTitle(s.title);
+      if (!key || key.length < 2) continue;
+      const prev = salesExact.get(key);
+      if (prev === undefined || s.sales > prev) salesExact.set(key, s.sales);
+    }
+    for (const a of gl.appearances ?? []) {
+      const key = normalizeTitle(a.title);
+      if (!key || key.length < 2) continue;
+      appExact.set(key, Math.max(appExact.get(key) ?? 0, a.count));
+    }
+    console.log(`ゲーマーズリスト: 出荷 ${(gl.shipments ?? []).length} 件 / ランキング ${appExact.size} 作品`);
+  } catch {
+    console.warn("gamerslist.json が無いので読者ランキングは使いません");
+  }
+
+  // ゲームカタログ@Wiki で「良作」と判定されている作品（標準の底上げに使う）
+  let catalogGood = new Set();
+  let catalogRated = new Set();
+  try {
+    const cat = JSON.parse(await readFile(CATALOG, "utf8"));
+    catalogGood = new Set((cat.goodTitles ?? []).map((t) => normalizeTitle(t)));
+    // クソゲー・バカゲー等も「名前が知られている」ので標準に入れる
+    catalogRated = new Set((cat.ratedTitles ?? []).map((t) => normalizeTitle(t)));
+    console.log(`ゲームカタログ: 良作 ${catalogGood.size} 件 / 判定あり ${catalogRated.size} 件`);
+  } catch {
+    console.warn("gcmatome.json が無いのでカタログ判定は使いません");
+  }
+
   const platforms = [...new Set(src.games.map((g) => g.p).filter(Boolean))].sort();
   const platformIndex = new Map(platforms.map((p, i) => [p, i]));
   const seriesList = [...new Set(src.games.map((g) => cleanSeries(g.s)).filter(Boolean))].sort();
@@ -211,7 +275,8 @@ async function main() {
   for (const r of records) {
     if (r.isVariant) continue;
     const own = r.own ?? 0;
-    if (own >= S_SALES || r.sl >= S_MIN) isCanon.add(r.g.t);
+    const apps = appExact.get(normalizeTitle(r.g.t)) ?? 0;
+    if (own >= S_SALES || apps >= APP_S) isCanon.add(r.g.t);
   }
 
   // 3) 段階を決める
@@ -222,7 +287,12 @@ async function main() {
   const eraCount = {};
 
   for (const r of records) {
-    let tier = isCanon.has(r.g.t) ? 3 : r.sl >= A_MIN || (r.own ?? 0) >= 50 ? 2 : 1;
+    const apps = appExact.get(normalizeTitle(r.g.t)) ?? 0;
+    const key = normalizeTitle(r.g.t);
+    const inCatalog = catalogGood.has(key) || catalogRated.has(key);
+    let tier = isCanon.has(r.g.t) ? 3 : (r.own ?? 0) >= A_SALES || apps >= 1 || r.sl >= A_MIN || inCatalog ? 2 : 1;
+
+    if (FORCE_B.has(r.g.t)) tier = 1;
 
     if (r.isVariant) {
       tier = Math.min(tier, 2);
@@ -282,6 +352,12 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
+
+
+
+
+
 
 
 
