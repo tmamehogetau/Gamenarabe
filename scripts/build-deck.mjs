@@ -22,6 +22,7 @@ const SALES = path.join(ROOT, "data", "sales-raw.json");
 const SALES_RETRO = path.join(ROOT, "data", "sales-retro.json");
 const GAMERSLIST = path.join(ROOT, "data", "gamerslist.json");
 const CATALOG = path.join(ROOT, "data", "gcmatome.json");
+const EXTRAS = path.join(ROOT, "data", "extra-games.json");
 const OUT_DIR = path.join(ROOT, "public");
 const OUT = path.join(OUT_DIR, "deck.json");
 
@@ -328,6 +329,26 @@ async function main() {
     ]);
   }
 
+  // 元データに入っていない作品（東方Project原作など）を追加する
+  let extraCount = 0;
+  try {
+    const extras = JSON.parse(await readFile(EXTRAS, "utf8"));
+    let nextId = Math.max(...src.games.map((g) => g.i)) + 1;
+    for (const e of extras.games ?? []) {
+      let pIdx = platforms.indexOf(e.platform);
+      if (pIdx < 0) { platforms.push(e.platform); pIdx = platforms.length - 1; platformIndex.set(e.platform, pIdx); }
+      let sIdx = seriesList.indexOf(e.series);
+      if (sIdx < 0 && e.series) { seriesList.push(e.series); sIdx = seriesList.length - 1; seriesIndex.set(e.series, sIdx); }
+      cards.push([nextId, e.title, pIdx, e.date, 3, sIdx]);
+      tierCount[3] += 1;
+      nextId += 1;
+      extraCount += 1;
+    }
+    if (extraCount) console.log(`追加タイトル: ${extraCount} 件（${extras.source ?? ""}）`);
+  } catch {
+    /* 追加分が無ければ何もしない */
+  }
+
   const out = {
     v: 1,
     source: "ゲーム発売日･周年データベース (https://game-release-date.com)",
@@ -366,6 +387,7 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
 
 
 
