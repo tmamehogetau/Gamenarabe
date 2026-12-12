@@ -23,6 +23,8 @@ const SALES_RETRO = path.join(ROOT, "data", "sales-retro.json");
 const GAMERSLIST = path.join(ROOT, "data", "gamerslist.json");
 const CATALOG = path.join(ROOT, "data", "gcmatome.json");
 const EXTRAS = path.join(ROOT, "data", "extra-games.json");
+const PLATFORM_OVERRIDES = path.join(ROOT, "data", "platform-overrides.json");
+const EN_JA = path.join(ROOT, "data", "en-ja-titles.json");
 const OUT_DIR = path.join(ROOT, "public");
 const OUT = path.join(OUT_DIR, "deck.json");
 
@@ -46,6 +48,20 @@ const FORCE_B = new Set([
   "ジャイロセット",        // ジャイロマイトの付属ロボット
   "ゴルフJAPANコース",     // ゴルフの追加ディスクコース
   "ゴルフUSコース",
+]);
+
+// 手動の段階指定。キーは「タイトル|発売日」。自動判定より優先する。
+// 売上・ランキングがタイトル単位でしか取れず、機種違いの移植に原典の数字が乗ってしまう作品の補正に使う。
+const MANUAL_TIER = new Map([
+  // パックマン: 出荷48万本はファミコン版の数字。原典アーケードの代表作なので定番に上げ、
+  // 数字を借りているだけの他機種版はマニアに下げる。
+  ["パックマン|1984-11-02", 3],
+  ["パックマン|1990-11-16", 1],
+  ["パックマン|1991-01-29", 1],
+  ["パックマン（NGP）|1999-08-26", 1],
+  // ゼルダの伝説1: 1986年のディスク版と同じゲームのファミコンカセット版。
+  // 「1」付きの別名義で売上表に載っているため統合も再発売の格下げも効かない。
+  ["ゼルダの伝説1|1994-02-19", 1],
 ]);
 
 // ハード本体の行（元データに混ざっている）。既定では収録する。
@@ -261,7 +277,44 @@ async function main() {
     console.warn("gcmatome.json が無いのでカタログ判定は使いません");
   }
 
-  const platforms = [...new Set(src.games.map((g) => g.p).filter(Boolean))].sort();
+  // Web検索で確認した機種（platform-overrides.json）と、レトロゲームのしおりのハード別売上
+  let overrides = {};
+  try {
+    overrides = JSON.parse(await readFile(PLATFORM_OVERRIDES, "utf8")).platforms ?? {};
+  } catch {
+    /* 無くても動く */
+  }
+  const retroPlatform = new Map();
+  try {
+    const retro = JSON.parse(await readFile(SALES_RETRO, "utf8"));
+    for (const e of retro.entries ?? []) {
+      const k = `${normalizeTitle(e.title)}|${e.date ?? ""}`;
+      if (!retroPlatform.has(k)) retroPlatform.set(k, e.hardware);
+    }
+  } catch {
+    /* 無くても動く */
+  }
+  // 英語記事名 → 日本語記事名（Wikidataのサイトリンク）。同じゲームの英日重複を畳むのに使う
+  let enJa = new Map();
+  try {
+    const pairs = JSON.parse(await readFile(EN_JA, "utf8")).pairs ?? {};
+    for (const [en, ja] of Object.entries(pairs)) {
+      enJa.set(normalizeTitle(en), normalizeTitle(ja));
+    }
+    console.log(`英日タイトル対応: ${enJa.size} 件`);
+  } catch {
+    console.warn("en-ja-titles.json が無いので英日の重複統合はしません");
+  }
+  const canonicalTitle = (t) => {
+    const k = normalizeTitle(t);
+    const ja = enJa.get(k);
+    return ja ?? k;
+  };
+
+  const platformOf = (g) => overrides[`${g.t}|${g.d}`] ?? g.p ?? retroPlatform.get(`${normalizeTitle(g.t)}|${g.d}`) ?? null;
+
+  const extraPlatforms = Object.values(overrides);
+  const platforms = [...new Set([...src.games.map((g) => platformOf(g)).filter(Boolean), ...extraPlatforms])].sort();
   const platformIndex = new Map(platforms.map((p, i) => [p, i]));
   const seriesList = [...new Set(src.games.map((g) => cleanSeries(g.s)).filter(Boolean))].sort();
   const seriesIndex = new Map(seriesList.map((s, i) => [s, i]));
@@ -285,8 +338,9 @@ async function main() {
     const sl = hit?.sitelinks ?? 0;
     slByTitle.set(g.t, sl);
     const own = salesExact.get(normalizeTitle(g.t));
+    const pf = platformOf(g);
     const base = editionBase(g.t) ?? variantBasePrefix(g.t, slByTitle);
-    records.push({ g, sl, own, base, isVariant: Boolean(base && own === undefined) });
+    records.push({ g, sl, own, base, pf, isVariant: Boolean(base && own === undefined) });
   }
 
   // 2) 定番の判定（年代の枠は使わない）
@@ -304,6 +358,7 @@ async function main() {
   const tierCount = { 1: 0, 2: 0, 3: 0 };
   const samples = { 1: [], 2: [], 3: [] };
   let demotedVariants = 0;
+  const manualApplied = [];
   const eraCount = {};
 
   for (const r of records) {
@@ -324,6 +379,12 @@ async function main() {
       demotedVariants += 1;
     }
 
+    const manualTier = MANUAL_TIER.get(`${r.g.t}|${r.g.d}`);
+    if (manualTier !== undefined) {
+      tier = manualTier;
+      manualApplied.push(`${r.g.t}|${r.g.d} → ${manualTier}`);
+    }
+
     tierCount[tier] += 1;
     const era = eraOf(r.g.d);
     if (tier === 3) eraCount[era] = (eraCount[era] ?? 0) + 1;
@@ -331,12 +392,52 @@ async function main() {
     cards.push([
       r.g.i,
       r.g.t,
-      r.g.p ? platformIndex.get(r.g.p) : -1,
+      r.pf ? platformIndex.get(r.pf) : -1,
       r.g.d,
       tier,
       cleanSeries(r.g.s) ? seriesIndex.get(cleanSeries(r.g.s)) : -1,
     ]);
   }
+
+  // 見た目で区別がつかないタイトル（空白・中黒・ダッシュだけの違い）は、
+  // プレイヤーから同じカードに見えて正解年が割れるので、古いほうだけ残す。
+  const invisibleKey = (t) => {
+    // 「イースI・II」と「イースIII」のように、中黒を消すとローマ数字が繋がって
+    // 別作品が同じ文字列になる場合は統合しない（キーに印を付けて分ける）
+    const romanMerge = /[0-9IVX][・･][0-9IVX]/;
+    const base = t.normalize("NFKC").replace(/[\s・･\-‐–—~〜]/g, "").toLowerCase();
+    return romanMerge.test(t) ? `${base}#${t}` : base;
+  };
+  const hasJa = (t) => /[\u3040-\u30ff\u3400-\u9fff]/.test(t);
+  const grouped = new Map();
+  for (const card of cards) {
+    // 機種が分かっていて違うなら別カードとして残す
+    const key = invisibleKey(canonicalTitle(card[1])) + "|" + (card[2] >= 0 ? platforms[card[2]] : "");
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(card);
+  }
+  const dedupedCards = [];
+  let droppedLookalikes = 0;
+  for (const list of grouped.values()) {
+    if (list.length === 1) {
+      dedupedCards.push(list[0]);
+      continue;
+    }
+    droppedLookalikes += list.length - 1;
+    // 日付は最も古いもの、タイトルは日本語表記を優先
+    const oldest = list.reduce((a, b) => (b[3] < a[3] ? b : a));
+    const out = oldest.slice();
+    const jaCard = list.find((c) => hasJa(c[1]));
+    if (jaCard) out[1] = jaCard[1];
+    dedupedCards.push(out);
+  }
+  cards.length = 0;
+  cards.push(...dedupedCards);
+  if (droppedLookalikes) console.log(`重複を統合: ${droppedLookalikes} 枚を除外`);
+
+  // 統合で枚数が変わったので段階を数え直す
+  for (const k of Object.keys(tierCount)) tierCount[k] = 0;
+  for (const card of cards) tierCount[card[4]] += 1;
 
   // 元データに入っていない作品（東方Project原作など）を追加する
   let extraCount = 0;
@@ -374,13 +475,14 @@ async function main() {
   await writeFile(OUT, json);
 
   console.log(`cards: ${cards.length} (hardware skipped: ${skippedHardware}, 再発売を格下げ: ${demotedVariants})`);
+  if (manualApplied.length) console.log(`手動の段階指定: ${manualApplied.join(" / ")}`);
   console.log(`  S(定番)  : ${tierCount[3]}`);
   console.log(`  A(標準)  : ${tierCount[2]}`);
   console.log(`  B(マニア): ${tierCount[1]}`);
   const eraCountS = {};
-  for (const r of records) {
-    if (isCanon.has(r.g.t)) {
-      const e = eraOf(r.g.d);
+  for (const card of cards) {
+    if (card[4] === 3) {
+      const e = eraOf(card[3]);
       eraCountS[e] = (eraCountS[e] ?? 0) + 1;
     }
   }
@@ -396,6 +498,12 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
+
+
+
+
+
 
 
 

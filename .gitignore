@@ -8,3 +8,4 @@ browser-screenshots/
 server/dist/
 data/pageviews.json
 data/catalog-cache/
+data/platforms-dup.json
