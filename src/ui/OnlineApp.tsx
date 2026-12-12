@@ -130,7 +130,9 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
           </div>
           <h1>発売日ならべ</h1>
           <p className="entry__lead">
-            1983〜2023年の日本のゲーム <b>31,204本</b> から出題。お題のゲームが発売された日を予想して、手元のタイムラインの正しい位置へ差し込んでいくオンライン対戦クイズです。
+            1983〜2026年のゲーム・主要ハード本体{" "}
+            <b>{stats ? `${stats.cards.toLocaleString("ja-JP")}本` : "約31,000本"}</b>{" "}
+            から出題。お題が発売された日を予想して、手元のタイムラインの正しい位置へ差し込んでいくオンライン対戦クイズです。
           </p>
         </header>
 
@@ -197,7 +199,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
         <footer className="entry__rules">
           <div className="rule-item">
             <b>1. お題を見る</b>
-            <span>ゲームタイトルと機種だけが表示され、発売日は伏せられています。</span>
+            <span>タイトル（後発ハード版は末尾に機種名、ハード本体はバッジ付き）だけが表示され、発売日は伏せられています。</span>
           </div>
           <div className="rule-item">
             <b>2. 位置を選ぶ</b>
@@ -277,9 +279,9 @@ function Lobby({
     return tiers.reduce((sum, t) => sum + (t === 3 ? stats.tiers.S : t === 2 ? stats.tiers.A : stats.tiers.B), 0);
   };
   const TIERS: { label: string; sub: string; count: number | null; tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]] }[] = [
-    { label: "定番だけ", sub: "誰でも知ってる有名作のみ", count: countOf([3]), tiers: [3] },
+    { label: "定番だけ", sub: "誰でも知ってる有名作＋主要ハード本体", count: countOf([3]), tiers: [3] },
     { label: "定番＋標準", sub: "定番に中堅タイトルも混ぜる", count: countOf([3, 2]), tiers: [3, 2] },
-    { label: "全タイトル", sub: "マニア向け・ハード本体も含む全部入り", count: countOf([3, 2, 1]), tiers: [3, 2, 1] },
+    { label: "全タイトル", sub: "マニア向け・リマスター・派生ハードも含む全部入り", count: countOf([3, 2, 1]), tiers: [3, 2, 1] },
   ];
 
   const link = `${location.origin}${location.pathname}?room=${lobby.code}`;
