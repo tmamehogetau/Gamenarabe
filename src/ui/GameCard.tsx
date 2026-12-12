@@ -55,9 +55,8 @@ export default function GameCard({ card, showDate, tone = "default", compact = f
       </div>
       <div className="card__body">
         <p className="card__title">{card.title}</p>
-        {(card.platform || (!compact && card.series) || tone === "pending") && (
+        {((!compact && card.series && card.series !== card.title) || tone === "pending") && (
           <div className="card__meta">
-            {card.platform && <span className="badge badge--platform">{card.platform}</span>}
             {!compact && card.series && card.series !== card.title && (
               <span className="badge badge--series">{card.series}</span>
             )}
