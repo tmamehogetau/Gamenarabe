@@ -1396,6 +1396,11 @@ kbd {
   line-height: 1.4;
 }
 
+.badge--hardware {
+  background: #232733;
+  color: #f4efe6;
+}
+
 .badge--series {
   background: rgb(23 21 18 / 0.08);
   color: var(--ink-soft);

@@ -33,6 +33,10 @@ export default function GameCard({ card, showDate, tone = "default", compact = f
   const dow = showDate && card.date ? weekday(card.date) : "";
   const decade = showDate ? decadeClass(card.date) : "decade--unknown";
 
+  const isHardware = card.series === "ゲームハード";
+  const showSeries = !compact && !isHardware && Boolean(card.series) && card.series !== card.title;
+  const showMeta = isHardware || showSeries || tone === "pending";
+
   return (
     <div className={`card card--${tone} ${decade}${compact ? " card--compact" : ""}`}>
       {typeof index === "number" && <span className="card__index">#{index}</span>}
@@ -55,11 +59,10 @@ export default function GameCard({ card, showDate, tone = "default", compact = f
       </div>
       <div className="card__body">
         <p className="card__title">{card.title}</p>
-        {((!compact && card.series && card.series !== card.title) || tone === "pending") && (
+        {showMeta && (
           <div className="card__meta">
-            {!compact && card.series && card.series !== card.title && (
-              <span className="badge badge--series">{card.series}</span>
-            )}
+            {isHardware && <span className="badge badge--hardware">ゲーム機本体</span>}
+            {showSeries && <span className="badge badge--series">{card.series}</span>}
             {tone === "pending" && <span className={`badge badge--fame-${card.fame}`}>{fameLabel(card.fame)}</span>}
           </div>
         )}
