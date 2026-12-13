@@ -342,6 +342,7 @@ function cleanSeries(s) {
   if (!s) return "";
   if (/発売されたゲーム/.test(s)) return "";
   if (/^\d{4}年$/.test(s)) return "";
+  if (s === "100万本以上売れたゲーム") return "";
   return s;
 }
 
@@ -359,18 +360,8 @@ function makeLookup(entries) {
     const key = normalizeTitle(title);
     if (!key) return null;
     if (cache.has(key)) return cache.get(key);
-    // 完全一致を優先し、無ければ最長の前方一致で拾う。
-    // 例: 「ファイナルファンタジーVII インターナショナル」→「ファイナルファンタジーVII」
-    let best = entries[key] ?? null;
-    if (!best) {
-      for (let end = key.length - 1; end > PREFIX_MIN; end--) {
-        const hit = entries[key.slice(0, end)];
-        if (hit) {
-          best = hit;
-          break;
-        }
-      }
-    }
+    // 前方一致は派生作や別タイトルへの知名度誤爆が多いため、完全一致のみを使う
+    const best = entries[key] ?? null;
     cache.set(key, best);
     return best;
   };
@@ -544,24 +535,35 @@ async function main() {
       skippedYearTitles += 1;
       continue;
     }
-    const hit = lookup(g.t);
+    const normKey = normalizeTitle(g.t);
+    const jaKey = enJa.get(normKey) ?? normKey;
+    const hit = lookup(g.t) ?? (jaKey !== normKey ? fame.entries?.[jaKey] ?? null : null);
     const sl = hit?.sitelinks ?? 0;
     slByTitle.set(g.t, sl);
-    const own = salesExact.get(normalizeTitle(g.t));
+    const own = salesExact.get(normKey) ?? (jaKey !== normKey ? salesExact.get(jaKey) : undefined);
     const pf = platformOf(g);
     const base = editionBase(g.t) ?? variantBasePrefix(g.t, slByTitle);
-    records.push({ g, sl, own, base, pf, isVariant: Boolean(base && own === undefined) });
+    records.push({ g, sl, own, base, pf, jaKey, isVariant: Boolean(base && own === undefined) });
   }
 
   // 2) 定番の判定（年代の枠は使わない）
-  //    販売本数 S_SALES 万本以上、または言語版リンク数 S_MIN 以上のものを定番とする。
+  //    販売本数 S_SALES 万本以上、または読者ランキング APP_S 回以上のものを定番とする。
   const isCanon = new Set();
+  const canonCountBySeries = new Map();
   for (const r of records) {
     if (r.isVariant) continue;
     const own = r.own ?? 0;
     const apps = appExact.get(normalizeTitle(r.g.t)) ?? 0;
-    if (own >= S_SALES || apps >= APP_S) isCanon.add(r.g.t);
+    if (own >= S_SALES || apps >= APP_S) {
+      isCanon.add(r.g.t);
+      const ser = cleanSeries(r.g.s);
+      if (ser && ser !== "ゲームハード" && ser !== "100万本以上売れたゲーム") {
+        canonCountBySeries.set(ser, (canonCountBySeries.get(ser) ?? 0) + 1);
+      }
+    }
   }
+  // 定番(S)を2本以上持つ有名シリーズ（国内向けシリーズ作の B→A 救済に使う）
+  const majorSeries = new Set([...canonCountBySeries.entries()].filter(([, n]) => n >= 2).map(([s]) => s));
 
   // 3) 段階を決める
   const cards = [];
@@ -574,9 +576,18 @@ async function main() {
   for (const r of records) {
     const apps = appExact.get(normalizeTitle(r.g.t)) ?? 0;
     const key = normalizeTitle(r.g.t);
-    const inCatalog = catalogGood.has(key) || catalogRated.has(key);
-    const views = pageviews.get(key) ?? 0;
-    let tier = isCanon.has(r.g.t) ? 3 : (r.own ?? 0) >= A_SALES || apps >= 1 || r.sl >= A_MIN || inCatalog || views >= A_VIEWS ? 2 : 1;
+    const inCatalog =
+      catalogGood.has(key) ||
+      catalogRated.has(key) ||
+      (r.jaKey !== key && (catalogGood.has(r.jaKey) || catalogRated.has(r.jaKey)));
+    const inMajorSeries = majorSeries.has(cleanSeries(r.g.s));
+    // Wikipedia ページビュー単独での昇格は一般名詞・アニメ記事の誤爆が多いため使わない。
+    // 代わりに、有名シリーズ所属かつ sitelinks >= 5 の国内向け中堅作を A に救済する。
+    let tier = isCanon.has(r.g.t)
+      ? 3
+      : (r.own ?? 0) >= A_SALES || apps >= 1 || r.sl >= A_MIN || inCatalog || (inMajorSeries && r.sl >= 5)
+        ? 2
+        : 1;
 
     if (FORCE_B.has(r.g.t)) tier = 1;
 
