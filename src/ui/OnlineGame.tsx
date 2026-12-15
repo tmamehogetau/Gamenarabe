@@ -4,10 +4,17 @@ import { eraLabel, formatDate, formatNumeric, weekday } from "../game/timeline";
 import type { Card } from "../game/types";
 import GameCard from "./GameCard";
 
+export type SoloMeta = {
+  bestCards: number;
+  isNewBest: boolean;
+  onReplay: () => void;
+};
+
 type Props = {
   view: ClientView;
   status: "connecting" | "open" | "closed";
   error?: string | null;
+  soloMeta?: SoloMeta;
   onPlace: (slot: number) => void;
   onSkip: () => void;
   onNext: () => void;
@@ -32,7 +39,10 @@ function slotRangeHint(prevDate: string | undefined, nextDate: string | undefine
   return `${shortSlashDate(prevDate!)} 〜 ${shortSlashDate(nextDate!)} の間`;
 }
 
-export default function OnlineGame({ view, status, error, onPlace, onSkip, onNext, onLeave, onRestart }: Props) {
+export default function OnlineGame({ view, status, error, soloMeta, onPlace, onSkip, onNext, onLeave, onRestart }: Props) {
+  const isCoop = view.config.mode === "coop";
+  const isSolo = Boolean(soloMeta);
+  const isEndless = isCoop && view.config.targetCards === 0;
   const current = view.players[view.turn];
   const me = view.players.find((p) => p.id === view.youId);
   const isMyTurn = current?.id === view.youId;
@@ -75,6 +85,83 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
   }, [isMyTurn, placed, finished, slotCount, onPlace, onNext]);
 
   if (finished) {
+    if (isCoop) {
+      const sharedTimeline = view.players[0]?.timeline ?? [];
+      const cleared = view.outcome === "clear";
+      const label = cleared ? "CLEAR!" : isEndless ? "FINISH" : "GAME OVER";
+      const headline = cleared
+        ? isSolo
+          ? "目標クリア！"
+          : "協力クリア達成！"
+        : isEndless
+          ? `${sharedTimeline.length}枚 達成！`
+          : "ライフが尽きました…";
+      return (
+        <div className="game game--over">
+          <header className="over__head">
+            <p className="over__label">
+              {label}
+              {soloMeta?.isNewBest && <span className="badge badge--new-best">NEW BEST!</span>}
+            </p>
+            <h1>{headline}</h1>
+            <p className="muted">
+              到達 <b>{sharedTimeline.length}</b> 枚 ／ ミス <b>{view.mistakes}</b> 回 ／ 残りライフ{" "}
+              <b>
+                {view.lives}/{view.maxLives}
+              </b>
+              {soloMeta && (
+                <>
+                  {" "}
+                  ／ 自己ベスト <b>{soloMeta.bestCards}</b> 枚
+                </>
+              )}
+            </p>
+          </header>
+
+          {!cleared && view.result && !view.result.correct && (
+            <section className="panel over__last-miss">
+              <span className="over__last-miss-tag">最後のカード（不正解）</span>
+              <strong>{view.result.card.title}</strong>
+              <span className="muted">
+                {formatDate(view.result.card.date)}（{weekday(view.result.card.date)}）
+              </span>
+            </section>
+          )}
+
+          <div className="over__grid over__grid--single">
+            <section className={`over__col${cleared ? " over__col--win" : ""}`}>
+              <div className="over__col-head">
+                <h2>{isSolo ? "完成したタイムライン" : "みんなのタイムライン"}</h2>
+                <span className="over__count">
+                  {isEndless ? `${sharedTimeline.length} 枚` : `${sharedTimeline.length} / ${view.config.targetCards} 枚`}
+                </span>
+              </div>
+              <div className="other__cards">
+                {sharedTimeline.map((card, i) => (
+                  <GameCard key={`${card.id}-${i}`} card={card} showDate index={i + 1} tone={cleared ? "ok" : "default"} />
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <div className="over__actions">
+            {soloMeta && (
+              <button type="button" className="primary primary--inline" onClick={soloMeta.onReplay}>
+                もう1回遊ぶ
+              </button>
+            )}
+            <button
+              type="button"
+              className={soloMeta ? "ghost-btn" : "primary primary--inline"}
+              onClick={onRestart}
+            >
+              {isSolo ? "設定へ戻る" : "ロビーへ戻る"}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="game game--over">
         <header className="over__head">
@@ -180,72 +267,124 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
     <div className={`game${isMyTurn ? " game--my-turn" : ""}`}>
       <header className="topbar">
         <div className="topbar__left">
-          <div className="room-pill">
-            <span className={`dot dot--${status}`} />
-            <span className="room-pill__label">ROOM</span>
-            <strong className="room-pill__code">{view.code}</strong>
-          </div>
+          {isSolo ? (
+            <div className="room-pill room-pill--solo">
+              <span className="room-pill__label">SOLO</span>
+              <strong className="room-pill__code">BEST {soloMeta?.bestCards ?? 0}枚</strong>
+            </div>
+          ) : (
+            <div className="room-pill">
+              <span className={`dot dot--${status}`} />
+              <span className="room-pill__label">{isCoop ? "CO-OP" : "ROOM"}</span>
+              <strong className="room-pill__code">{view.code}</strong>
+            </div>
+          )}
           <div className={`turn-banner${isMyTurn ? " turn-banner--mine" : ""}`}>
-            <span className="turn-banner__badge">{isMyTurn ? "YOUR TURN" : "WAITING"}</span>
+            <span className="turn-banner__badge">{isSolo ? (isEndless ? "ENDLESS" : "CHALLENGE") : isMyTurn ? "YOUR TURN" : "WAITING"}</span>
             <span className="turn-banner__text">
               {isMyTurn
                 ? placed
                   ? "判定結果を確認して次へ進めてください"
-                  : "あなたの手番です — 中央のタイムラインから入れる場所をクリック！"
+                  : isSolo
+                    ? "中央のタイムラインから入れる場所をクリック！"
+                    : "あなたの手番です — 中央のタイムラインから入れる場所をクリック！"
                 : `${current?.name ?? "—"} さんの手番です`}
             </span>
           </div>
         </div>
 
-        <div className="scoreboard" role="list" aria-label="スコアボード">
-          {view.players.map((p, idx) => {
-            const active = idx === view.turn;
-            const isYou = p.id === view.youId;
-            const pct = Math.min(100, Math.round((p.timeline.length / view.config.targetCards) * 100));
-            return (
-              <div
-                key={p.id}
-                role="listitem"
-                className={`score-pill${active ? " score-pill--active" : ""}${isYou ? " score-pill--you" : ""}`}
-                title={p.connected ? "" : "切断中"}
-              >
-                <div className="score-pill__top">
-                  <span className="score-pill__name">
-                    {active && <span className="score-pill__turn-dot" aria-hidden="true" />}
-                    {p.name}
-                    {isYou && <small className="score-pill__you">あなた</small>}
+        {isCoop ? (
+          <div className="coop-hud" aria-label="協力モードステータス">
+            <div className="coop-hud__stat">
+              <span className="coop-hud__label">{isEndless ? "記録" : "進捗"}</span>
+              <strong className="coop-hud__val">
+                {timeline.length}
+                {!isEndless && <small>/{view.config.targetCards}</small>}
+                <small>枚</small>
+              </strong>
+            </div>
+            <div className="coop-hud__stat" aria-label={`残りライフ ${view.lives} / ${view.maxLives}`}>
+              <span className="coop-hud__label">ライフ</span>
+              <div className="hearts">
+                {Array.from({ length: view.maxLives }, (_, i) => (
+                  <span key={i} className={`heart${i < view.lives ? " heart--on" : ""}`}>
+                    ♥
                   </span>
-                  <span className="score-pill__num">
-                    <b>{p.timeline.length}</b>/{view.config.targetCards}
-                  </span>
-                </div>
-                <div className="score-pill__bar">
-                  <span style={{ width: `${pct}%` }} />
-                </div>
-                {view.config.tokensEnabled && (
-                  <div className="score-pill__tokens" aria-label={`トークン ${p.tokens}枚`}>
-                    <span>★×{p.tokens}</span>
-                    {!p.connected && <span className="seat__off">切断</span>}
-                  </div>
-                )}
+                ))}
               </div>
-            );
-          })}
-        </div>
+            </div>
+            {view.config.tokensEnabled && me && (
+              <div className="coop-hud__stat" aria-label={`共有トークン ${me.tokens}枚`}>
+                <span className="coop-hud__label">★</span>
+                <strong className="coop-hud__val">×{me.tokens}</strong>
+              </div>
+            )}
+            {!isSolo && (
+              <div className="coop-members" role="list" aria-label="参加メンバー">
+                {view.players.map((p, idx) => (
+                  <span
+                    key={p.id}
+                    role="listitem"
+                    className={`coop-member${idx === view.turn ? " coop-member--active" : ""}${!p.connected ? " coop-member--off" : ""}`}
+                  >
+                    {idx === view.turn && <span className="score-pill__turn-dot" aria-hidden="true" />}
+                    {p.name}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="scoreboard" role="list" aria-label="スコアボード">
+            {view.players.map((p, idx) => {
+              const active = idx === view.turn;
+              const isYou = p.id === view.youId;
+              const pct = Math.min(100, Math.round((p.timeline.length / view.config.targetCards) * 100));
+              return (
+                <div
+                  key={p.id}
+                  role="listitem"
+                  className={`score-pill${active ? " score-pill--active" : ""}${isYou ? " score-pill--you" : ""}`}
+                  title={p.connected ? "" : "切断中"}
+                >
+                  <div className="score-pill__top">
+                    <span className="score-pill__name">
+                      {active && <span className="score-pill__turn-dot" aria-hidden="true" />}
+                      {p.name}
+                      {isYou && <small className="score-pill__you">あなた</small>}
+                    </span>
+                    <span className="score-pill__num">
+                      <b>{p.timeline.length}</b>/{view.config.targetCards}
+                    </span>
+                  </div>
+                  <div className="score-pill__bar">
+                    <span style={{ width: `${pct}%` }} />
+                  </div>
+                  {view.config.tokensEnabled && (
+                    <div className="score-pill__tokens" aria-label={`トークン ${p.tokens}枚`}>
+                      <span>★×{p.tokens}</span>
+                      {!p.connected && <span className="seat__off">切断</span>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         <div className="topbar__right">
           <span className="deck-stat" title="山札の残り枚数">
             山札 <b>{view.deckCount.toLocaleString("ja-JP")}</b>
           </span>
           <button type="button" className="ghost-btn ghost-btn--sm" onClick={onLeave}>
-            退出
+            {isSolo ? "設定へ戻る" : "退出"}
           </button>
         </div>
       </header>
 
       {error && <p className="error error--banner">{error}</p>}
 
-      <div className="game__grid">
+      <div className={`game__grid${isCoop ? " game__grid--coop" : ""}`}>
         <aside className="game__side">
           {view.pending && (
             <section className={`spotlight${isMyTurn ? " spotlight--active" : ""}`}>
@@ -282,12 +421,16 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
               </div>
               <p className="verdict__note">
                 {view.result.correct
-                  ? `${current?.name} さんのタイムラインに加わりました`
-                  : `[${view.result.slot + 1}] に置きましたが、正解は [${view.result.validSlots[0] + 1}] の位置でした`}
+                  ? isCoop
+                    ? isSolo
+                      ? "タイムラインに加わりました"
+                      : "みんなのタイムラインに加わりました"
+                    : `${current?.name} さんのタイムラインに加わりました`
+                  : `[${view.result.slot + 1}] に置きましたが、正解は [${view.result.validSlots[0] + 1}] の位置でした${isCoop ? `（残りライフ ${view.lives}）` : ""}`}
               </p>
               {isMyTurn ? (
                 <button type="button" className="primary verdict__next" onClick={onNext}>
-                  次の手番へ進む <kbd>Enter</kbd>
+                  {isSolo ? "次のカードへ" : "次の手番へ進む"} <kbd>Enter</kbd>
                 </button>
               ) : (
                 <p className="verdict__wait">{current?.name} さんが確認して次へ進めます…</p>
@@ -298,7 +441,7 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
           {view.config.tokensEnabled && me && (
             <section className="panel token-box">
               <div className="token-box__head">
-                <h2>あなたのトークン</h2>
+                <h2>{isCoop && !isSolo ? "チームのトークン" : "あなたのトークン"}</h2>
                 <div className="tokens" aria-label={`トークン ${me.tokens} / 5`}>
                   {Array.from({ length: 5 }, (_, i) => (
                     <span key={i} className={`token${i < me.tokens ? " token--on" : ""}`} />
@@ -346,56 +489,59 @@ export default function OnlineGame({ view, status, error, onPlace, onSkip, onNex
           <div className="section-head">
             <h2 className="col-title">
               <span className="col-title__who">
-                {current?.name ?? "—"} のタイムライン
-                {isMyTurn && <span className="badge badge--you">あなた</span>}
+                {isSolo ? "あなたのタイムライン" : isCoop ? "みんなのタイムライン" : `${current?.name ?? "—"} のタイムライン`}
+                {!isCoop && isMyTurn && <span className="badge badge--you">あなた</span>}
               </span>
               <span className="col-title__count">
-                <b>{current?.timeline.length ?? 0}</b> / {view.config.targetCards} 枚
+                <b>{current?.timeline.length ?? 0}</b>
+                {!isEndless && <> / {view.config.targetCards}</>} 枚
               </span>
             </h2>
             <span className="axis-hint">▲ 古い（過去） ─── 新しい（未来） ▼</span>
           </div>
 
-          <section className="timeline" aria-label={`${current?.name} の山`}>
+          <section className="timeline" aria-label={isCoop ? "共通タイムライン" : `${current?.name} の山`}>
             {nodes}
           </section>
         </main>
 
-        <aside className="game__others">
-          <div className="section-head">
-            <h2 className="col-title">
-              <span>{isMyTurn ? "ほかのプレイヤーの山" : "あなた・他プレイヤーの山"}</span>
-            </h2>
-          </div>
-          {others.length === 0 && <p className="muted">まだ他のプレイヤーがいません</p>}
-          <div className="others-list">
-            {others.map((p) => {
-              const isYou = p.id === view.youId;
-              return (
-                <div key={p.id} className={`other${isYou ? " other--you" : ""}`}>
-                  <div className="other__head">
-                    <span className="other__name">
-                      <b>{p.name}</b>
-                      {isYou && <span className="badge badge--you">あなたの山</span>}
-                    </span>
-                    <span className="other__stats">
-                      {view.config.tokensEnabled && <span className="other__token">★{p.tokens}</span>}
-                      <span className="other__count">
-                        <b>{p.timeline.length}</b>/{view.config.targetCards}枚
+        {!isCoop && (
+          <aside className="game__others">
+            <div className="section-head">
+              <h2 className="col-title">
+                <span>{isMyTurn ? "ほかのプレイヤーの山" : "あなた・他プレイヤーの山"}</span>
+              </h2>
+            </div>
+            {others.length === 0 && <p className="muted">まだ他のプレイヤーがいません</p>}
+            <div className="others-list">
+              {others.map((p) => {
+                const isYou = p.id === view.youId;
+                return (
+                  <div key={p.id} className={`other${isYou ? " other--you" : ""}`}>
+                    <div className="other__head">
+                      <span className="other__name">
+                        <b>{p.name}</b>
+                        {isYou && <span className="badge badge--you">あなたの山</span>}
                       </span>
-                      {!p.connected && <span className="seat__off">切断中</span>}
-                    </span>
+                      <span className="other__stats">
+                        {view.config.tokensEnabled && <span className="other__token">★{p.tokens}</span>}
+                        <span className="other__count">
+                          <b>{p.timeline.length}</b>/{view.config.targetCards}枚
+                        </span>
+                        {!p.connected && <span className="seat__off">切断中</span>}
+                      </span>
+                    </div>
+                    <div className="other__cards">
+                      {p.timeline.map((card, i) => (
+                        <GameCard key={`${card.id}-${i}`} card={card} showDate compact index={i + 1} />
+                      ))}
+                    </div>
                   </div>
-                  <div className="other__cards">
-                    {p.timeline.map((card, i) => (
-                      <GameCard key={`${card.id}-${i}`} card={card} showDate compact index={i + 1} />
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </aside>
+                );
+              })}
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   );

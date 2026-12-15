@@ -36,6 +36,10 @@ export type ClientView = {
   deckCount: number;
   discardCount: number;
   winnerId: string | null;
+  lives: number;
+  maxLives: number;
+  mistakes: number;
+  outcome: GameState["outcome"];
   log: string[];
 };
 

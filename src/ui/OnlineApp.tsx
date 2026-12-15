@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ClientView, SeatPublic, ServerMessage } from "../../server/protocol";
 import { connect, type Net, type NetStatus } from "../net/socket";
 import OnlineGame from "./OnlineGame";
+import SoloMode from "./SoloMode";
+import type { GameMode } from "../game/types";
 
 const IDENTITY_KEY = "htster.online.v1";
 const NAME_KEY = "htster.name.v1";
@@ -26,6 +28,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
   const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
   const [joinCode, setJoinCode] = useState(() => new URLSearchParams(location.search).get("room") ?? "");
   const [waiting, setWaiting] = useState(false);
+  const [solo, setSolo] = useState(false);
   const [stats, setStats] = useState<{ cards: number; tiers: { S: number; A: number; B: number } } | null>(null);
   const netRef = useRef<Net | null>(null);
   const identityRef = useRef<Identity | null>(identity);
@@ -117,6 +120,10 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
     history.replaceState(null, "", url);
   };
 
+  if (solo && !lobby) {
+    return <SoloMode playerName={name} onBack={() => setSolo(false)} />;
+  }
+
   if (!lobby) {
     return (
       <div className="entry">
@@ -151,13 +158,33 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
           </label>
         </section>
 
-        <div className="entry__grid">
+        <div className="entry__grid entry__grid--3">
+          <section className="panel entry__card">
+            <div className="entry__card-body">
+              <span className="entry__step">SOLO CHALLENGE</span>
+              <h2>1人で遊ぶ（ソロ）</h2>
+              <p className="muted">
+                部屋を作らず今すぐスタート。ライフ制で目標枚数クリアやエンドレス自己ベストに挑戦できます。
+              </p>
+            </div>
+            <button
+              type="button"
+              className="primary"
+              onClick={() => {
+                localStorage.setItem(NAME_KEY, name);
+                setSolo(true);
+              }}
+            >
+              ソロで遊ぶ
+            </button>
+          </section>
+
           <section className="panel entry__card">
             <div className="entry__card-body">
               <span className="entry__step">HOST A ROOM</span>
               <h2>新しい部屋をつくる</h2>
               <p className="muted">
-                4文字の部屋コードを発行します。友達にコードや招待URLを送って、2〜6人で対戦できます。
+                4文字の部屋コードを発行します。友達にコードや招待URLを送って、2〜6人で対戦・協力できます。
               </p>
             </div>
             <button type="button" className="primary" disabled={status !== "open" || waiting} onClick={create}>
@@ -264,14 +291,31 @@ function Lobby({
   lobby: { code: string; seats: SeatPublic[] };
   myId: string;
   isHost: boolean;
-  onStart: (config: { targetCards: number; tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]]; tokensEnabled: boolean }) => void;
+  onStart: (config: {
+    mode: GameMode;
+    targetCards: number;
+    tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]];
+    tokensEnabled: boolean;
+    maxLives?: number;
+  }) => void;
   onLeave: () => void;
   error: string | null;
 }) {
+  const [mode, setMode] = useState<GameMode>("versus");
   const [targetCards, setTargetCards] = useState(10);
+  const [maxLives, setMaxLives] = useState(5);
   const [difficulty, setDifficulty] = useState(1);
   const [tokensEnabled, setTokensEnabled] = useState(true);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
+
+  const switchMode = (next: GameMode) => {
+    setMode(next);
+    if (next === "coop") {
+      setTargetCards(15);
+    } else if (targetCards === 0 || targetCards > 15) {
+      setTargetCards(10);
+    }
+  };
 
   const fmt = (n: number) => n.toLocaleString("ja-JP");
   const countOf = (tiers: (1 | 2 | 3)[]) => {
@@ -347,14 +391,44 @@ function Lobby({
           <h2>ルール設定</h2>
 
           <div className="setting-group">
-            <span className="field-label">勝利条件（並べる枚数）</span>
+            <span className="field-label">ゲームモード</span>
             <div className="chips">
               {[
-                { n: 5, tag: "短め" },
-                { n: 7, tag: "標準" },
-                { n: 10, tag: "公式ルール" },
-                { n: 15, tag: "じっくり" },
-              ].map(({ n, tag }) => (
+                { m: "versus" as const, label: "対戦", tag: "各自のタイムラインで競争" },
+                { m: "coop" as const, label: "協力", tag: "全員で1本の年表を完成" },
+              ].map(({ m, label, tag }) => (
+                <button
+                  key={m}
+                  type="button"
+                  disabled={!isHost}
+                  className={`chip${mode === m ? " chip--on" : ""}`}
+                  onClick={() => switchMode(m)}
+                >
+                  <b>{label}</b>
+                  <small>{tag}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setting-group">
+            <span className="field-label">{mode === "coop" ? "クリア条件（並べる枚数）" : "勝利条件（並べる枚数）"}</span>
+            <div className="chips">
+              {(mode === "coop"
+                ? [
+                    { n: 10, tag: "短め" },
+                    { n: 15, tag: "標準" },
+                    { n: 20, tag: "じっくり" },
+                    { n: 30, tag: "大長編" },
+                    { n: 0, tag: "限界まで" },
+                  ]
+                : [
+                    { n: 5, tag: "短め" },
+                    { n: 7, tag: "標準" },
+                    { n: 10, tag: "公式ルール" },
+                    { n: 15, tag: "じっくり" },
+                  ]
+              ).map(({ n, tag }) => (
                 <button
                   key={n}
                   type="button"
@@ -362,12 +436,36 @@ function Lobby({
                   className={`chip${targetCards === n ? " chip--on" : ""}`}
                   onClick={() => setTargetCards(n)}
                 >
-                  <b>{n}枚</b>
+                  <b>{n === 0 ? "エンドレス" : `${n}枚`}</b>
                   <small>{tag}</small>
                 </button>
               ))}
             </div>
           </div>
+
+          {mode === "coop" && (
+            <div className="setting-group">
+              <span className="field-label">チームライフ（ミス許容数）</span>
+              <div className="chips">
+                {[
+                  { n: 3, tag: "ハード" },
+                  { n: 5, tag: "標準" },
+                  { n: 7, tag: "やさしめ" },
+                ].map(({ n, tag }) => (
+                  <button
+                    key={n}
+                    type="button"
+                    disabled={!isHost}
+                    className={`chip${maxLives === n ? " chip--on" : ""}`}
+                    onClick={() => setMaxLives(n)}
+                  >
+                    <b>♥×{n}</b>
+                    <small>{tag}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="setting-group">
             <span className="field-label">出題デッキ（知名度フィルタ）</span>
@@ -410,7 +508,15 @@ function Lobby({
               type="button"
               className="primary lobby__start"
               disabled={lobby.seats.length < 2}
-              onClick={() => onStart({ targetCards, tiers: TIERS[difficulty].tiers, tokensEnabled })}
+              onClick={() =>
+                onStart({
+                  mode,
+                  targetCards,
+                  tiers: TIERS[difficulty].tiers,
+                  tokensEnabled,
+                  maxLives: mode === "coop" ? maxLives : undefined,
+                })
+              }
             >
               {lobby.seats.length < 2 ? "2人以上そろうと開始できます（待機中…）" : "この設定でゲーム開始！"}
             </button>

@@ -1,5 +1,9 @@
 export type FameTier = 1 | 2 | 3;
 
+export type GameMode = "versus" | "coop";
+
+export type CoopOutcome = "clear" | "gameover" | null;
+
 export type Card = {
   id: number;
   title: string;
@@ -21,12 +25,16 @@ export type Phase = "setup" | "placing" | "revealed" | "finished";
 
 export type GameConfig = {
   playerNames: string[];
-  /** 何枚並べたら勝ちか */
+  /** ゲームモード（省略時は対戦） */
+  mode?: GameMode;
+  /** 何枚並べたら勝ち／クリアか（協力・ソロで 0 はエンドレス） */
   targetCards: number;
   /** 使う難易度（1=マニア, 2=標準, 3=定番） */
   tiers: FameTier[];
   /** トークン（不正解でもらえるパス用）を使うか */
   tokensEnabled: boolean;
+  /** 協力・ソロ時の最大ライフ（省略時は 3） */
+  maxLives?: number;
 };
 
 export type Result = {
@@ -46,13 +54,23 @@ export type GameState = {
   pending: Card | null;
   result: Result | null;
   winner: Player | null;
+  /** 協力・ソロ時の残りライフ（対戦時は 0） */
+  lives: number;
+  /** 協力・ソロ時の最大ライフ（対戦時は 0） */
+  maxLives: number;
+  /** 協力・ソロ時の累計ミス回数 */
+  mistakes: number;
+  /** 協力・ソロ時の終了結果（clear / gameover） */
+  outcome: CoopOutcome;
   log: string[];
 };
 
 export const DEFAULT_CONFIG: GameConfig = {
   playerNames: ["プレイヤー1", "プレイヤー2"],
+  mode: "versus",
   targetCards: 10,
   tiers: [3, 2],
   tokensEnabled: true,
+  maxLives: 3,
 };
 

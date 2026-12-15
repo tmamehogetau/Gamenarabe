@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { reduce } from "../src/game/game";
+import { initialState, reduce } from "../src/game/game";
 import { filterByTiers } from "../src/deck/loadDeck";
 import type { Card, FameTier, GameConfig, GameState } from "../src/game/types";
 import type { ClientMessage, ServerMessage } from "./protocol";
@@ -37,14 +37,24 @@ function sanitizeName(input: unknown): string {
 
 function sanitizeConfig(raw: unknown): Omit<GameConfig, "playerNames"> {
   const input = (raw ?? {}) as Partial<GameConfig>;
-  const targetCards = Math.min(20, Math.max(3, Math.round(Number(input.targetCards ?? 10)) || 10));
+  const mode = input.mode === "coop" ? "coop" : "versus";
+  const rawTarget = Number(input.targetCards ?? 10);
+  // 協力モードのみ 0（エンドレス）を許可し、上限も長丁場に対応させる
+  const maxTarget = mode === "coop" ? 50 : 20;
+  const targetCards =
+    mode === "coop" && rawTarget === 0
+      ? 0
+      : Math.min(maxTarget, Math.max(3, Math.round(rawTarget) || 10));
   const tiers = Array.isArray(input.tiers)
     ? ([...new Set(input.tiers.filter((t): t is FameTier => t === 1 || t === 2 || t === 3))] as FameTier[])
     : ([3, 2] as FameTier[]);
+  const maxLives = mode === "coop" ? Math.min(10, Math.max(1, Math.round(Number(input.maxLives ?? 3)) || 3)) : undefined;
   return {
+    mode,
     targetCards,
     tiers: tiers.length ? tiers : [3, 2],
     tokensEnabled: input.tokensEnabled !== false,
+    maxLives,
   };
 }
 
@@ -90,13 +100,11 @@ export class Room {
     if (seated.length < 2) throw new RoomError("not_enough_players", "2人以上で開始できます");
     const config: GameConfig = { ...sanitizeConfig(raw), playerNames: seated.map(({ seatInfo }) => seatInfo.name) };
     const pool = filterByTiers(this.deck, config.tiers);
-    if (pool.length < seated.length * 2 + config.targetCards) {
+    const minCards = config.mode === "coop" ? Math.max(config.targetCards, 5) + 1 : seated.length * 2 + config.targetCards;
+    if (pool.length < minCards) {
       throw new RoomError("deck_too_small", "この難易度ではカードが足りません。難易度を上げてください");
     }
-    this.state = reduce(
-      { ...baseState(), phase: "setup" },
-      { type: "start", config, deck: pool },
-    );
+    this.state = reduce(initialState(), { type: "start", config, deck: pool });
     this.lastActivity = Date.now();
     this.broadcast();
   }
@@ -174,21 +182,6 @@ export class Room {
       }
     }
   }
-}
-
-function baseState(): GameState {
-  return {
-    phase: "setup",
-    config: { playerNames: [], targetCards: 10, tiers: [3, 2], tokensEnabled: true },
-    players: [],
-    deck: [],
-    discard: [],
-    turn: 0,
-    pending: null,
-    result: null,
-    winner: null,
-    log: [],
-  };
 }
 
 function newCode(): string {

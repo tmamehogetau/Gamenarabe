@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { initialState, reduce, shuffle, SAME_YEAR_GUARD } from "./game";
+import { validSlots } from "./timeline";
 import type { Card, GameConfig } from "./types";
 
 const card = (id: number, title: string, date: string): Card => ({
@@ -177,6 +178,85 @@ describe("山札", () => {
     s = reduce(s, { type: "skip" });
     expect(s.pending).not.toBeNull();
     expect(s.deck.length).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe("協力モード・ソロモード", () => {
+  const coopConfig = (over: Partial<GameConfig> = {}): GameConfig => ({
+    playerNames: ["あき", "ばん"],
+    mode: "coop",
+    targetCards: 3,
+    tiers: [3],
+    tokensEnabled: true,
+    maxLives: 2,
+    ...over,
+  });
+
+  it("全員で共通のタイムライン1本を共有し、目標枚数に達するとクリアになる", () => {
+    let s = reduce(initialState(), { type: "start", config: coopConfig(), deck: deck(10), rand: seeded() });
+    expect(s.lives).toBe(2);
+    expect(s.maxLives).toBe(2);
+    expect(s.players[0].timeline).toEqual(s.players[1].timeline);
+    expect(s.players[0].timeline).toHaveLength(1);
+
+    // 2回正解して 1 -> 2 -> 3 枚でクリア
+    for (let step = 0; step < 2; step++) {
+      const slot = validSlots(s.players[s.turn].timeline, s.pending!.date)[0];
+      s = reduce(s, { type: "place", slot });
+      expect(s.players[0].timeline).toEqual(s.players[1].timeline);
+      if (step === 0) s = reduce(s, { type: "next" }, seeded());
+    }
+    expect(s.phase).toBe("finished");
+    expect(s.outcome).toBe("clear");
+    expect(s.winner).toBeNull();
+    expect(s.players[0].timeline).toHaveLength(3);
+  });
+
+  it("不正解でライフが減って共有トークンが増え、ライフ0でゲームオーバーになる", () => {
+    let s = reduce(initialState(), { type: "start", config: coopConfig({ maxLives: 2 }), deck: deck(10), rand: seeded() });
+    const wrongSlot = (state: typeof s) => {
+      const valid = validSlots(state.players[state.turn].timeline, state.pending!.date);
+      const all = Array.from({ length: state.players[state.turn].timeline.length + 1 }, (_, i) => i);
+      return all.find((i) => !valid.includes(i))!;
+    };
+
+    // 1回目のミス: ライフ 2 -> 1、共有トークン 2 -> 3
+    s = reduce(s, { type: "place", slot: wrongSlot(s) });
+    expect(s.phase).toBe("revealed");
+    expect(s.lives).toBe(1);
+    expect(s.mistakes).toBe(1);
+    expect(s.players[0].tokens).toBe(3);
+    expect(s.players[1].tokens).toBe(3);
+
+    s = reduce(s, { type: "next" }, seeded());
+    // 共有トークンでスキップすると全員分が減る
+    s = reduce(s, { type: "skip" }, seeded());
+    expect(s.players[0].tokens).toBe(2);
+    expect(s.players[1].tokens).toBe(2);
+
+    // 2回目のミス: ライフ 1 -> 0 でゲームオーバー
+    s = reduce(s, { type: "place", slot: wrongSlot(s) });
+    expect(s.phase).toBe("finished");
+    expect(s.lives).toBe(0);
+    expect(s.outcome).toBe("gameover");
+  });
+
+  it("ソロ・エンドレス（targetCards=0）では枚数上限なく続けられる", () => {
+    let s = reduce(initialState(), {
+      type: "start",
+      config: coopConfig({ playerNames: ["ソロ"], targetCards: 0, maxLives: 3 }),
+      deck: deck(10),
+      rand: seeded(),
+    });
+    for (let step = 0; step < 4; step++) {
+      const slot = validSlots(s.players[0].timeline, s.pending!.date)[0];
+      s = reduce(s, { type: "place", slot });
+      expect(s.phase).toBe("revealed");
+      expect(s.outcome).toBeNull();
+      s = reduce(s, { type: "next" }, seeded());
+    }
+    expect(s.players[0].timeline).toHaveLength(5);
+    expect(s.turn).toBe(0);
   });
 });
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Card } from "../src/game/types";
-import { RoomError, RoomManager } from "./rooms";
+import type { ServerMessage } from "./protocol";
+import { Room, RoomError, RoomManager } from "./rooms";
 
 const card = (id: number, date: string): Card => ({
   id,
@@ -132,5 +133,24 @@ describe("RoomManager", () => {
     room.lastActivity = Date.now() - 1000 * 60 * 60 * 4;
     manager.sweep();
     expect(manager.size).toBe(0);
+  });
+
+  it("協力モード（エンドレス含む）で部屋を開始でき、ライフ情報が配信される", () => {
+    const room = new Room("COOP", deck());
+    const sentA: ServerMessage[] = [];
+    const sentB: ServerMessage[] = [];
+    room.takeSeat("あき").seatInfo.conn = { send: (m) => sentA.push(m) };
+    room.takeSeat("ばん").seatInfo.conn = { send: (m) => sentB.push(m) };
+    room.start({ mode: "coop", targetCards: 0, tiers: [3], tokensEnabled: true, maxLives: 5 });
+
+    const stateMsg = [...sentA].reverse().find((m) => m.t === "state");
+    expect(stateMsg?.t).toBe("state");
+    if (stateMsg?.t === "state") {
+      expect(stateMsg.view.config.mode).toBe("coop");
+      expect(stateMsg.view.config.targetCards).toBe(0);
+      expect(stateMsg.view.lives).toBe(5);
+      expect(stateMsg.view.maxLives).toBe(5);
+      expect(stateMsg.view.players[0].timeline).toEqual(stateMsg.view.players[1].timeline);
+    }
   });
 });

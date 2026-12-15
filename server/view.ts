@@ -50,6 +50,10 @@ export function toClientView(
     deckCount: state.deck.length,
     discardCount: state.discard.length,
     winnerId: winnerIndex >= 0 ? playerIds[winnerIndex] ?? null : null,
+    lives: state.lives,
+    maxLives: state.maxLives,
+    mistakes: state.mistakes,
+    outcome: state.outcome,
     log: state.log,
   };
 }

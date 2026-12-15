@@ -24,7 +24,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 export function initialState(): GameState {
   return {
     phase: "setup",
-    config: { playerNames: [], targetCards: 10, tiers: [3, 2], tokensEnabled: true },
+    config: { playerNames: [], mode: "versus", targetCards: 10, tiers: [3, 2], tokensEnabled: true, maxLives: 3 },
     players: [],
     deck: [],
     discard: [],
@@ -32,6 +32,10 @@ export function initialState(): GameState {
     pending: null,
     result: null,
     winner: null,
+    lives: 0,
+    maxLives: 0,
+    mistakes: 0,
+    outcome: null,
     log: [],
   };
 }
@@ -80,26 +84,52 @@ function withPlayers(players: Player[], index: number, patch: (p: Player) => Pla
   return players.map((p, i) => (i === index ? patch(p) : p));
 }
 
+function isCoopMode(config: GameConfig): boolean {
+  return config.mode === "coop";
+}
+
 function startGame(config: GameConfig, deck: Card[], rand: () => number): GameState {
-  const players: Player[] = config.playerNames.map((name, i) => ({
+  const coop = isCoopMode(config);
+  const maxLives = coop ? Math.max(1, Math.round(config.maxLives ?? 3)) : 0;
+  const normalizedConfig: GameConfig = {
+    ...config,
+    mode: coop ? "coop" : "versus",
+    maxLives: coop ? maxLives : undefined,
+  };
+
+  const initialTokens = normalizedConfig.tokensEnabled ? 2 : 0;
+  const players: Player[] = normalizedConfig.playerNames.map((name, i) => ({
     id: i,
     name: name.trim() || `プレイヤー${i + 1}`,
     timeline: [],
-    tokens: config.tokensEnabled ? 2 : 0,
+    tokens: initialTokens,
   }));
 
   let pool = shuffle(deck, rand);
-  // 各プレイヤーの起点カードを1枚ずつ配る
-  for (const player of players) {
+  if (coop) {
+    // 協力・ソロは全員で1本の共通タイムラインを並べる
     const first = pool.shift();
-    if (first) player.timeline = [first];
+    const shared = first ? [first] : [];
+    for (const player of players) player.timeline = shared;
+  } else {
+    // 対戦は各プレイヤーの起点カードを1枚ずつ配る
+    for (const player of players) {
+      const first = pool.shift();
+      if (first) player.timeline = [first];
+    }
   }
 
   const drawn = draw(pool, [], rand, avoidYearsFor({ ...initialState(), players }, 0));
+  const goalText = coop
+    ? normalizedConfig.targetCards > 0
+      ? `${normalizedConfig.targetCards}枚クリアを目指そう（ライフ${maxLives}）`
+      : `エンドレス挑戦（ライフ${maxLives}）`
+    : `${normalizedConfig.targetCards}枚そろえたら勝ち`;
+
   return {
     ...initialState(),
     phase: drawn.card ? "placing" : "finished",
-    config,
+    config: normalizedConfig,
     players,
     deck: drawn.deck,
     discard: drawn.discard,
@@ -107,7 +137,11 @@ function startGame(config: GameConfig, deck: Card[], rand: () => number): GameSt
     pending: drawn.card,
     result: null,
     winner: null,
-    log: [`ゲーム開始（${config.targetCards}枚そろえたら勝ち）`],
+    lives: maxLives,
+    maxLives,
+    mistakes: 0,
+    outcome: null,
+    log: [`ゲーム開始（${goalText}）`],
   };
 }
 
@@ -115,7 +149,13 @@ function advance(state: GameState, rand: () => number): GameState {
   const nextTurn = (state.turn + 1) % state.players.length;
   const drawn = draw(state.deck, state.discard, rand, avoidYearsFor(state, nextTurn));
   if (!drawn.card) {
-    return { ...state, phase: "finished", turn: nextTurn, pending: null };
+    return {
+      ...state,
+      phase: "finished",
+      turn: nextTurn,
+      pending: null,
+      outcome: isCoopMode(state.config) ? "clear" : state.outcome,
+    };
   }
   return {
     ...state,
@@ -135,6 +175,7 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
 
     case "place": {
       if (state.phase !== "placing" || !state.pending) return state;
+      const coop = isCoopMode(state.config);
       const player = state.players[state.turn];
       const pending = state.pending;
       const slots = validSlots(player.timeline, pending.date);
@@ -144,7 +185,30 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       if (!ok) {
         // 不正解のときにトークンが1枚増える（お詫びのドロー）
         const tokens = state.config.tokensEnabled ? Math.min(MAX_TOKENS, player.tokens + 1) : player.tokens;
-        const players = withPlayers(state.players, state.turn, (p) => ({ ...p, tokens }));
+        const players = coop
+          ? state.players.map((p) => ({ ...p, tokens }))
+          : withPlayers(state.players, state.turn, (p) => ({ ...p, tokens }));
+
+        if (coop) {
+          const lives = Math.max(0, state.lives - 1);
+          const gameOver = lives <= 0;
+          return {
+            ...state,
+            phase: gameOver ? "finished" : "revealed",
+            players,
+            pending: null,
+            discard: [...state.discard, pending],
+            result,
+            lives,
+            mistakes: state.mistakes + 1,
+            outcome: gameOver ? "gameover" : null,
+            log: [
+              `${player.name} は ${action.slot + 1} 番目に置いた → 不正解（${pending.title} / ${pending.date}）残りライフ ${lives}${gameOver ? "／ ゲームオーバー" : ""}`,
+              ...state.log,
+            ].slice(0, 30),
+          };
+        }
+
         return {
           ...state,
           phase: "revealed",
@@ -160,19 +224,22 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
       }
 
       const timeline = insertAt(player.timeline, action.slot, pending);
-      const players = withPlayers(state.players, state.turn, (p) => ({ ...p, timeline }));
-      const won = timeline.length >= state.config.targetCards;
+      const players = coop
+        ? state.players.map((p) => ({ ...p, timeline }))
+        : withPlayers(state.players, state.turn, (p) => ({ ...p, timeline }));
+      const cleared = state.config.targetCards > 0 && timeline.length >= state.config.targetCards;
       const me = players[state.turn];
 
       return {
         ...state,
-        phase: won ? "finished" : "revealed",
+        phase: cleared ? "finished" : "revealed",
         players,
         pending: null,
         result,
-        winner: won ? me : null,
+        winner: !coop && cleared ? me : null,
+        outcome: coop && cleared ? "clear" : null,
         log: [
-          `${player.name} は ${action.slot + 1} 番目に置いた → 正解（${pending.title} / ${pending.date}）${won ? "／ 勝ち！" : ""}`,
+          `${player.name} は ${action.slot + 1} 番目に置いた → 正解（${pending.title} / ${pending.date}）${cleared ? (coop ? "／ クリア！" : "／ 勝ち！") : ""}`,
           ...state.log,
         ].slice(0, 30),
       };
@@ -186,9 +253,13 @@ export function reduce(state: GameState, action: Action, rand: () => number = Ma
     case "skip": {
       if (state.phase !== "placing" || !state.pending) return state;
       if (!state.config.tokensEnabled) return state;
+      const coop = isCoopMode(state.config);
       const player = state.players[state.turn];
       if (player.tokens < 1) return state;
-      const players = withPlayers(state.players, state.turn, (p) => ({ ...p, tokens: p.tokens - 1 }));
+      const nextTokens = player.tokens - 1;
+      const players = coop
+        ? state.players.map((p) => ({ ...p, tokens: nextTokens }))
+        : withPlayers(state.players, state.turn, (p) => ({ ...p, tokens: nextTokens }));
       const skipped = state.pending;
       const drawn = draw(state.deck, [...state.discard, skipped], rand, avoidYearsFor(state, state.turn));
       return {
