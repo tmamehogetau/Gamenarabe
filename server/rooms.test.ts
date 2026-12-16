@@ -57,7 +57,7 @@ describe("Room", () => {
   it("手番でない席の操作は拒否される", () => {
     const { room, a, b } = setup();
     room.start({ ...config, tiers: [3] });
-    const turnSeat = room.players()[room.state!.turn].seat;
+    const turnSeat = room.currentTurnSeat()!;
     const otherSeat = turnSeat === a.seat ? b.seat : a.seat;
     expect(() => room.act(otherSeat, { t: "place", slot: 0 })).toThrow(/手番では/);
     expect(() => room.act(turnSeat, { t: "place", slot: 0 })).not.toThrow();
@@ -71,7 +71,7 @@ describe("Room", () => {
   it("トークン無効ならスキップは状態を変えない", () => {
     const { room } = setup();
     room.start({ targetCards: 5, tiers: [3], tokensEnabled: false });
-    const turnSeat = room.players()[room.state!.turn].seat;
+    const turnSeat = room.currentTurnSeat()!;
     const before = room.state!.pending?.id;
     expect(() => room.act(turnSeat, { t: "skip" })).toThrow(/今はできません/);
     expect(room.state!.pending?.id).toBe(before);
@@ -101,7 +101,7 @@ describe("Room", () => {
     let draws = 0;
     for (let i = 0; i < 12; i++) {
       const state = room.state!;
-      const seat = room.players()[state.turn].seat;
+      const seat = room.currentTurnSeat()!;
       if (state.phase === "revealed") {
         room.act(seat, { t: "next" });
         draws += 1;
@@ -152,5 +152,15 @@ describe("RoomManager", () => {
       expect(stateMsg.view.maxLives).toBe(5);
       expect(stateMsg.view.players[0].timeline).toEqual(stateMsg.view.players[1].timeline);
     }
+  });
+
+  it("開始時にプレイ順がシャッフルされ、手番席とプレイヤーIDの対応が一致する", () => {
+    const { room, a, b } = setup();
+    // rand=0 固定だと Fisher-Yates で [a, b] -> [b, a] に反転する
+    room.start({ ...config, tiers: [3] }, () => 0);
+    expect(room.turnOrder).toEqual([b.seat, a.seat]);
+    expect(room.currentTurnSeat()).toBe(b.seat);
+    expect(room.playerIds()).toEqual([b.seatInfo.playerId, a.seatInfo.playerId]);
+    expect(room.state?.players.map((p) => p.name)).toEqual(["ばん", "あき"]);
   });
 });

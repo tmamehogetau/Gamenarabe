@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { initialState, reduce } from "../src/game/game";
+import { initialState, reduce, shuffle } from "../src/game/game";
 import { filterByTiers } from "../src/deck/loadDeck";
 import type { Card, FameTier, GameConfig, GameState } from "../src/game/types";
 import type { ClientMessage, ServerMessage } from "./protocol";
@@ -62,6 +62,8 @@ export class Room {
   readonly code: string;
   readonly seats: (Seat | null)[] = Array.from({ length: MAX_SEATS }, () => null);
   state: GameState | null = null;
+  /** 開始時にシャッフルされたプレイ順（席番号の配列）。未開始時は空。 */
+  turnOrder: number[] = [];
   hostSeat = 0;
   lastActivity = Date.now();
 
@@ -74,6 +76,21 @@ export class Room {
 
   players(): { seat: number; seatInfo: Seat }[] {
     return this.seats.flatMap((seatInfo, seat) => (seatInfo ? [{ seat, seatInfo }] : []));
+  }
+
+  /** 開始後はシャッフルされたプレイ順、開始前は着席順で返す。 */
+  orderedPlayers(): { seat: number; seatInfo: Seat }[] {
+    if (this.turnOrder.length === 0) return this.players();
+    return this.turnOrder.flatMap((seat) => {
+      const seatInfo = this.seats[seat];
+      return seatInfo ? [{ seat, seatInfo }] : [];
+    });
+  }
+
+  /** 現在の手番の席番号を返す（未開始時は null）。 */
+  currentTurnSeat(): number | null {
+    if (!this.state) return null;
+    return this.orderedPlayers()[this.state.turn]?.seat ?? null;
   }
 
   get started(): boolean {
@@ -95,16 +112,24 @@ export class Room {
     return seat;
   }
 
-  start(raw: unknown): void {
+  start(raw: unknown, rand: () => number = Math.random): void {
     const seated = this.players();
     if (seated.length < 2) throw new RoomError("not_enough_players", "2人以上で開始できます");
-    const config: GameConfig = { ...sanitizeConfig(raw), playerNames: seated.map(({ seatInfo }) => seatInfo.name) };
+    // 毎試合プレイ順をランダムにする（部屋主が常に先手にならないように）
+    const ordered = shuffle(seated, rand);
+    this.turnOrder = ordered.map(({ seat }) => seat);
+    const config: GameConfig = { ...sanitizeConfig(raw), playerNames: ordered.map(({ seatInfo }) => seatInfo.name) };
     const pool = filterByTiers(this.deck, config.tiers);
-    const minCards = config.mode === "coop" ? Math.max(config.targetCards, 5) + 1 : seated.length * 2 + config.targetCards;
+    const minCards = config.mode === "coop" ? Math.max(config.targetCards, 5) + 1 : ordered.length * 2 + config.targetCards;
     if (pool.length < minCards) {
       throw new RoomError("deck_too_small", "この難易度ではカードが足りません。難易度を上げてください");
     }
-    this.state = reduce(initialState(), { type: "start", config, deck: pool });
+    const started = reduce(initialState(), { type: "start", config, deck: pool, rand });
+    const orderLabel = ordered.map(({ seatInfo }) => seatInfo.name).join(" → ");
+    this.state = {
+      ...started,
+      log: [`プレイ順: ${orderLabel}`, ...started.log].slice(0, 30),
+    };
     this.lastActivity = Date.now();
     this.broadcast();
   }
@@ -113,7 +138,7 @@ export class Room {
   act(seat: number, message: ClientMessage): void {
     const state = this.state;
     if (!state) throw new RoomError("not_started", "まだ対戦が始まっていません");
-    const turnSeat = this.players()[state.turn]?.seat;
+    const turnSeat = this.currentTurnSeat();
     if (turnSeat !== seat) throw new RoomError("not_your_turn", "手番ではありません");
 
     let next: GameState;
@@ -139,7 +164,7 @@ export class Room {
   }
 
   playerIds(): string[] {
-    return this.players().map(({ seatInfo }) => seatInfo.playerId);
+    return this.orderedPlayers().map(({ seatInfo }) => seatInfo.playerId);
   }
 
   connectedIds(): Set<string> {
