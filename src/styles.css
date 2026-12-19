@@ -1829,6 +1829,14 @@ kbd {
   color: rgb(255 255 255 / 0.16);
 }
 
+.hearts--sm .heart {
+  font-size: 13px;
+}
+
+.score-pill--dead {
+  opacity: 0.45;
+}
+
 .heart--on {
   color: #f05a65;
 }

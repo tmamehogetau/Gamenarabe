@@ -163,4 +163,18 @@ describe("RoomManager", () => {
     expect(room.playerIds()).toEqual([b.seatInfo.playerId, a.seatInfo.playerId]);
     expect(room.state?.players.map((p) => p.name)).toEqual(["ばん", "あき"]);
   });
+
+  it("サバイバルモードで開始でき、場の総取っ替えアクションが実行できる", () => {
+    const { room } = setup();
+    room.start({ mode: "survival", targetCards: 0, boardSize: 5, maxLives: 3, tiers: [3], tokensEnabled: true });
+    expect(room.state?.config.mode).toBe("survival");
+    expect(room.state?.players[0].timeline).toHaveLength(5);
+    expect(room.state?.players[0].lives).toBe(3);
+
+    const turnSeat = room.currentTurnSeat()!;
+    const beforeBoard = room.state!.players[0].timeline.map((c) => c.id);
+    room.act(turnSeat, { t: "refreshBoard" });
+    expect(room.state!.players[0].timeline).toHaveLength(5);
+    expect(room.state!.players[0].timeline.map((c) => c.id)).not.toEqual(beforeBoard);
+  });
 });

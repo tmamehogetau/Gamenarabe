@@ -37,24 +37,32 @@ function sanitizeName(input: unknown): string {
 
 function sanitizeConfig(raw: unknown): Omit<GameConfig, "playerNames"> {
   const input = (raw ?? {}) as Partial<GameConfig>;
-  const mode = input.mode === "coop" ? "coop" : "versus";
+  const mode = input.mode === "coop" ? "coop" : input.mode === "survival" ? "survival" : "versus";
   const rawTarget = Number(input.targetCards ?? 10);
   // 協力モードのみ 0（エンドレス）を許可し、上限も長丁場に対応させる
   const maxTarget = mode === "coop" ? 50 : 20;
   const targetCards =
-    mode === "coop" && rawTarget === 0
+    mode === "survival"
       ? 0
-      : Math.min(maxTarget, Math.max(3, Math.round(rawTarget) || 10));
+      : mode === "coop" && rawTarget === 0
+        ? 0
+        : Math.min(maxTarget, Math.max(3, Math.round(rawTarget) || 10));
   const tiers = Array.isArray(input.tiers)
     ? ([...new Set(input.tiers.filter((t): t is FameTier => t === 1 || t === 2 || t === 3))] as FameTier[])
     : ([3, 2] as FameTier[]);
-  const maxLives = mode === "coop" ? Math.min(10, Math.max(1, Math.round(Number(input.maxLives ?? 3)) || 3)) : undefined;
+  const maxLives =
+    mode === "coop" || mode === "survival"
+      ? Math.min(10, Math.max(1, Math.round(Number(input.maxLives ?? 3)) || 3))
+      : undefined;
+  const boardSize =
+    mode === "survival" ? Math.min(10, Math.max(3, Math.round(Number(input.boardSize ?? 5)) || 5)) : undefined;
   return {
     mode,
     targetCards,
     tiers: tiers.length ? tiers : [3, 2],
     tokensEnabled: input.tokensEnabled !== false,
     maxLives,
+    boardSize,
   };
 }
 
@@ -120,7 +128,12 @@ export class Room {
     this.turnOrder = ordered.map(({ seat }) => seat);
     const config: GameConfig = { ...sanitizeConfig(raw), playerNames: ordered.map(({ seatInfo }) => seatInfo.name) };
     const pool = filterByTiers(this.deck, config.tiers);
-    const minCards = config.mode === "coop" ? Math.max(config.targetCards, 5) + 1 : ordered.length * 2 + config.targetCards;
+    const minCards =
+      config.mode === "survival"
+        ? (config.boardSize ?? 5) + 5
+        : config.mode === "coop"
+          ? Math.max(config.targetCards, 5) + 1
+          : ordered.length * 2 + config.targetCards;
     if (pool.length < minCards) {
       throw new RoomError("deck_too_small", "この難易度ではカードが足りません。難易度を上げてください");
     }
@@ -150,7 +163,9 @@ export class Room {
       case "skip":
         next = reduce(state, { type: "skip" });
         break;
-
+      case "refreshBoard":
+        next = reduce(state, { type: "refreshBoard" });
+        break;
       case "next":
         next = reduce(state, { type: "next" });
         break;

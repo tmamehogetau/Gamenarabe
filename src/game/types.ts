@@ -1,6 +1,6 @@
 export type FameTier = 1 | 2 | 3;
 
-export type GameMode = "versus" | "coop";
+export type GameMode = "versus" | "coop" | "survival";
 
 export type CoopOutcome = "clear" | "gameover" | null;
 
@@ -19,6 +19,10 @@ export type Player = {
   name: string;
   timeline: Card[];
   tokens: number;
+  /** サバイバル時の各自の残りライフ（対戦・協力時は 0） */
+  lives: number;
+  /** 累計正解数 */
+  correctCount: number;
 };
 
 export type Phase = "setup" | "placing" | "revealed" | "finished";
@@ -33,8 +37,10 @@ export type GameConfig = {
   tiers: FameTier[];
   /** トークン（不正解でもらえるパス用）を使うか */
   tokensEnabled: boolean;
-  /** 協力・ソロ時の最大ライフ（省略時は 3） */
+  /** 協力・ソロ・サバイバル時の最大ライフ（省略時は 3） */
   maxLives?: number;
+  /** サバイバル時に場へ提示する一定枚数（省略時は 5） */
+  boardSize?: number;
 };
 
 export type Result = {
@@ -42,6 +48,8 @@ export type Result = {
   slot: number;
   correct: boolean;
   validSlots: number[];
+  /** サバイバル正解時に場からランダムに抜かれたカード */
+  removedCard?: Card;
 };
 
 export type GameState = {

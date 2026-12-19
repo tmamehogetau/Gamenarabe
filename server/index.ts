@@ -206,7 +206,7 @@ async function main(): Promise<void> {
 
         case "place":
         case "skip":
-
+        case "refreshBoard":
         case "next": {
           if (!room) throw new RoomError("no_session", "先に部屋へ入ってください");
           room.act(seat, message);

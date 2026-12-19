@@ -268,6 +268,7 @@ export default function OnlineApp({ onExit }: { onExit?: () => void }) {
       error={error}
       onPlace={(slot) => send({ t: "place", slot })}
       onSkip={() => send({ t: "skip" })}
+      onRefreshBoard={() => send({ t: "refreshBoard" })}
       onNext={() => send({ t: "next" })}
       onLeave={leaveRoom}
       onRestart={() => {
@@ -297,6 +298,7 @@ function Lobby({
     tiers: [1 | 2 | 3, ...(1 | 2 | 3)[]];
     tokensEnabled: boolean;
     maxLives?: number;
+    boardSize?: number;
   }) => void;
   onLeave: () => void;
   error: string | null;
@@ -304,6 +306,7 @@ function Lobby({
   const [mode, setMode] = useState<GameMode>("versus");
   const [targetCards, setTargetCards] = useState(10);
   const [maxLives, setMaxLives] = useState(5);
+  const [boardSize, setBoardSize] = useState(5);
   const [difficulty, setDifficulty] = useState(1);
   const [tokensEnabled, setTokensEnabled] = useState(true);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
@@ -312,6 +315,9 @@ function Lobby({
     setMode(next);
     if (next === "coop") {
       setTargetCards(15);
+      setMaxLives(5);
+    } else if (next === "survival") {
+      setMaxLives(3);
     } else if (targetCards === 0 || targetCards > 15) {
       setTargetCards(10);
     }
@@ -396,6 +402,7 @@ function Lobby({
               {[
                 { m: "versus" as const, label: "対戦", tag: "各自のタイムラインで競争" },
                 { m: "coop" as const, label: "協力", tag: "全員で1本の年表を完成" },
+                { m: "survival" as const, label: "サバイバル", tag: "一定の場から入れ替え・生き残り" },
               ].map(({ m, label, tag }) => (
                 <button
                   key={m}
@@ -411,37 +418,84 @@ function Lobby({
             </div>
           </div>
 
-          <div className="setting-group">
-            <span className="field-label">{mode === "coop" ? "クリア条件（並べる枚数）" : "勝利条件（並べる枚数）"}</span>
-            <div className="chips">
-              {(mode === "coop"
-                ? [
-                    { n: 10, tag: "短め" },
-                    { n: 15, tag: "標準" },
-                    { n: 20, tag: "じっくり" },
-                    { n: 30, tag: "大長編" },
-                    { n: 0, tag: "限界まで" },
-                  ]
-                : [
-                    { n: 5, tag: "短め" },
-                    { n: 7, tag: "標準" },
-                    { n: 10, tag: "公式ルール" },
-                    { n: 15, tag: "じっくり" },
-                  ]
-              ).map(({ n, tag }) => (
-                <button
-                  key={n}
-                  type="button"
-                  disabled={!isHost}
-                  className={`chip${targetCards === n ? " chip--on" : ""}`}
-                  onClick={() => setTargetCards(n)}
-                >
-                  <b>{n === 0 ? "エンドレス" : `${n}枚`}</b>
-                  <small>{tag}</small>
-                </button>
-              ))}
+          {mode === "survival" ? (
+            <>
+              <div className="setting-group">
+                <span className="field-label">場のカード枚数（常に一定）</span>
+                <div className="chips">
+                  {[
+                    { n: 3, tag: "やさしめ" },
+                    { n: 5, tag: "標準" },
+                    { n: 7, tag: "むずかしめ" },
+                  ].map(({ n, tag }) => (
+                    <button
+                      key={n}
+                      type="button"
+                      disabled={!isHost}
+                      className={`chip${boardSize === n ? " chip--on" : ""}`}
+                      onClick={() => setBoardSize(n)}
+                    >
+                      <b>{n}枚</b>
+                      <small>{tag}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="setting-group">
+                <span className="field-label">各自のライフ（0で脱落）</span>
+                <div className="chips">
+                  {[
+                    { n: 1, tag: "一発勝負" },
+                    { n: 3, tag: "標準" },
+                    { n: 5, tag: "長め" },
+                  ].map(({ n, tag }) => (
+                    <button
+                      key={n}
+                      type="button"
+                      disabled={!isHost}
+                      className={`chip${maxLives === n ? " chip--on" : ""}`}
+                      onClick={() => setMaxLives(n)}
+                    >
+                      <b>♥×{n}</b>
+                      <small>{tag}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="setting-group">
+              <span className="field-label">{mode === "coop" ? "クリア条件（並べる枚数）" : "勝利条件（並べる枚数）"}</span>
+              <div className="chips">
+                {(mode === "coop"
+                  ? [
+                      { n: 10, tag: "短め" },
+                      { n: 15, tag: "標準" },
+                      { n: 20, tag: "じっくり" },
+                      { n: 30, tag: "大長編" },
+                      { n: 0, tag: "限界まで" },
+                    ]
+                  : [
+                      { n: 5, tag: "短め" },
+                      { n: 7, tag: "標準" },
+                      { n: 10, tag: "公式ルール" },
+                      { n: 15, tag: "じっくり" },
+                    ]
+                ).map(({ n, tag }) => (
+                  <button
+                    key={n}
+                    type="button"
+                    disabled={!isHost}
+                    className={`chip${targetCards === n ? " chip--on" : ""}`}
+                    onClick={() => setTargetCards(n)}
+                  >
+                    <b>{n === 0 ? "エンドレス" : `${n}枚`}</b>
+                    <small>{tag}</small>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {mode === "coop" && (
             <div className="setting-group">
@@ -511,10 +565,11 @@ function Lobby({
               onClick={() =>
                 onStart({
                   mode,
-                  targetCards,
+                  targetCards: mode === "survival" ? 0 : targetCards,
                   tiers: TIERS[difficulty].tiers,
                   tokensEnabled,
-                  maxLives: mode === "coop" ? maxLives : undefined,
+                  maxLives: mode === "coop" || mode === "survival" ? maxLives : undefined,
+                  boardSize: mode === "survival" ? boardSize : undefined,
                 })
               }
             >

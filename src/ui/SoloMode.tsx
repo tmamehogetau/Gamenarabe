@@ -8,8 +8,12 @@ import OnlineGame from "./OnlineGame";
 const SOLO_PREFS_KEY = "htster.solo.prefs.v1";
 const SOLO_BEST_KEY = "htster.solo.best.v1";
 
+type SoloStyle = "coop" | "survival";
+
 type SoloPrefs = {
+  style: SoloStyle;
   targetCards: number;
+  boardSize: number;
   difficulty: number;
   maxLives: number;
   tokensEnabled: boolean;
@@ -30,6 +34,12 @@ const TARGET_OPTIONS = [
   { n: 0, tag: "限界まで" },
 ];
 
+const BOARD_OPTIONS = [
+  { n: 3, tag: "やさしめ" },
+  { n: 5, tag: "標準" },
+  { n: 7, tag: "むずかしめ" },
+];
+
 const LIFE_OPTIONS = [
   { n: 1, tag: "一発勝負" },
   { n: 3, tag: "標準" },
@@ -37,7 +47,14 @@ const LIFE_OPTIONS = [
 ];
 
 function loadPrefs(): SoloPrefs {
-  const fallback: SoloPrefs = { targetCards: 10, difficulty: 0, maxLives: 3, tokensEnabled: true };
+  const fallback: SoloPrefs = {
+    style: "coop",
+    targetCards: 10,
+    boardSize: 5,
+    difficulty: 0,
+    maxLives: 3,
+    tokensEnabled: true,
+  };
   try {
     const raw = localStorage.getItem(SOLO_PREFS_KEY);
     return raw ? { ...fallback, ...(JSON.parse(raw) as Partial<SoloPrefs>) } : fallback;
@@ -90,7 +107,10 @@ export default function SoloMode({ playerName, onBack }: { playerName: string; o
     return TIERS.map((t) => filterByTiers(deck.cards, t.tiers).length);
   }, [deck]);
 
-  const bestKey = `${prefs.difficulty}:${prefs.targetCards}:${prefs.maxLives}`;
+  const isSurvival = prefs.style === "survival";
+  const bestKey = isSurvival
+    ? `survival:${prefs.difficulty}:${prefs.boardSize}:${prefs.maxLives}`
+    : `${prefs.difficulty}:${prefs.targetCards}:${prefs.maxLives}`;
   const currentBest = bestMap[bestKey] ?? 0;
 
   const startRun = () => {
@@ -99,8 +119,9 @@ export default function SoloMode({ playerName, onBack }: { playerName: string; o
     const pool = filterByTiers(deck.cards, chosen.tiers);
     const config: GameConfig = {
       playerNames: [playerName.trim() || "プレイヤー"],
-      mode: "coop",
-      targetCards: prefs.targetCards,
+      mode: isSurvival ? "survival" : "coop",
+      targetCards: isSurvival ? 0 : prefs.targetCards,
+      boardSize: isSurvival ? prefs.boardSize : undefined,
       tiers: chosen.tiers,
       tokensEnabled: prefs.tokensEnabled,
       maxLives: prefs.maxLives,
@@ -113,9 +134,11 @@ export default function SoloMode({ playerName, onBack }: { playerName: string; o
     setState((prev) => {
       if (!prev) return prev;
       const next = reduce(prev, action);
-      // ゲーム終了時に自己ベストを更新
+      // ゲーム終了時に自己ベストを更新（サバイバルは正解数、通常は到達枚数）
       if (prev.phase !== "finished" && next.phase === "finished") {
-        const achieved = next.players[0]?.timeline.length ?? 0;
+        const achieved = isSurvival
+          ? next.players[0]?.correctCount ?? 0
+          : next.players[0]?.timeline.length ?? 0;
         if (achieved > currentBest) {
           const updated = { ...bestMap, [bestKey]: achieved };
           setBestMap(updated);
@@ -138,17 +161,22 @@ export default function SoloMode({ playerName, onBack }: { playerName: string; o
       playerIds: ["solo"],
       connected: new Set(["solo"]),
     });
+    const liveScore = isSurvival
+      ? view.players[0]?.correctCount ?? 0
+      : view.players[0]?.timeline.length ?? 0;
     return (
       <OnlineGame
         view={view}
         status="open"
         soloMeta={{
-          bestCards: Math.max(currentBest, view.players[0]?.timeline.length ?? 0),
+          bestCards: Math.max(currentBest, liveScore),
+          bestUnit: isSurvival ? "問" : "枚",
           isNewBest,
           onReplay: startRun,
         }}
         onPlace={(slot) => applyAction({ type: "place", slot })}
         onSkip={() => applyAction({ type: "skip" })}
+        onRefreshBoard={() => applyAction({ type: "refreshBoard" })}
         onNext={() => applyAction({ type: "next" })}
         onLeave={() => setState(null)}
         onRestart={() => setState(null)}
@@ -174,26 +202,65 @@ export default function SoloMode({ playerName, onBack }: { playerName: string; o
         <div className="solo-setup__head">
           <h2>ルール設定</h2>
           <span className="solo-best-pill">
-            この条件の自己ベスト <b>{currentBest}</b> 枚
+            この条件の自己ベスト <b>{currentBest}</b> {isSurvival ? "問" : "枚"}
           </span>
         </div>
 
         <div className="setting-group">
-          <span className="field-label">クリア条件（並べる枚数）</span>
+          <span className="field-label">遊び方</span>
           <div className="chips">
-            {TARGET_OPTIONS.map(({ n, tag }) => (
+            {[
+              { s: "coop" as const, label: "タイムライン", tag: "1枚から伸ばしていく" },
+              { s: "survival" as const, label: "サバイバル", tag: "一定の場から入れ替え" },
+            ].map(({ s, label, tag }) => (
               <button
-                key={n}
+                key={s}
                 type="button"
-                className={`chip${prefs.targetCards === n ? " chip--on" : ""}`}
-                onClick={() => setPrefs((p) => ({ ...p, targetCards: n }))}
+                className={`chip${prefs.style === s ? " chip--on" : ""}`}
+                onClick={() => setPrefs((p) => ({ ...p, style: s }))}
               >
-                <b>{n === 0 ? "エンドレス" : `${n}枚`}</b>
+                <b>{label}</b>
                 <small>{tag}</small>
               </button>
             ))}
           </div>
         </div>
+
+        {isSurvival ? (
+          <div className="setting-group">
+            <span className="field-label">場のカード枚数（常に一定）</span>
+            <div className="chips">
+              {BOARD_OPTIONS.map(({ n, tag }) => (
+                <button
+                  key={n}
+                  type="button"
+                  className={`chip${prefs.boardSize === n ? " chip--on" : ""}`}
+                  onClick={() => setPrefs((p) => ({ ...p, boardSize: n }))}
+                >
+                  <b>{n}枚</b>
+                  <small>{tag}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="setting-group">
+            <span className="field-label">クリア条件（並べる枚数）</span>
+            <div className="chips">
+              {TARGET_OPTIONS.map(({ n, tag }) => (
+                <button
+                  key={n}
+                  type="button"
+                  className={`chip${prefs.targetCards === n ? " chip--on" : ""}`}
+                  onClick={() => setPrefs((p) => ({ ...p, targetCards: n }))}
+                >
+                  <b>{n === 0 ? "エンドレス" : `${n}枚`}</b>
+                  <small>{tag}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="setting-group">
           <span className="field-label">ライフ（ミス許容数）</span>

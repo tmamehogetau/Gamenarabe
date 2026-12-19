@@ -23,6 +23,8 @@ export function toClientView(
     name: p.name,
     timeline: p.timeline,
     tokens: p.tokens,
+    lives: p.lives,
+    correctCount: p.correctCount,
     connected: connected.has(playerIds[i] ?? ""),
   }));
 

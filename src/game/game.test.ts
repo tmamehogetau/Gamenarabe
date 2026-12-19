@@ -260,4 +260,76 @@ describe("協力モード・ソロモード", () => {
   });
 });
 
+describe("サバイバルモード", () => {
+  const survivalConfig = (over: Partial<GameConfig> = {}): GameConfig => ({
+    playerNames: ["あき", "ばん"],
+    mode: "survival",
+    targetCards: 0,
+    boardSize: 5,
+    maxLives: 2,
+    tiers: [3],
+    tokensEnabled: true,
+    ...over,
+  });
+
+  it("開始時に場へ一定枚数が時系列順に提示され、正解すると差し込んだカード以外から1枚抜かれる", () => {
+    let s = reduce(initialState(), { type: "start", config: survivalConfig(), deck: deck(20), rand: seeded() });
+    expect(s.players[0].timeline).toHaveLength(5);
+    expect(s.players[0].timeline).toEqual(s.players[1].timeline);
+    expect(s.players[0].lives).toBe(2);
+    expect(s.players[1].lives).toBe(2);
+
+    const insertedCard = s.pending!;
+    const slot = validSlots(s.players[0].timeline, insertedCard.date)[0];
+    s = reduce(s, { type: "place", slot }, seeded());
+
+    expect(s.phase).toBe("revealed");
+    expect(s.result?.correct).toBe(true);
+    expect(s.result?.removedCard).toBeDefined();
+    // 抜かれたカードは今差し込んだカード以外であり、場の枚数は5枚のまま
+    expect(s.result?.removedCard?.id).not.toBe(insertedCard.id);
+    expect(s.players[0].timeline).toHaveLength(5);
+    expect(s.players[0].timeline.some((c) => c.id === insertedCard.id)).toBe(true);
+    expect(s.players[0].timeline.some((c) => c.id === s.result?.removedCard?.id)).toBe(false);
+    expect(s.players[0].correctCount).toBe(1);
+    expect(s.players[1].timeline).toEqual(s.players[0].timeline);
+  });
+
+  it("不正解で各自のライフが減り、最後の1人が生き残ると勝利になる", () => {
+    let s = reduce(initialState(), {
+      type: "start",
+      config: survivalConfig({ maxLives: 1 }),
+      deck: deck(20),
+      rand: seeded(),
+    });
+    const valid = validSlots(s.players[0].timeline, s.pending!.date);
+    const all = Array.from({ length: s.players[0].timeline.length + 1 }, (_, i) => i);
+    const wrong = all.find((i) => !valid.includes(i))!;
+
+    s = reduce(s, { type: "place", slot: wrong });
+    expect(s.phase).toBe("finished");
+    expect(s.players[0].lives).toBe(0);
+    expect(s.players[1].lives).toBe(1);
+    expect(s.winner?.name).toBe("ばん");
+  });
+
+  it("ストック★2消費で場のカードを総取っ替えできる", () => {
+    let s = reduce(initialState(), { type: "start", config: survivalConfig(), deck: deck(30), rand: seeded() });
+    const oldIds = s.players[0].timeline.map((c) => c.id);
+    const pendingId = s.pending!.id;
+
+    s = reduce(s, { type: "refreshBoard" }, seeded());
+    expect(s.players[0].tokens).toBe(0);
+    expect(s.players[1].tokens).toBe(2);
+    expect(s.players[0].timeline).toHaveLength(5);
+    expect(s.players[0].timeline).toEqual(s.players[1].timeline);
+    expect(s.players[0].timeline.map((c) => c.id)).not.toEqual(oldIds);
+    // 引いていたお題カードはそのまま維持される
+    expect(s.pending?.id).toBe(pendingId);
+    // 新しい場も日付順に並んでいる
+    const dates = s.players[0].timeline.map((c) => c.date);
+    expect(dates).toEqual(dates.slice().sort());
+  });
+});
+
 

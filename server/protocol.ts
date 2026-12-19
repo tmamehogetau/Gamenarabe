@@ -14,6 +14,8 @@ export type PlayerView = {
   name: string;
   timeline: Card[];
   tokens: number;
+  lives: number;
+  correctCount: number;
   connected: boolean;
 };
 
@@ -22,6 +24,7 @@ export type ResultView = {
   slot: number;
   correct: boolean;
   validSlots: number[];
+  removedCard?: Card;
 };
 
 export type ClientView = {
@@ -64,6 +67,7 @@ export type ClientMessage =
   | { t: "start"; config: Omit<GameConfig, "playerNames"> }
   | { t: "place"; slot: number }
   | { t: "skip" }
+  | { t: "refreshBoard" }
   | { t: "next" }
   | { t: "ping" }
   | { t: "leave" };

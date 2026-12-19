@@ -6,6 +6,7 @@ import GameCard from "./GameCard";
 
 export type SoloMeta = {
   bestCards: number;
+  bestUnit?: string;
   isNewBest: boolean;
   onReplay: () => void;
 };
@@ -17,6 +18,7 @@ type Props = {
   soloMeta?: SoloMeta;
   onPlace: (slot: number) => void;
   onSkip: () => void;
+  onRefreshBoard?: () => void;
   onNext: () => void;
   onLeave: () => void;
   onRestart: () => void;
@@ -39,8 +41,10 @@ function slotRangeHint(prevDate: string | undefined, nextDate: string | undefine
   return `${shortSlashDate(prevDate!)} 〜 ${shortSlashDate(nextDate!)} の間`;
 }
 
-export default function OnlineGame({ view, status, error, soloMeta, onPlace, onSkip, onNext, onLeave, onRestart }: Props) {
+export default function OnlineGame({ view, status, error, soloMeta, onPlace, onSkip, onRefreshBoard, onNext, onLeave, onRestart }: Props) {
   const isCoop = view.config.mode === "coop";
+  const isSurvival = view.config.mode === "survival";
+  const isSharedBoard = isCoop || isSurvival;
   const isSolo = Boolean(soloMeta);
   const isEndless = isCoop && view.config.targetCards === 0;
   const current = view.players[view.turn];
@@ -85,6 +89,101 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
   }, [isMyTurn, placed, finished, slotCount, onPlace, onNext]);
 
   if (finished) {
+    if (isSurvival) {
+      const board = view.players[0]?.timeline ?? [];
+      const bestUnit = soloMeta?.bestUnit ?? "問";
+      const sortedPlayers = view.players
+        .slice()
+        .sort((a, b) => (b.lives !== a.lives ? b.lives - a.lives : b.correctCount - a.correctCount));
+      return (
+        <div className="game game--over">
+          <header className="over__head">
+            <p className="over__label">
+              {isSolo ? "SURVIVAL FINISH" : "SURVIVAL WINNER"}
+              {soloMeta?.isNewBest && <span className="badge badge--new-best">NEW BEST!</span>}
+            </p>
+            <h1>
+              {isSolo
+                ? `${me?.correctCount ?? 0}問 正解！`
+                : winner
+                  ? `${winner.name} の勝利！`
+                  : "サバイバル終了"}
+            </h1>
+            <p className="muted">
+              {isSolo ? (
+                <>
+                  場 {view.config.boardSize ?? board.length} 枚 ／ ミス <b>{view.mistakes}</b> 回 ／ 自己ベスト{" "}
+                  <b>
+                    {soloMeta?.bestCards ?? 0}
+                    {bestUnit}
+                  </b>
+                </>
+              ) : (
+                <>最後まで生き残ったプレイヤーの勝ちです（場 {view.config.boardSize ?? board.length} 枚）</>
+              )}
+            </p>
+          </header>
+
+          {view.result && !view.result.correct && (
+            <section className="panel over__last-miss">
+              <span className="over__last-miss-tag">最後のカード（不正解）</span>
+              <strong>{view.result.card.title}</strong>
+              <span className="muted">
+                {formatDate(view.result.card.date)}（{weekday(view.result.card.date)}）
+              </span>
+            </section>
+          )}
+
+          {!isSolo && (
+            <div className="over__grid">
+              {sortedPlayers.map((p) => (
+                <section key={p.id} className={`over__col${p.id === view.winnerId ? " over__col--win" : ""}`}>
+                  <div className="over__col-head">
+                    <h2>
+                      {p.name}
+                      {p.id === view.youId && <span className="badge badge--you">あなた</span>}
+                    </h2>
+                    <span className="over__count">
+                      {p.lives > 0 ? `♥×${p.lives}` : "脱落"} ／ <b>{p.correctCount}</b>問正解
+                    </span>
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+
+          <div className="over__grid over__grid--single">
+            <section className="over__col">
+              <div className="over__col-head">
+                <h2>終了時の場</h2>
+                <span className="over__count">{board.length} 枚</span>
+              </div>
+              <div className="other__cards">
+                {board.map((card, i) => (
+                  <GameCard key={`${card.id}-${i}`} card={card} showDate index={i + 1} />
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <div className="over__actions">
+            {soloMeta && (
+              <button type="button" className="primary primary--inline" onClick={soloMeta.onReplay}>
+                もう1回遊ぶ
+              </button>
+            )}
+            <button
+              type="button"
+              className={soloMeta ? "ghost-btn" : "primary primary--inline"}
+              onClick={onRestart}
+            >
+              {isSolo ? "設定へ戻る" : "ロビーへ戻る"}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     if (isCoop) {
       const sharedTimeline = view.players[0]?.timeline ?? [];
       const cleared = view.outcome === "clear";
@@ -226,7 +325,8 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
           pendingTitle={view.pending?.title}
         />,
       );
-      const isNew = placed && view.result?.correct && view.result.card.id === card.id && i === view.result.slot;
+      const isNew =
+        placed && view.result?.correct && view.result.card.id === card.id && (isSurvival || i === view.result.slot);
       if (wrongSlot === i && view.result) {
         nodes.push(
           <div key={`ghost-${i}`} className="ghost">
@@ -269,18 +369,31 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
         <div className="topbar__left">
           {isSolo ? (
             <div className="room-pill room-pill--solo">
-              <span className="room-pill__label">SOLO</span>
-              <strong className="room-pill__code">BEST {soloMeta?.bestCards ?? 0}枚</strong>
+              <span className="room-pill__label">{isSurvival ? "SURVIVAL" : "SOLO"}</span>
+              <strong className="room-pill__code">
+                BEST {soloMeta?.bestCards ?? 0}
+                {soloMeta?.bestUnit ?? "枚"}
+              </strong>
             </div>
           ) : (
             <div className="room-pill">
               <span className={`dot dot--${status}`} />
-              <span className="room-pill__label">{isCoop ? "CO-OP" : "ROOM"}</span>
+              <span className="room-pill__label">{isSurvival ? "SURVIVAL" : isCoop ? "CO-OP" : "ROOM"}</span>
               <strong className="room-pill__code">{view.code}</strong>
             </div>
           )}
           <div className={`turn-banner${isMyTurn ? " turn-banner--mine" : ""}`}>
-            <span className="turn-banner__badge">{isSolo ? (isEndless ? "ENDLESS" : "CHALLENGE") : isMyTurn ? "YOUR TURN" : "WAITING"}</span>
+            <span className="turn-banner__badge">
+              {isSolo
+                ? isSurvival
+                  ? "SURVIVAL"
+                  : isEndless
+                    ? "ENDLESS"
+                    : "CHALLENGE"
+                : isMyTurn
+                  ? "YOUR TURN"
+                  : "WAITING"}
+            </span>
             <span className="turn-banner__text">
               {isMyTurn
                 ? placed
@@ -293,7 +406,73 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
           </div>
         </div>
 
-        {isCoop ? (
+        {isSurvival && isSolo && me ? (
+          <div className="coop-hud" aria-label="サバイバルステータス">
+            <div className="coop-hud__stat">
+              <span className="coop-hud__label">正解</span>
+              <strong className="coop-hud__val">
+                {me.correctCount}
+                <small>問</small>
+              </strong>
+            </div>
+            <div className="coop-hud__stat" aria-label={`残りライフ ${me.lives} / ${view.maxLives}`}>
+              <span className="coop-hud__label">ライフ</span>
+              <div className="hearts">
+                {Array.from({ length: view.maxLives }, (_, i) => (
+                  <span key={i} className={`heart${i < me.lives ? " heart--on" : ""}`}>
+                    ♥
+                  </span>
+                ))}
+              </div>
+            </div>
+            {view.config.tokensEnabled && (
+              <div className="coop-hud__stat" aria-label={`ストック ${me.tokens}枚`}>
+                <span className="coop-hud__label">★</span>
+                <strong className="coop-hud__val">×{me.tokens}</strong>
+              </div>
+            )}
+          </div>
+        ) : isSurvival ? (
+          <div className="scoreboard" role="list" aria-label="サバイバル状況">
+            {view.players.map((p, idx) => {
+              const active = idx === view.turn;
+              const isYou = p.id === view.youId;
+              const dead = p.lives <= 0;
+              return (
+                <div
+                  key={p.id}
+                  role="listitem"
+                  className={`score-pill${active ? " score-pill--active" : ""}${isYou ? " score-pill--you" : ""}${dead ? " score-pill--dead" : ""}`}
+                  title={p.connected ? "" : "切断中"}
+                >
+                  <div className="score-pill__top">
+                    <span className="score-pill__name">
+                      {active && <span className="score-pill__turn-dot" aria-hidden="true" />}
+                      {p.name}
+                      {isYou && <small className="score-pill__you">あなた</small>}
+                    </span>
+                    <span className="score-pill__num">
+                      {dead ? <small className="seat__off">脱落</small> : <b>{p.correctCount}問</b>}
+                    </span>
+                  </div>
+                  <div className="hearts hearts--sm" aria-label={`残りライフ ${p.lives} / ${view.maxLives}`}>
+                    {Array.from({ length: view.maxLives }, (_, i) => (
+                      <span key={i} className={`heart${i < p.lives ? " heart--on" : ""}`}>
+                        ♥
+                      </span>
+                    ))}
+                  </div>
+                  {view.config.tokensEnabled && (
+                    <div className="score-pill__tokens" aria-label={`ストック ${p.tokens}枚`}>
+                      <span>★×{p.tokens}</span>
+                      {!p.connected && <span className="seat__off">切断</span>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : isCoop ? (
           <div className="coop-hud" aria-label="協力モードステータス">
             <div className="coop-hud__stat">
               <span className="coop-hud__label">{isEndless ? "記録" : "進捗"}</span>
@@ -384,7 +563,7 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
 
       {error && <p className="error error--banner">{error}</p>}
 
-      <div className={`game__grid${isCoop ? " game__grid--coop" : ""}`}>
+      <div className={`game__grid${isSharedBoard ? " game__grid--coop" : ""}`}>
         <aside className="game__side">
           {view.pending && (
             <section className={`spotlight${isMyTurn ? " spotlight--active" : ""}`}>
@@ -421,12 +600,24 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
               </div>
               <p className="verdict__note">
                 {view.result.correct
-                  ? isCoop
-                    ? isSolo
-                      ? "タイムラインに加わりました"
-                      : "みんなのタイムラインに加わりました"
-                    : `${current?.name} さんのタイムラインに加わりました`
-                  : `[${view.result.slot + 1}] に置きましたが、正解は [${view.result.validSlots[0] + 1}] の位置でした${isCoop ? `（残りライフ ${view.lives}）` : ""}`}
+                  ? isSurvival
+                    ? view.result.removedCard
+                      ? `正解！代わりに「${view.result.removedCard.title}（${view.result.removedCard.date.slice(0, 4)}年）」が場から抜けました`
+                      : "正解！場に加わりました"
+                    : isCoop
+                      ? isSolo
+                        ? "タイムラインに加わりました"
+                        : "みんなのタイムラインに加わりました"
+                      : `${current?.name} さんのタイムラインに加わりました`
+                  : `[${view.result.slot + 1}] に置きましたが、正解は [${view.result.validSlots[0] + 1}] の位置でした${
+                      isSurvival
+                        ? current && current.lives <= 0
+                          ? "（ライフ0で脱落！）"
+                          : `（残りライフ ${current?.lives ?? 0}）`
+                        : isCoop
+                          ? `（残りライフ ${view.lives}）`
+                          : ""
+                    }`}
               </p>
               {isMyTurn ? (
                 <button type="button" className="primary verdict__next" onClick={onNext}>
@@ -441,7 +632,7 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
           {view.config.tokensEnabled && me && (
             <section className="panel token-box">
               <div className="token-box__head">
-                <h2>{isCoop && !isSolo ? "チームのトークン" : "あなたのトークン"}</h2>
+                <h2>{isCoop && !isSolo ? "チームのトークン" : isSurvival ? "あなたのストック" : "あなたのトークン"}</h2>
                 <div className="tokens" aria-label={`トークン ${me.tokens} / 5`}>
                   {Array.from({ length: 5 }, (_, i) => (
                     <span key={i} className={`token${i < me.tokens ? " token--on" : ""}`} />
@@ -458,14 +649,27 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
                     onClick={onSkip}
                     title="今のカードを捨てて別のカードを引き直します"
                   >
-                    <span className="action-btn__title">パスして引き直す</span>
+                    <span className="action-btn__title">{isSurvival ? "カードをチェンジ" : "パスして引き直す"}</span>
                     <span className="action-btn__cost">★1 消費</span>
                   </button>
-
+                  {isSurvival && onRefreshBoard && (
+                    <button
+                      type="button"
+                      className="action-btn"
+                      disabled={me.tokens < 2}
+                      onClick={onRefreshBoard}
+                      title="場のカードをすべて捨てて、新しく引き直します"
+                    >
+                      <span className="action-btn__title">場のカード総取っ替え</span>
+                      <span className="action-btn__cost">★2 消費</span>
+                    </button>
+                  )}
                 </div>
               ) : (
                 <p className="token-box__hint">
-                  自分の手番で ★1 を使ってパス（引き直し）ができます（不正解すると ★+1）
+                  {isSurvival
+                    ? "自分の手番で ★1: カードチェンジ / ★2: 場のカード総取っ替え（不正解で ★+1）"
+                    : "自分の手番で ★1 を使ってパス（引き直し）ができます（不正解すると ★+1）"}
                 </p>
               )}
             </section>
@@ -489,23 +693,29 @@ export default function OnlineGame({ view, status, error, soloMeta, onPlace, onS
           <div className="section-head">
             <h2 className="col-title">
               <span className="col-title__who">
-                {isSolo ? "あなたのタイムライン" : isCoop ? "みんなのタイムライン" : `${current?.name ?? "—"} のタイムライン`}
-                {!isCoop && isMyTurn && <span className="badge badge--you">あなた</span>}
+                {isSurvival
+                  ? "現在の場（共通タイムライン）"
+                  : isSolo
+                    ? "あなたのタイムライン"
+                    : isCoop
+                      ? "みんなのタイムライン"
+                      : `${current?.name ?? "—"} のタイムライン`}
+                {!isSharedBoard && isMyTurn && <span className="badge badge--you">あなた</span>}
               </span>
               <span className="col-title__count">
                 <b>{current?.timeline.length ?? 0}</b>
-                {!isEndless && <> / {view.config.targetCards}</>} 枚
+                {!isEndless && !isSurvival && <> / {view.config.targetCards}</>} 枚
               </span>
             </h2>
             <span className="axis-hint">▲ 古い（過去） ─── 新しい（未来） ▼</span>
           </div>
 
-          <section className="timeline" aria-label={isCoop ? "共通タイムライン" : `${current?.name} の山`}>
+          <section className="timeline" aria-label={isSharedBoard ? "共通タイムライン" : `${current?.name} の山`}>
             {nodes}
           </section>
         </main>
 
-        {!isCoop && (
+        {!isSharedBoard && (
           <aside className="game__others">
             <div className="section-head">
               <h2 className="col-title">
